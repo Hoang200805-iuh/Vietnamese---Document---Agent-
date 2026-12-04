@@ -8,6 +8,9 @@ có bộ đánh giá định lượng, tracing và deploy. *(Đang xây dựng �
 Yêu cầu: Docker Desktop (≥ 6 GB RAM cho Docker), Python 3.10+.
 
 ```bash
+git clone https://github.com/Hoang200805-iuh/Vietnamese---Document---Agent-.git vn-docai-agent
+cd vn-docai-agent
+python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Linux/macOS: .venv/bin/pip
 python scripts/init_env.py          # sinh .env với bí mật ngẫu nhiên (không commit file này)
 docker compose up -d                # postgres, qdrant, langfuse (+ clickhouse, redis, minio)
 python scripts/check_services.py --wait 120
