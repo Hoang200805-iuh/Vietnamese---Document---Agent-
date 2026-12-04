@@ -5,12 +5,12 @@ python-dotenv==1.2.4
 pyyaml==6.0.4
 pillow==12.3.0
 numpy==2.2.6
-opencv-python==5.1.0.95   # biến dạng ảnh tổng hợp + công cụ che thông tin
+opencv-contrib-python==4.10.0.84  # bản PaddleX yêu cầu; dùng cho biến dạng ảnh tổng hợp + che thông tin
 rapidfuzz==3.14.5         # so khớp mờ tên cửa hàng / món khi chấm
 pytest==9.2.0
 
 # Các tuần sau (bỏ comment khi tới tuần tương ứng)
-# paddleocr / vietocr                     # tuần 2
+# paddleocr / vietocr -> xem requirements-ocr.txt   # tuần 2
 # google-genai                            # tuần 2
 # langgraph                               # tuần 3
 # psycopg[binary] sqlalchemy               # tuần 3
