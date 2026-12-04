@@ -1,0 +1,83 @@
+{
+  "merchant": "Mart Xanh Phú Mỹ",
+  "date": "2026-09-07",
+  "items": [
+    {
+      "name": "Chuối già Nam Mỹ",
+      "qty": 1.228,
+      "unit_price": 34000,
+      "line_total": 41800
+    },
+    {
+      "name": "Gạo thơm ST25 túi 5kg",
+      "qty": 1,
+      "unit_price": 172900,
+      "line_total": 172900
+    },
+    {
+      "name": "Cá basa phi lê",
+      "qty": 0.304,
+      "unit_price": 86000,
+      "line_total": 26100
+    },
+    {
+      "name": "Nước rửa chén hương chanh 750ml",
+      "qty": 2,
+      "unit_price": 36900,
+      "line_total": 73800
+    },
+    {
+      "name": "Snack khoai tây vị tảo biển",
+      "qty": 1,
+      "unit_price": 12900,
+      "line_total": 12900
+    },
+    {
+      "name": "Dầu ăn đậu nành 1L",
+      "qty": 1,
+      "unit_price": 60000,
+      "line_total": 60000
+    },
+    {
+      "name": "Thịt bò thăn",
+      "qty": 0.944,
+      "unit_price": 332000,
+      "line_total": 313400
+    },
+    {
+      "name": "Cà phê hoà tan hộp 18 gói",
+      "qty": 4,
+      "unit_price": 49000,
+      "line_total": 196000
+    },
+    {
+      "name": "Nước tương đậu nành 500ml",
+      "qty": 2,
+      "unit_price": 16900,
+      "line_total": 33800
+    },
+    {
+      "name": "Bánh quy bơ hộp 300g",
+      "qty": 1,
+      "unit_price": 76000,
+      "line_total": 76000
+    },
+    {
+      "name": "Thịt heo ba chỉ",
+      "qty": 1.129,
+      "unit_price": 179900,
+      "line_total": 203100
+    },
+    {
+      "name": "Cải ngọt",
+      "qty": 0.812,
+      "unit_price": 29900,
+      "line_total": 24300
+    }
+  ],
+  "subtotal": 1234100,
+  "discount": 0,
+  "total": 1234100,
+  "payment_method": "bank_transfer",
+  "category": "groceries"
+}

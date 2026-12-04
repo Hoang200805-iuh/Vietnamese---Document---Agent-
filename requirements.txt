@@ -1,0 +1,20 @@
+# Tuần 1 — dữ liệu, schema, eval. Ghim phiên bản: ảnh tổng hợp chỉ sinh lại giống hệt từng byte
+# khi cùng phiên bản numpy / opencv / pillow (nhãn thì luôn giống hệt).
+pydantic==2.14.4
+python-dotenv==1.2.4
+pyyaml==6.0.4
+pillow==12.3.0
+numpy==2.2.6
+opencv-python==5.1.0.95   # biến dạng ảnh tổng hợp + công cụ che thông tin
+rapidfuzz==3.14.5         # so khớp mờ tên cửa hàng / món khi chấm
+pytest==9.2.0
+
+# Các tuần sau (bỏ comment khi tới tuần tương ứng)
+# paddleocr / vietocr                     # tuần 2
+# google-genai                            # tuần 2
+# langgraph                               # tuần 3
+# psycopg[binary] sqlalchemy               # tuần 3
+# qdrant-client FlagEmbedding              # tuần 4
+# fastapi uvicorn                          # tuần 4
+# langfuse deepeval                        # tuần 5
+# streamlit                                # tuần 6

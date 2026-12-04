@@ -1,0 +1,36 @@
+# Bí mật — KHÔNG BAO GIỜ commit
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Dữ liệu: ảnh gốc chưa che thông tin cá nhân chỉ để ở local
+data/raw/
+data/private/
+data/inbox/*
+!data/inbox/sources.txt
+# Hoá đơn tổng hợp: sinh lại được bằng seed -> không commit
+data/synth/
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.heic
+!data/samples/**
+# Cache kết quả model (theo hash ảnh + prompt)
+.cache/
+outputs/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

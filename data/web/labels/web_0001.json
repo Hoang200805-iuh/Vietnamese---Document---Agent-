@@ -1,0 +1,18 @@
+{
+  "merchant": null,
+  "date": null,
+  "items": [
+    {"name": "Vn Coffee", "qty": 2, "unit_price": 45000, "line_total": 90000},
+    {"name": "Fanta", "qty": 1, "unit_price": 30000, "line_total": 30000},
+    {"name": "alba water sparkling", "qty": 2, "unit_price": 60000, "line_total": 120000},
+    {"name": "Vietnamese Spring Roll Combo", "qty": 1, "unit_price": 115000, "line_total": 115000},
+    {"name": "Thai Curry Prawns", "qty": 1, "unit_price": 250000, "line_total": 250000},
+    {"name": "Goat cheese and Chorizo panini", "qty": 1, "unit_price": 170000, "line_total": 170000},
+    {"name": "Grilled Beef Salad", "qty": 1, "unit_price": 255000, "line_total": 255000}
+  ],
+  "subtotal": null,
+  "discount": 0,
+  "total": 1030000,
+  "payment_method": null,
+  "category": "food_and_drink"
+}

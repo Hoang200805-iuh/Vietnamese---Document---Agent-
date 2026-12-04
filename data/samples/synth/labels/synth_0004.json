@@ -1,0 +1,47 @@
+{
+  "merchant": "Cafe Góc Nhỏ",
+  "date": "2026-10-20",
+  "items": [
+    {
+      "name": "Espresso",
+      "qty": 4,
+      "unit_price": 38000,
+      "line_total": 152000
+    },
+    {
+      "name": "Sinh tố xoài",
+      "qty": 3,
+      "unit_price": 38000,
+      "line_total": 114000
+    },
+    {
+      "name": "Bánh mì que pate",
+      "qty": 2,
+      "unit_price": 16000,
+      "line_total": 32000
+    },
+    {
+      "name": "Cà phê đen đá",
+      "qty": 2,
+      "unit_price": 30000,
+      "line_total": 60000
+    },
+    {
+      "name": "Cacao đá",
+      "qty": 2,
+      "unit_price": 39000,
+      "line_total": 78000
+    },
+    {
+      "name": "Trà chanh giã tay",
+      "qty": 2,
+      "unit_price": 20000,
+      "line_total": 40000
+    }
+  ],
+  "subtotal": 476000,
+  "discount": 0,
+  "total": 476000,
+  "payment_method": "bank_transfer",
+  "category": "food_and_drink"
+}

@@ -1,0 +1,39 @@
+{
+  "seed": 2026,
+  "test_ratio": 0.3,
+  "dev": {
+    "total": 141,
+    "by_source": {
+      "synth": 140,
+      "web": 1
+    },
+    "synth_by_store_type": {
+      "restaurant": 48,
+      "supermarket": 39,
+      "cafe": 40,
+      "convenience": 13
+    },
+    "synth_by_level": {
+      "hard": 31,
+      "medium": 59,
+      "easy": 50
+    }
+  },
+  "test": {
+    "total": 60,
+    "by_source": {
+      "synth": 60
+    },
+    "synth_by_store_type": {
+      "restaurant": 21,
+      "supermarket": 17,
+      "cafe": 17,
+      "convenience": 5
+    },
+    "synth_by_level": {
+      "easy": 21,
+      "medium": 26,
+      "hard": 13
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "merchant": "Nhà Cà Phê Mây Trắng",
+  "date": "2026-11-01",
+  "items": [
+    {
+      "name": "Nước dừa tươi",
+      "qty": 1,
+      "unit_price": 28000,
+      "line_total": 28000
+    },
+    {
+      "name": "Cà phê đen đá",
+      "qty": 1,
+      "unit_price": 20000,
+      "line_total": 20000
+    },
+    {
+      "name": "Cà phê muối",
+      "qty": 2,
+      "unit_price": 45000,
+      "line_total": 90000
+    },
+    {
+      "name": "Sinh tố xoài",
+      "qty": 1,
+      "unit_price": 41000,
+      "line_total": 41000
+    }
+  ],
+  "subtotal": null,
+  "discount": 0,
+  "total": 179000,
+  "payment_method": "bank_transfer",
+  "category": "food_and_drink"
+}

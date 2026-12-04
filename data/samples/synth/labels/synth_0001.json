@@ -1,0 +1,35 @@
+{
+  "merchant": "Cà Phê Sân Thượng",
+  "date": "2026-11-15",
+  "items": [
+    {
+      "name": "Bánh croissant bơ",
+      "qty": 1,
+      "unit_price": null,
+      "line_total": 28000
+    },
+    {
+      "name": "Bánh mì que pate",
+      "qty": 1,
+      "unit_price": null,
+      "line_total": 18000
+    },
+    {
+      "name": "Sữa chua đánh đá",
+      "qty": 1,
+      "unit_price": null,
+      "line_total": 27000
+    },
+    {
+      "name": "Bánh tiramisu",
+      "qty": 2,
+      "unit_price": null,
+      "line_total": 92000
+    }
+  ],
+  "subtotal": 165000,
+  "discount": 0,
+  "total": 165000,
+  "payment_method": null,
+  "category": "food_and_drink"
+}

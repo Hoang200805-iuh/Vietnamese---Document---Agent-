@@ -1,0 +1,35 @@
+{
+  "merchant": "Nhà Cà Phê Mây Trắng",
+  "date": "2026-11-30",
+  "items": [
+    {
+      "name": "Nước ép dưa hấu",
+      "qty": 2,
+      "unit_price": 36000,
+      "line_total": 72000
+    },
+    {
+      "name": "Cacao đá",
+      "qty": 1,
+      "unit_price": 31000,
+      "line_total": 31000
+    },
+    {
+      "name": "Trà chanh giã tay",
+      "qty": 2,
+      "unit_price": 25000,
+      "line_total": 50000
+    },
+    {
+      "name": "Sinh tố xoài",
+      "qty": 2,
+      "unit_price": 36000,
+      "line_total": 72000
+    }
+  ],
+  "subtotal": null,
+  "discount": 0,
+  "total": 225000,
+  "payment_method": "bank_transfer",
+  "category": "food_and_drink"
+}
