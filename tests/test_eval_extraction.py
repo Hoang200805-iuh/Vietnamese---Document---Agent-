@@ -79,3 +79,12 @@ def test_item_order_does_not_matter():
     d = gold_dict()
     d["items"] = list(reversed(d["items"]))
     assert run(d)["field_f1_micro"] == 1.0
+
+
+def test_partial_annotation_ignores_unlabeled_fields():
+    # nhãn MC-OCR chỉ có merchant/date/total: món hàng, thanh toán... của dự đoán không bị tính FP
+    gold = Receipt.model_validate({"merchant": "VinCommerce", "date": "2020-08-15", "total": 30900})
+    pred = GOLD.model_copy(update={"merchant": "VinCommerce", "date": GOLD.date.replace(2020, 8, 15), "total": 30900})
+    rep = aggregate([score_document("x", gold, pred, annotated={"merchant", "date", "total"})])
+    assert rep["field_f1_micro"] == 1.0 and rep["total_exact_match"] == 1.0
+    assert rep["per_field"]["items.name"]["f1"] is None and rep["per_field"]["payment_method"]["f1"] is None

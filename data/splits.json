@@ -2,8 +2,9 @@
   "seed": 2026,
   "test_ratio": 0.3,
   "dev": {
-    "total": 141,
+    "total": 245,
     "by_source": {
+      "mcocr": 104,
       "synth": 140,
       "web": 1
     },
@@ -20,8 +21,9 @@
     }
   },
   "test": {
-    "total": 60,
+    "total": 106,
     "by_source": {
+      "mcocr": 46,
       "synth": 60
     },
     "synth_by_store_type": {

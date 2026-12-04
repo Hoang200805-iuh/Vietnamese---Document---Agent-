@@ -1,7 +1,7 @@
 """Chia dev/test cố định (70/30) và ghi ra data/dev/ids.txt, data/test/ids.txt.
 
 - synth: chia phân tầng theo (loại cửa hàng × mức khó) bằng seed cố định -> tập test cân bằng.
-- web/real: gán theo hash(seed + id). Ảnh đã có KHÔNG BAO GIỜ đổi tập khi thêm ảnh mới,
+- web/real/mcocr: gán theo hash(seed + id). Ảnh đã có KHÔNG BAO GIỜ đổi tập khi thêm ảnh mới,
   nên tập test luôn ổn định. Ảnh đánh dấu OUT_OF_SCOPE bị loại.
 
 QUY TẮC: chỉ chỉnh prompt trên dev. Test chỉ chạy khi báo cáo kết quả.
@@ -70,8 +70,9 @@ def main() -> None:
     s_dev, s_test, meta = split_synth()
     w_dev, w_test = split_manifest(DATA / "web_manifest.csv")
     r_dev, r_test = split_manifest(DATA / "real_manifest.csv")
+    m_dev, m_test = split_manifest(DATA / "mcocr_manifest.csv")
 
-    splits = {"dev": sorted(s_dev + w_dev + r_dev), "test": sorted(s_test + w_test + r_test)}
+    splits = {"dev": sorted(s_dev + w_dev + r_dev + m_dev), "test": sorted(s_test + w_test + r_test + m_test)}
     assert not set(splits["dev"]) & set(splits["test"]), "dev và test bị trùng!"
     for name, ids in splits.items():
         (DATA / name).mkdir(exist_ok=True)

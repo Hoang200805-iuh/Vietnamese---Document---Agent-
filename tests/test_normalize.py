@@ -9,6 +9,7 @@ from app.normalize import normalize_text, parse_date, parse_qty, parse_vnd
     ("150.000đ", 150000), ("150,000 VND", 150000), ("150000", 150000), ("150.000 ₫", 150000),
     ("1.234.100", 1234100), ("150k", 150000), ("1,5k", 1500), ("-10.000", -10000),
     (150000.0, 150000), ("45.18", 45), (None, None), ("", None),
+    ("16,200.00", 16200), ("16.200,00", 16200), ("1,234,500.00 VND", 1234500),
 ])
 def test_parse_vnd(raw, expected):
     assert parse_vnd(raw) == expected

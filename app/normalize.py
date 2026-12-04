@@ -34,6 +34,9 @@ def parse_vnd(value) -> int | None:
         mult, s = 1000, s[:-1]
     if not s:
         return None
+    m = re.fullmatch(r"(\d{1,3}(?:([.,])\d{3})+)[.,](\d{1,2})", s)
+    if m and s[m.end(1)] != m.group(2):  # '16,200.00' / '16.200,00': có phần lẻ sau dấu nghìn
+        s = m.group(1)
     if re.fullmatch(r"\d+([.,]\d{1,2})", s):  # số thập phân thật: 45.18 / 1,5k
         v = float(s.replace(",", "."))
     elif re.fullmatch(r"\d{1,3}([.,]\d{3})+|\d+", s):

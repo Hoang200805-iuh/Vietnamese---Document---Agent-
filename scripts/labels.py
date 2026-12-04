@@ -47,7 +47,7 @@ def cmd_check() -> int:
         for p in sorted((base / "labels").glob("*.json")):
             n += 1
             try:
-                r = Receipt.model_validate(json.loads(p.read_text(encoding="utf-8")))
+                r = sample_from_id(p.stem).load_label()  # bỏ khối _meta của nhãn một phần
             except Exception as e:  # noqa: BLE001
                 bad += 1
                 print(f"✗ {p.stem}: {e}".splitlines()[0])
@@ -65,7 +65,7 @@ def cmd_check() -> int:
 
 
 def cmd_todo() -> None:
-    for source in ("web", "real"):
+    for source in ("web", "real", "mcocr"):
         imgs = sorted((SOURCE_DIRS[source] / "images").glob("*.jpg"))
         missing = [p.stem for p in imgs if not sample_from_id(p.stem).has_label]
         print(f"{source}: {len(imgs)} ảnh, thiếu nhãn {len(missing)}: {' '.join(missing) or '-'}")

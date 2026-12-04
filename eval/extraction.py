@@ -130,13 +130,18 @@ class DocResult:
         return all(c.fp == 0 and c.fn == 0 for c in self.fields.values())
 
 
-def score_document(rid: str, gold: Receipt, pred: Receipt | None, text_threshold: float = TEXT_THRESHOLD) -> DocResult:
+def score_document(rid: str, gold: Receipt, pred: Receipt | None, text_threshold: float = TEXT_THRESHOLD,
+                   annotated: set[str] | None = None) -> DocResult:
+    """annotated: tập trường đã gán nhãn (None = tất cả). Trường chưa gán nhãn bị bỏ qua hoàn toàn."""
     res = DocResult(rid, parse_failed=pred is None)
     pred = pred or Receipt()
     for f in SCALAR_FIELDS:
-        score_value(res.fields[f], f, getattr(gold, f), getattr(pred, f), text_threshold)
-    if gold.total is not None:
+        if annotated is None or f in annotated:
+            score_value(res.fields[f], f, getattr(gold, f), getattr(pred, f), text_threshold)
+    if gold.total is not None and (annotated is None or "total" in annotated):
         res.total_match = pred.total == gold.total
+    if annotated is not None and "items" not in annotated:
+        return res
 
     res.n_gold_items, res.n_pred_items = len(gold.items), len(pred.items)
     pairs = match_items(gold.items, pred.items)
@@ -191,8 +196,10 @@ def aggregate(results: list[DocResult]) -> dict:
         "item_f1": rnd(2 * item_p * item_r / (item_p + item_r)) if item_p + item_r else 0.0,
         "perfect_docs": rnd(sum(r.perfect for r in results) / len(results)) if results else None,
         "parse_failures": sum(r.parse_failed for r in results),
-        "per_field": {f: {"precision": rnd(c.precision), "recall": rnd(c.recall), "f1": rnd(c.f1),
-                          "tp": c.tp, "fp": c.fp, "fn": c.fn} for f, c in per_field.items()},
+        # trường không có dữ liệu chấm (vd. items của nhãn một phần) -> None, không phải 1.0
+        "per_field": {f: ({"precision": rnd(c.precision), "recall": rnd(c.recall), "f1": rnd(c.f1)}
+                          if c.tp + c.fp + c.fn else {"precision": None, "recall": None, "f1": None})
+                         | {"tp": c.tp, "fp": c.fp, "fn": c.fn} for f, c in per_field.items()},
     }
 
 
@@ -204,7 +211,7 @@ def evaluate(samples: list[Sample], pred_dir: Path | None, self_test: bool = Fal
             continue
         gold = s.load_label()
         pred = gold.model_copy(deep=True) if self_test else load_pred(pred_dir, s.id)
-        results.append(score_document(s.id, gold, pred, text_threshold))
+        results.append(score_document(s.id, gold, pred, text_threshold, s.annotated_fields))
     return aggregate(results), results
 
 
@@ -214,9 +221,12 @@ def print_report(rep: dict, title: str) -> None:
           f"   R = {rep['field_recall_micro']:.4f}")
     tem = rep["total_exact_match"]
     print(f"Total exact-match: {tem:.4f}" if tem is not None else "Total exact-match: -")
-    print(f"Item F1 (cả dòng đúng): {rep['item_f1']:.4f}   Hoá đơn đúng hoàn toàn: {rep['perfect_docs']:.4f}")
+    print(f"Item F1 (cả dòng đúng): {rep['item_f1']:.4f}   Hoá đơn đúng hoàn toàn (trên các trường có nhãn): {rep['perfect_docs']:.4f}")
     print(f"\n{'Trường':<18}{'P':>8}{'R':>8}{'F1':>8}{'TP':>7}{'FP':>6}{'FN':>6}")
     for f, m in rep["per_field"].items():
+        if m["f1"] is None:
+            print(f"{f:<18}{'-':>8}{'-':>8}{'-':>8}{0:>7}{0:>6}{0:>6}   (không có nhãn)")
+            continue
         print(f"{f:<18}{m['precision']:>8.3f}{m['recall']:>8.3f}{m['f1']:>8.3f}{m['tp']:>7}{m['fp']:>6}{m['fn']:>6}")
 
 
@@ -225,7 +235,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pred-dir", type=Path)
     ap.add_argument("--split", default="dev", choices=["dev", "test"])
-    ap.add_argument("--source", choices=["synth", "web", "real"], help="chỉ chấm 1 nguồn")
+    ap.add_argument("--source", choices=["synth", "web", "real", "mcocr"], help="chỉ chấm 1 nguồn")
     ap.add_argument("--self-test", action="store_true", help="dùng nhãn làm dự đoán (kết quả phải = 1.0)")
     ap.add_argument("--text-threshold", type=float, default=TEXT_THRESHOLD)
     ap.add_argument("--out", type=Path, help="ghi báo cáo JSON (kèm kết quả từng hoá đơn)")

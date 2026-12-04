@@ -1,11 +1,12 @@
 # Dữ liệu
 
-Không chụp được ảnh thật nên bộ dữ liệu kết hợp 2 nguồn:
+Không chụp được ảnh thật nên bộ dữ liệu kết hợp nhiều nguồn:
 
 | Nguồn | ID | Vị trí | Nhãn | Commit? |
 |---|---|---|---|---|
 | **Tổng hợp** (sinh bằng code) | `synth_0001…` | `data/synth/` | Tự động, đúng 100% | Không, sinh lại bằng `--seed 42` |
 | **Ảnh thật từ web** | `web_0001…` | `data/raw/web/` (gốc), `data/web/images/` (đã che) | Gán tay ở Buổi 4 | Chỉ commit nguồn (`web_manifest.csv`) và khung che (`redactions.json`) |
+| **MC-OCR 2021** (ảnh thật chụp điện thoại, chủ yếu siêu thị) | `mcocr_145013xxxxx` | `data/mcocr/` | Nhãn **một phần**: merchant, date, total (từ nhãn gốc cuộc thi) | Không (license không rõ), tải lại bằng `scripts/import_mcocr.py` |
 | *(sau này)* Ảnh tự chụp | `real_0001…` | `data/raw/real/` | Gán tay | Như trên |
 
 ## Sinh dữ liệu tổng hợp
@@ -23,6 +24,20 @@ python scripts/synth_receipts.py --n 200 --seed 42      # khoảng 80 giây
 - Bất biến luôn đúng: `subtotal = Σ line_total`, `total = subtotal − discount`.
 
 **Hạn chế:** ảnh tổng hợp sạch hơn ảnh thật. Vì vậy RESULTS.md luôn ghi **tách riêng** điểm trên ảnh tổng hợp và điểm trên ảnh thật.
+
+## Ảnh thật MC-OCR 2021
+
+```bash
+python scripts/import_mcocr.py --n 150 --seed 2026     # khoảng 1 phút, 33 MB
+python scripts/split_dataset.py
+```
+
+- Nhãn lấy từ bản sao trên Hugging Face: `tqhuyen/MC_OCR2021`. Ảnh lấy từ `wuiynosuy/Bill_dataset_vietnamese`. Đã đối chiếu tận mắt 3 ảnh, nhãn khớp ảnh.
+- Chỉ chọn ảnh có nhãn không mơ hồ (751/1155 ảnh): đúng 1 tên cửa hàng, ngày đọc được, mọi số tổng tiền cùng một giá trị.
+- Tên cửa hàng bị bỏ tiền tố nhãn chữ ("Cửa hàng: X" thành "X"). Nhãn rác thì không chấm merchant ở ảnh đó (5 ảnh).
+- Mỗi cửa hàng tối đa 12 ảnh, vì dữ liệu gốc lệch nặng (2 cửa hàng chiếm 2/3). Kết quả: 150 ảnh, 55 cửa hàng.
+- Nhãn gốc có lỗi chính tả (`THE COFFEE HQUSE`), so khớp mờ chịu được. **Điểm merchant trên MC-OCR chỉ nên tham khảo. Total và date là chỉ số chính trên ảnh thật.**
+- Eval tự bỏ qua các trường chưa có nhãn (khai báo trong `_meta.annotated_fields`).
 
 ## Thêm ảnh thật từ Internet
 

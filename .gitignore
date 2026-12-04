@@ -20,6 +20,8 @@ data/inbox/*
 !data/inbox/sources.txt
 # Hoá đơn tổng hợp: sinh lại được bằng seed -> không commit
 data/synth/
+# MC-OCR 2021: license không rõ -> chỉ dùng local, tải lại bằng scripts/import_mcocr.py
+data/mcocr/
 data/**/*.jpg
 data/**/*.jpeg
 data/**/*.png
