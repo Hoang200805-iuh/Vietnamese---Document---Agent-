@@ -20,7 +20,7 @@ import numpy as np
 
 from app.cache import CACHE_DIR, JsonCache, file_hash, make_key
 from app.ocr.layout import OCRLine, to_text
-from app.ocr.preprocess import box_angles, crop_quad, enhance_contrast, load_image, resize_max, rotate
+from app.ocr.preprocess import box_angles, crop_quad, enhance_contrast, load_image, resize_max
 
 os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")  # bỏ bước dò mạng mỗi lần khởi tạo
 
@@ -36,9 +36,13 @@ class OCRConfig:
     rec_model: str = "vgg_transformer"       # chính xác hơn; vgg_seq2seq nhanh hơn
     max_side: int = 1600
     clahe: bool = True
-    deskew_min_deg: float = 1.5              # nghiêng hơn ngưỡng này thì xoay thẳng rồi phát hiện lại
     min_box_height: int = 8
+    max_box_height_ratio: float = 3.5        # khung cao hơn 3.5× chiều cao chữ trung vị -> loại
     batch_size: int = 32
+
+
+def _quad_height(p: np.ndarray) -> float:
+    return float((np.linalg.norm(p[0] - p[3]) + np.linalg.norm(p[1] - p[2])) / 2) if len(p) == 4 else float(np.ptp(p[:, 1]))
 
 
 @dataclass
@@ -47,7 +51,7 @@ class OCRResult:
     text: str
     width: int
     height: int
-    angle: float = 0.0                       # góc đã xoay thẳng (độ)
+    angle: float = 0.0                       # góc nghiêng ước lượng của ảnh (độ), chỉ để ghi nhận
     timings: dict = field(default_factory=dict)
     cached: bool = False
 
@@ -105,7 +109,11 @@ class OCREngine:
         r = list(self.det.predict(img))[0]
         polys = [np.asarray(p, np.float32).reshape(-1, 2) for p in r["dt_polys"]]
         scores = [float(s) for s in r["dt_scores"]]
-        keep = [i for i, p in enumerate(polys) if np.ptp(p[:, 1]) >= self.cfg.min_box_height]
+        heights = [_quad_height(p) for p in polys]
+        med_h = float(np.median(heights)) if heights else 0.0
+        # bỏ khung quá thấp (nhiễu) và khung cao bất thường (mép giấy, bóng đổ bị nhận nhầm là chữ)
+        keep = [i for i, h in enumerate(heights)
+                if h >= self.cfg.min_box_height and (med_h == 0 or h <= self.cfg.max_box_height_ratio * med_h)]
         return [polys[i] for i in keep], [scores[i] for i in keep]
 
     def _recognize(self, img: np.ndarray, polys: list[np.ndarray]) -> tuple[list[str], list[float]]:
@@ -119,7 +127,7 @@ class OCREngine:
         return texts, probs
 
     def run(self, image_path: str | Path) -> OCRResult:
-        key = make_key("ocr-v1", file_hash(image_path), asdict(self.cfg))
+        key = make_key("ocr-v4", file_hash(image_path), asdict(self.cfg))
         if self.cache and (hit := self.cache.get(key)):
             return OCRResult.from_dict(hit)
 
@@ -129,15 +137,11 @@ class OCREngine:
             img = enhance_contrast(img)
         t1 = time.perf_counter()
         polys, scores = self._detect(img)
-
-        # xoay thẳng: góc trung vị của các dòng chữ dài
+        # Không xoay ảnh rồi phát hiện lại: viền trắng sinh ra khi xoay bị detector nhận nhầm là chữ
+        # và làm mất dòng (đã kiểm chứng trên ảnh nghiêng 12°). Thay vào đó: crop_quad nắn thẳng
+        # TỪNG dòng, còn layout.group_rows dùng độ nghiêng cục bộ khi gom hàng. Góc chỉ để ghi nhận.
         angles = box_angles(polys)
         angle = float(np.median(angles)) if len(angles) >= 3 else 0.0
-        if abs(angle) >= self.cfg.deskew_min_deg:
-            img = rotate(img, angle)
-            polys, scores = self._detect(img)
-        else:
-            angle = 0.0
         t2 = time.perf_counter()
 
         texts, probs = self._recognize(img, polys) if polys else ([], [])
@@ -146,7 +150,7 @@ class OCREngine:
         lines = [OCRLine(text=t.strip(), box=p.round(1).tolist(), det_score=round(s, 4), rec_score=round(pr, 4))
                  for t, p, s, pr in zip(texts, polys, scores, probs) if t.strip()]
         res = OCRResult(
-            lines=lines, text=to_text(lines), width=img.shape[1], height=img.shape[0], angle=round(angle, 2),
+            lines=lines, text=to_text(lines, angle_deg=angle), width=img.shape[1], height=img.shape[0], angle=round(angle, 2),
             timings={"preprocess": round(t1 - t0, 3), "detect": round(t2 - t1, 3),
                      "recognize": round(t3 - t2, 3), "total": round(t3 - t0, 3)},
         )

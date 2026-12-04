@@ -14,12 +14,15 @@ def load_image(path: str | Path) -> np.ndarray:
     return cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2BGR)
 
 
-def resize_max(img: np.ndarray, max_side: int = 1600) -> tuple[np.ndarray, float]:
+def resize_max(img: np.ndarray, max_side: int = 1600, max_upscale: float = 2.0) -> tuple[np.ndarray, float]:
+    """Đưa cạnh dài về max_side: thu nhỏ ảnh lớn, PHÓNG TO ảnh nhỏ (tối đa max_upscale lần) —
+    ảnh chụp xa/độ phân giải thấp có chữ chỉ ~10px, quá nhỏ để detector và VietOCR đọc ổn định."""
     h, w = img.shape[:2]
-    s = max_side / max(h, w)
-    if s >= 1:
+    s = min(max_side / max(h, w), max_upscale)
+    if abs(s - 1) < 0.05:
         return img, 1.0
-    return cv2.resize(img, (int(w * s), int(h * s)), interpolation=cv2.INTER_AREA), s
+    interp = cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC
+    return cv2.resize(img, (int(w * s), int(h * s)), interpolation=interp), s
 
 
 def enhance_contrast(img: np.ndarray, clip: float = 2.0) -> np.ndarray:

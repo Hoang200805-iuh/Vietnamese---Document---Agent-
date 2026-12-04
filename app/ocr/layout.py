@@ -85,10 +85,24 @@ def group_rows(lines: list[OCRLine], overlap: float = 0.5) -> list[list[OCRLine]
     return [sorted(r, key=lambda l: l.x0) for r in sorted(rows, key=lambda r: min(l.cy for l in r))]
 
 
-def to_text(lines: list[OCRLine], char_w: float | None = None) -> str:
-    """Văn bản giữ bố cục: mỗi hàng 1 dòng, khoảng trắng giữa cột tỉ lệ với khoảng cách thật."""
+def deskew_lines(lines: list[OCRLine], angle_deg: float) -> list[OCRLine]:
+    """Xoay TOẠ ĐỘ khung chữ (không xoay ảnh) ngược góc nghiêng, quanh tâm các khung.
+    Chỉ dùng cho việc gom hàng; text giữ nguyên."""
+    if not lines or abs(angle_deg) < 0.5:
+        return lines
+    pts = np.array([p for l in lines for p in l.box], np.float64)
+    c = pts.mean(axis=0)
+    a = np.radians(-angle_deg)
+    rot = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+    return [OCRLine(l.text, ((np.asarray(l.box) - c) @ rot.T + c).tolist(), l.det_score, l.rec_score) for l in lines]
+
+
+def to_text(lines: list[OCRLine], char_w: float | None = None, angle_deg: float = 0.0) -> str:
+    """Văn bản giữ bố cục: mỗi hàng 1 dòng, khoảng trắng giữa cột tỉ lệ với khoảng cách thật.
+    angle_deg: góc nghiêng ước lượng của ảnh -> nắn thẳng toạ độ trước khi gom hàng."""
     if not lines:
         return ""
+    lines = deskew_lines(lines, angle_deg)
     if char_w is None:  # ước lượng độ rộng 1 ký tự = trung vị (độ rộng khung / số ký tự)
         ws = [(l.x1 - l.x0) / max(len(l.text), 1) for l in lines if l.text]
         char_w = float(np.median(ws)) if ws else 10.0
