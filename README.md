@@ -9,7 +9,9 @@ có bộ đánh giá định lượng, tracing và deploy. *(Đang xây dựng �
 |---|---|---|
 | 1 | Khung repo, Docker, schema Pydantic, dữ liệu (200 hoá đơn tổng hợp + 150 ảnh thật MC-OCR), `eval/extraction.py` | Xong |
 | 2 | Pipeline OCR + 3 baseline trích xuất (regex / VLM / OCR + LLM), bảng so sánh | Xong |
-| 3–6 | Agent LangGraph (self-check + retry), retrieval + Q&A, tracing, UI + deploy | Chưa làm |
+| 3 | Extractor agent LangGraph (ảnh + OCR → Gemini, self-check + retry, phân loại, lưu Postgres) | Xong trên dev (F1 0.988); số trên test đang chờ quota API |
+| 4 | Bộ 60 câu hỏi, retriever bge-m3 + Qdrant (BM25 / dense / hybrid), tool SQL chỉ đọc, Analyst agent, API `/upload` `/chat` | Code xong, recall@5 hybrid 0.797; chấm Q&A đang chờ quota API |
+| 5–6 | Tracing, UI + deploy | Chưa làm |
 
 ## Kết quả tuần 2 — baseline trích xuất (tập test khoá)
 
@@ -90,6 +92,22 @@ Cấu hình từng baseline (model, prompt, giá token, phần cứng) nằm ở
 3. `python scripts/import_colab_vlm.py vlm-hf-results.zip` nhập kết quả về máy.
 
 Gói zip này chứa ảnh MC-OCR, chỉ lưu ở Drive cá nhân, không chia sẻ công khai.
+
+## Chạy agent và hỏi đáp
+
+```bash
+# Tuần 3: Extractor agent (cần GEMINI_API_KEY); --retries 0 / --no-image cho ablation
+python scripts/run_agent.py --split dev --save-db
+python scripts/report_baselines.py --split dev --config eval/configs/week3.yaml
+
+# Tuần 4: dựng kho hỏi đáp (Postgres qa_agent / qa_gold + Qdrant + user chỉ đọc docai_ro)
+python scripts/make_qa.py                         # data/qa_questions.jsonl
+python scripts/build_qa_db.py
+python -m eval.retrieval --split test --schema qa_agent      # recall@5 cho BM25 / dense / hybrid
+python -m eval.qa --split test --judge                        # độ chính xác Q&A theo loại câu hỏi
+
+uvicorn app.api.main:app --reload                 # POST /upload (ảnh hoá đơn), POST /chat {"question": ...}
+```
 
 ## Quy tắc dữ liệu
 

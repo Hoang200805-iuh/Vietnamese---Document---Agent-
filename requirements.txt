@@ -9,12 +9,20 @@ opencv-contrib-python==4.10.0.84  # bản PaddleX yêu cầu; dùng cho biến d
 rapidfuzz==3.14.5         # so khớp mờ tên cửa hàng / món khi chấm
 pytest==9.2.0
 
+# Tuần 3 — Extractor agent + Postgres
+langgraph==1.2.25
+psycopg[binary]==3.3.10
+
+# Tuần 4 — Retriever + Analyst + API
+qdrant-client==1.13.3      # khớp server qdrant/qdrant:v1.13.6 trong docker-compose (lệch > 1 minor bị cảnh báo)
+sentence-transformers==5.7.0   # nhánh 5.x: tương thích transformers 4.57 (bản 6.x đòi transformers 5)
+sqlglot==30.38.0           # phân tích SQL cho guardrail của tool SQL
+fastapi==0.162.5
+uvicorn==0.54.0
+python-multipart==0.0.32
+httpx==0.29.0
+# bge-m3 cần torch: cài theo hướng dẫn trong requirements-ocr.txt
+
 # Các tuần sau (bỏ comment khi tới tuần tương ứng)
-# paddleocr / vietocr -> xem requirements-ocr.txt   # tuần 2
-# google-genai                            # tuần 2
-# langgraph                               # tuần 3
-# psycopg[binary] sqlalchemy               # tuần 3
-# qdrant-client FlagEmbedding              # tuần 4
-# fastapi uvicorn                          # tuần 4
 # langfuse deepeval                        # tuần 5
 # streamlit                                # tuần 6

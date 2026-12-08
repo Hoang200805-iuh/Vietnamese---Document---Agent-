@@ -16,6 +16,12 @@ from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
 from app.normalize import parse_date, parse_qty, parse_vnd
 
 
+def is_rounded(exact: int, total: int) -> bool:
+    """Siêu thị/cửa hàng VN hay làm tròn số tiền phải trả tới 100đ hoặc 1.000đ (420.750 -> 421.000)."""
+    d = abs(total - exact)
+    return 0 < d and ((total % 100 == 0 and d <= 50) or (total % 1000 == 0 and d <= 500))
+
+
 class Category(str, Enum):
     food_and_drink = "food_and_drink"   # quán ăn, cà phê
     groceries = "groceries"             # siêu thị, tạp hoá, cửa hàng tiện lợi
@@ -87,7 +93,7 @@ class Receipt(BaseModel):
             errs.append("Thiếu tổng thanh toán (total).")
         else:
             base = self.subtotal if self.subtotal is not None else (items_sum if self.items else None)
-            if base is not None and abs(base - self.discount - self.total) > tol:
+            if base is not None and abs(base - self.discount - self.total) > tol                     and not is_rounded(base - self.discount, self.total):
                 errs.append(f"Tổng tiền hàng {base} − giảm giá {self.discount} = {base - self.discount}"
                             f" nhưng total = {self.total}.")
         if self.discount and self.subtotal is not None and self.discount > self.subtotal:

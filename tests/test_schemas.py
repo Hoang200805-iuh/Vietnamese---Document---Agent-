@@ -58,3 +58,13 @@ def test_missing_total_is_flagged():
 def test_rejects_invalid(field, value):
     with pytest.raises(ValidationError):
         make(**{field: value})
+
+
+def test_total_rounded_to_100_or_1000_is_consistent():
+    from app.schemas import Receipt, is_rounded
+    assert is_rounded(420750, 421000) and is_rounded(196081, 196100) and is_rounded(1429700, 1430000)
+    assert not is_rounded(125220, 126000) and not is_rounded(18900, 19900) and not is_rounded(500, 500)
+    assert is_rounded(124500, 125000) and is_rounded(124500, 124000)
+    r = Receipt(items=[{"name": "a", "line_total": 420750}], total=421000)
+    assert r.consistency_errors() == []
+    assert Receipt(items=[{"name": "a", "line_total": 125220}], total=126000).consistency_errors()

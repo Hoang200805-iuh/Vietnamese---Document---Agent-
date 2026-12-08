@@ -1,0 +1,31 @@
+# Tuần 3: Extractor agent so với baseline tốt nhất tuần 2 (C) + ablation.
+#   python scripts/run_agent.py --split <split> [--retries 0] [--no-image]
+#   python scripts/report_baselines.py --split <split> --config eval/configs/week3.yaml --out outputs/reports/week3_<split>.md
+# Cùng model (gemini-3.5-flash-lite), cùng OCR, cùng giá token -> khác biệt chỉ do đầu vào / prompt / vòng retry.
+
+baselines:
+  - key: C
+    name: "C — OCR + LLM (tuần 2)"
+    method: gemini
+    preds: outputs/preds/gemini
+    price_per_1m_tokens: {input: 0.30, output: 2.50}
+
+  - key: E0
+    name: "Agent: chỉ OCR, không retry"
+    method: agent-noimg-r0
+    preds: outputs/preds/agent-noimg-r0
+    price_per_1m_tokens: {input: 0.30, output: 2.50}
+
+  - key: E1
+    name: "Agent: ảnh + OCR, không retry"
+    method: agent-r0
+    preds: outputs/preds/agent-r0
+    price_per_1m_tokens: {input: 0.30, output: 2.50}
+
+  - key: E2
+    name: "Agent: ảnh + OCR + self-check, retry ≤ 2"
+    method: agent
+    preds: outputs/preds/agent
+    model: gemini-3.5-flash-lite
+    prompt_version: e-v1
+    price_per_1m_tokens: {input: 0.30, output: 2.50}
