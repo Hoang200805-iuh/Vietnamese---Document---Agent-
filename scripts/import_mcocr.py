@@ -48,6 +48,7 @@ ANNOT_URL = "https://huggingface.co/datasets/tqhuyen/MC_OCR2021/resolve/main/mco
 IMAGE_URL = "https://huggingface.co/datasets/wuiynosuy/Bill_dataset_vietnamese/resolve/main/{img_id}"
 OUT = ROOT / "data" / "mcocr"
 MANIFEST = ROOT / "data" / "mcocr_manifest.csv"
+FIXES = ROOT / "data" / "mcocr_label_fixes.json"
 CACHE = ROOT / ".cache" / "mcocr_train_df.csv"
 UA = {"User-Agent": "vn-docai-agent-dataset-builder/0.1 (research; non-commercial)"}
 
@@ -144,6 +145,8 @@ def main() -> None:
 
     (OUT / "images").mkdir(parents=True, exist_ok=True)
     (OUT / "labels").mkdir(parents=True, exist_ok=True)
+    # nhãn gốc sai đã kiểm tra tận mắt -> sửa (data/mcocr_label_fixes.json, có ghi lý do từng ca)
+    fixes = {k: v for k, v in json.loads(FIXES.read_text(encoding="utf-8")).items() if not k.startswith("_")}
     manifest, failed = [], 0
     for n, (img_id, quality, lab) in enumerate(sorted(chosen), 1):
         rid = "mcocr_" + Path(img_id).stem.replace("mcocr_public_", "").replace("mcocr_", "")
@@ -156,12 +159,15 @@ def main() -> None:
                 print(f"  ! {img_id}: {e}")
                 continue
         fields = ["date", "total"] + (["merchant"] if lab["merchant"] else [])
+        fix = fixes.get(rid, {})
+        lab = {**lab, **{k: v for k, v in fix.items() if k != "reason"}}
         label = dict(lab, _meta={"annotated_fields": fields, "source": "MC-OCR 2021",
                                  "original_id": img_id, "image_quality": round(quality, 4)})
         (OUT / "labels" / f"{rid}.json").write_text(json.dumps(label, ensure_ascii=False, indent=2), encoding="utf-8")
         tier = "low" if quality < tiers[1][0][1] else ("mid" if quality < tiers[2][0][1] else "high")
         manifest.append({"id": rid, "original_id": img_id, "image_quality": round(quality, 4), "quality_tier": tier,
-                         "license": "unknown (MC-OCR 2021, research use)", "public_ok": "false", "note": ""})
+                         "license": "unknown (MC-OCR 2021, research use)", "public_ok": "false",
+                         "note": f"label fixed: {fix['reason']}" if fix else ""})
         if n % 25 == 0:
             print(f"  {n}/{len(chosen)}")
 

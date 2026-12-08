@@ -13,11 +13,20 @@ from app.normalize import normalize_text, parse_date, parse_qty, parse_vnd
 # Token
 # ---------------------------------------------------------------------------
 # số tiền: 1.234.000 | 35,000 | 35 000 | 16,200.00 | 150000 ; không dính chữ số/dấu ở hai bên
-MONEY = r"(?<![\d.,])-?\d{1,3}(?:[.,  ]\d{3})+(?:[.,]\d{2})?(?![\d])|(?<![\d.,])\d{4,9}(?![\d.,])"
+MONEY = r"(?<![\d.,])-?[1-9]\d{0,2}(?:[.,  ]\d{3})+(?:[.,]\d{2})?(?![\d])|(?<![\d.,])\d{4,9}(?![\d.,])"
 MONEY_RE = re.compile(rf"({MONEY})\s*(?:đ|d|₫|vnđ|vnd|VND|VNĐ)?\b", re.IGNORECASE)
 QTY = r"\d{1,3}(?:[.,]\d{1,3})?"
 
 STRIP_ACCENT = lambda s: normalize_text(s, strip_accents=True)  # noqa: E731
+
+
+def _vnd(raw: str | None) -> int | None:
+    """parse_vnd không ném lỗi: chuỗi OCR hỏng -> None."""
+    try:
+        v = parse_vnd(raw)
+    except ValueError:
+        return None
+    return abs(v) if v is not None else None
 
 
 def money_tokens(line: str) -> list[int]:
@@ -200,39 +209,73 @@ def _item(name: str, qty: str, unit_price: int | None, line_total: int) -> dict 
     return {"name": _clean_name(name), "qty": q, "unit_price": unit_price, "line_total": line_total}
 
 
-def parse_items(lines: list[str], total_idx: int | None) -> list[dict]:
-    # vùng món: từ sau dòng tiêu đề bảng / dòng ngày giờ tới trước khối tổng tiền
+P_NAME_PRICE_TOTAL = re.compile(rf"^\s*(.*?[^\W\d_].*?)\s{{2,}}({MONEY})\s+({MONEY})\s*\S*$")  # OCR mất cột SL
+
+
+def _is_numbers_line(ln: str) -> bool:
+    """Dòng chỉ có SL/giá cho tên món ở dòng trên ("2 x 35.000   70.000")."""
+    return bool(P_QTY_UNIT_PRICE_TOTAL.match(ln) or P_QTY_PRICE_TOTAL.match(ln) or P_QTY_PRICE.match(ln))
+
+
+def _is_stop(ln: str) -> bool:
+    # dòng tổng/"Số mặt hàng: 4" luôn có chữ số; "HÓA ĐƠN THANH TOÁN" ở đầu hoá đơn thì không
+    return has_kw(ln, ITEM_STOP) and bool(re.search(r"\d", ln))
+
+
+def item_region(lines: list[str], total_idx: int | None) -> tuple[int, int]:
+    """Vùng món: sau dòng tiêu đề bảng / dòng ngày-giờ-thu ngân, trước dòng tổng đầu tiên."""
     end = total_idx if total_idx is not None else len(lines)
-    for i, ln in enumerate(lines[:end]):
-        if has_kw(ln, ITEM_STOP):
-            end = i
-            break
     start = 0
     for i, ln in enumerate(lines[:end]):
+        if _is_stop(ln):
+            end = i
+            break
         if has_kw(ln, ITEM_HEADER) and not money_tokens(ln) or has_kw(ln, ["ngay", "thu ngan", "ban:", "so hd", "nv:"]):
             start = i + 1
+    return start, end
 
+
+def parse_items(lines: list[str], total_idx: int | None) -> list[dict]:
+    start, end = item_region(lines, total_idx)
+    region = lines[start:end]
     items, pending_name, pending_total = [], None, None
-    for ln in lines[start:end]:
+    last_from_line = None    # item vừa tạo từ 1 dòng đầy đủ -> dòng chữ kế tiếp có thể là phần tên bị xuống dòng
+    for k, ln in enumerate(region):
+        nxt = region[k + 1] if k + 1 < len(region) else ""
+        it = None
         if m := P_QTY_NAME.match(ln):                                  # 2 x Cà phê sữa đá   58.000
-            it = _item(m.group(2), m.group(1), None, abs(parse_vnd(m.group(3))))
+            it = _item(m.group(2), m.group(1), None, _vnd(m.group(3)))
         elif m := P_COLUMNS.match(ln):                                 # Bạc xỉu   2   35.000   70.000
-            it = _item(m.group(1), m.group(2), abs(parse_vnd(m.group(3))), abs(parse_vnd(m.group(4))))
+            it = _item(m.group(1), m.group(2), _vnd(m.group(3)), _vnd(m.group(4)))
         elif pending_name and (m := P_QTY_UNIT_PRICE_TOTAL.match(ln) or P_QTY_PRICE_TOTAL.match(ln)):
             # tên ở dòng trên, dòng này: "2 x 35.000   70.000" / "2 HOP 33,000 33,000" / "2 x 45,000 = 90,000"
-            it = _item(pending_name, m.group(1) or "1", abs(parse_vnd(m.group(2))), abs(parse_vnd(m.group(3))))
+            it = _item(pending_name, m.group(1) or "1", _vnd(m.group(2)), _vnd(m.group(3)))
         elif pending_name and pending_total and (m := P_QTY_PRICE.match(ln)):
             # ảnh nghiêng: thành tiền bị gom lên dòng tên ("Vn Coffee   90,000"), dòng này chỉ còn "2 x 45,000"
-            it = _item(pending_name, m.group(1) or "1", abs(parse_vnd(m.group(2))), pending_total)
+            it = _item(pending_name, m.group(1) or "1", _vnd(m.group(2)), pending_total)
+        elif (m := P_NAME_PRICE_TOTAL.match(ln)) and not has_kw(ln, ITEM_STOP):
+            # "Canh chua        73.000  73.000": OCR bỏ sót cột SL -> suy SL = thành tiền / đơn giá
+            price, total = _vnd(m.group(2)), _vnd(m.group(3))
+            q = total / price if price and total else 0
+            if q and abs(q - round(q)) < 1e-6 and 1 <= q <= 99:
+                it = _item(m.group(1), str(int(round(q))), price, total)
         elif m := P_NAME_TOTAL.match(ln):
-            pending_name, pending_total = m.group(1).strip(), abs(parse_vnd(m.group(2)))
+            pending_name, pending_total = m.group(1).strip(), _vnd(m.group(2))
+            last_from_line = None
             continue
-        else:
+        if it is None:
             if has_letters(ln) and not money_tokens(ln):
-                pending_name, pending_total = ln.strip(), None
+                if last_from_line is not None and not _is_numbers_line(nxt):
+                    # "Lẩu thái hải   2  360.000  720.000" + "sản": nối phần tên bị xuống dòng
+                    last_from_line["name"] = f"{last_from_line['name']} {ln.strip()}"
+                    pending_name = None
+                else:
+                    pending_name, pending_total = ln.strip(), None
+                    last_from_line = None
             continue
-        if it:
-            items.append(it)
+        items.append(it)
+        # chỉ nối tên cho item tạo từ 1 dòng (tên + số cùng dòng); kiểu 2 dòng thì tên đã đủ
+        last_from_line = it if not pending_name else None
         pending_name, pending_total = None, None
     return items
 

@@ -1,0 +1,5 @@
+{
+  "_doc": "Sửa nhãn gốc MC-OCR 2021 sai, đã đối chiếu tận mắt với ảnh. scripts/import_mcocr.py tự áp dụng. Chỉ sửa khi ảnh in rõ giá trị đúng; ghi lý do từng ca.",
+  "mcocr_145014xxdnm": {"total": 18050, "reason": "Ảnh in 'Tiền Thanh Toán: 18 050'; nhãn gốc 1805050 (ghép nhầm hai số). Phát hiện 2026-12-08 khi phân tích lỗi tuần 2."},
+  "mcocr_145014jizcq": {"total": 234375, "reason": "Ảnh in 'Tổng cộng (đã gồm VAT) 234,375'; nhãn gốc 2344375 (thừa chữ số). Phát hiện 2026-12-08 khi phân tích lỗi tuần 2."}
+}

@@ -1,0 +1,47 @@
+# Cấu hình các baseline tuần 2. scripts/report_baselines.py đọc file này để dựng bảng RESULTS.md.
+# preds: thư mục dự đoán do scripts/run_baseline.py --method <method> sinh ra.
+# price_per_1m_tokens: USD / 1 triệu token (null = chạy local, chi phí API = 0).
+
+baselines:
+  - key: A
+    name: "A — OCR + regex"
+    method: rules
+    preds: outputs/preds/rules
+    pipeline: "PaddleOCR (detect) + VietOCR (recognize) -> layout theo dòng -> luật/regex"
+    hardware: "GPU local (RTX 3060 Laptop 6 GB)"
+    price_per_1m_tokens: null
+
+  - key: B
+    name: "B — chỉ VLM"
+    method: vlm-hf
+    preds: outputs/preds/vlm-hf
+    pipeline: "Ảnh (cạnh dài 1280px) -> Qwen2.5-VL-3B-Instruct (transformers, fp16, không lượng tử hoá) -> JSON"
+    model: "Qwen/Qwen2.5-VL-3B-Instruct"
+    prompt_version: b-v4
+    # Chạy trên Colab T4 (colab/run_vlm.py, đóng gói bằng scripts/pack_colab_vlm.py) vì máy local không chạy
+    # được VLM trên GPU với tốc độ đo được:
+    #  - Ollama 0.40.21 + driver NVIDIA 546.92 (CUDA 12.3): runner CUDA crash ("device kernel image is invalid");
+    #    backend Vulkan chạy được nhưng output sai lệch nặng (F1 0.31 so với 0.91 của CUDA trên cùng 8 ảnh dev).
+    #  - transformers + torch CUDA: đúng output nhưng GPU kẹt ở P8 (210 MHz) khi decode -> ~4 token/s, ~90 s/ảnh.
+    # Latency của B vì vậy đo trên GPU KHÁC A/C (T4 vs RTX 3060 Laptop) — chỉ so được tương đối.
+    hardware: "Colab T4 16 GB"
+    price_per_1m_tokens: null
+
+  # Bản GGUF Q4_K_M qua Ollama (app/baselines/vlm.py, --method vlm): dùng lại khi máy chạy được Ollama CUDA.
+  # - key: B-gguf
+  #   name: "B — chỉ VLM (Ollama GGUF Q4_K_M)"
+  #   method: vlm
+  #   preds: outputs/preds/vlm
+  #   price_per_1m_tokens: null
+
+  - key: C
+    name: "C — OCR + LLM"
+    method: gemini
+    preds: outputs/preds/gemini
+    pipeline: "PaddleOCR + VietOCR -> văn bản giữ bố cục -> Gemini (structured output) -> JSON"
+    model: gemini-3.5-flash-lite
+    prompt_version: c-v1
+    hardware: "OCR GPU local + Gemini API"
+    # Giá Standard tier của Gemini Developer API (ai.google.dev/gemini-api/docs/pricing), tra ngày 2026-12-08.
+    # Token ra đã gồm token "thinking". Batch tier rẻ bằng 1/2 ($0.15 / $1.25).
+    price_per_1m_tokens: {input: 0.30, output: 2.50}
