@@ -36,3 +36,6 @@ outputs/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Dữ liệu SFT fine-tune: sinh lại được bằng scripts/build_sft_data.py
+data/sft/

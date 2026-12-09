@@ -80,3 +80,18 @@ def test_score_answer_types():
     assert score_answer({"answer": "e_wallet", "answer_type": "text"}, "Bạn trả bằng ví điện tử.", MERCHANTS)
     assert score_answer({"answer": 11, "answer_type": "month"}, "Tháng 11 chi nhiều nhất", MERCHANTS)
     assert score_answer({"answer": 20223500, "answer_type": "number"}, "20.223.500 đồng", MERCHANTS)
+
+
+def test_date_only_given_when_question_mentions_time():
+    from app.agents.analyst import _mentions_time
+    assert not _mentions_time("Tôi đã mua những món gì ở Mây Trắng?")
+    assert not _mentions_time("Cửa hàng nào tôi chi nhiều nhất?")
+    assert _mentions_time("Hôm nay tôi chi bao nhiêu?")
+    assert _mentions_time("Chi tiêu tháng 3 năm 2025")
+
+
+def test_sql_money_values_are_preformatted():
+    from app.agents.analyst import _fmt_result
+    out = _fmt_result("sql", {"sql": "x", "columns": ["merchant", "total_spent", "receipt_id", "year"],
+                              "rows": [["Mart", 1234100, 4, 2025]], "truncated": False})
+    assert '"1.234.100"' in out and "2025" in out and '"2.025"' not in out and ", 4," in out

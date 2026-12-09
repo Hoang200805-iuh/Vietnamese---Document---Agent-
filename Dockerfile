@@ -30,6 +30,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app
 RUN pip install streamlit==1.65.0 httpx==0.29.0
 COPY ui ./ui
+COPY .streamlit ./.streamlit
 COPY data/samples/synth/images ./data/samples/synth/images
 RUN useradd -m -u 1000 docai
 USER docai

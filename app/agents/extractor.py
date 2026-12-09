@@ -150,3 +150,188 @@ class MultimodalExtractor:
         meta = {**hit["meta"], "cached": cached, "model": self.model}
         log_generation("extract_llm", self.model, text, pred, meta)   # ảnh không gửi lên Langfuse
         return pred, meta
+
+
+# ---------------------------------------------------------------------------
+# Model mở tự host (Ollama, chỉ văn bản OCR): cùng vòng self-check + retry của agent, cùng prompt RETRY.
+# Schema CHẶT hơn bản Gemini: giá trị liệt kê là enum ràng buộc (Ollama sinh theo grammar -> không thể ra
+# "CK ngân hàng"), ngày theo mẫu YYYY-MM-DD. Ngày sai (tháng 19) vẫn lọt grammar -> Pydantic bắt -> retry.
+# ---------------------------------------------------------------------------
+SYSTEM_TEXT = (SYSTEM
+               .replace("Đầu vào gồm ẢNH chụp hoá đơn và VĂN BẢN OCR của chính ảnh đó (giữ bố cục cột).",
+                        "Đầu vào là VĂN BẢN OCR của hoá đơn (giữ bố cục cột).")
+               .replace("- Văn bản OCR giúp đọc số và thứ tự dòng, nhưng hay sai dấu tiếng Việt và đôi khi đọc nhầm chữ số.\n"
+                        "- Ảnh là nguồn đúng: khi OCR và ảnh khác nhau, tin vào ảnh. Dùng ảnh để sửa dấu tên cửa hàng, tên món.\n",
+                        "- Văn bản OCR hay sai dấu tiếng Việt và đôi khi đọc nhầm chữ số: sửa lỗi dấu rõ ràng nếu chắc chắn.\n")
+               .replace("Hãy nhìn lại ẢNH, đọc lại", "Hãy đọc lại"))
+assert SYSTEM_TEXT != SYSTEM and "ẢNH" not in SYSTEM_TEXT, "SYSTEM đổi -> cập nhật SYSTEM_TEXT"
+RETRY_TEXT = RETRY.replace("Hãy nhìn lại ẢNH, đọc lại", "Hãy đọc lại văn bản OCR,")
+
+
+def _strict_schema():
+    from typing import Literal
+
+    from pydantic import BaseModel, Field
+
+    from app.baselines.llm import _Item
+
+    class StrictReceipt(BaseModel):
+        merchant: str | None = None
+        date: str | None = Field(default=None, pattern=r"^20\d\d-[01]\d-[0-3]\d$")
+        items: list[_Item] = Field(default_factory=list)
+        subtotal: int | None = None
+        discount: int = 0
+        total: int | None = None
+        payment_method: Literal["cash", "card", "bank_transfer", "e_wallet"] | None = None
+        category: Literal["food_and_drink", "groceries", "shopping", "other"] | None = None
+    return StrictReceipt
+
+
+def model_labels() -> dict:
+    """Tên model đang dùng cho trích xuất và hỏi đáp (hiển thị ở UI / /health)."""
+    from app.llm import provider_from_env
+    from app.llm.ollama import DEFAULT_MODEL as OLLAMA_DEFAULT, _env
+    if provider_from_env() == "ollama":
+        chat = _env("OLLAMA_MODEL", OLLAMA_DEFAULT)
+        return {"provider": "ollama", "extract_model": _env("OLLAMA_EXTRACT_MODEL", chat), "chat_model": chat}
+    return {"provider": "gemini", "extract_model": _model_name(None),
+            "chat_model": os.environ.get("ANALYST_MODEL") or _model_name(None)}
+
+
+def make_extractor(provider: str | None = None):
+    """LLM_PROVIDER=ollama -> Qwen tự host (OLLAMA_EXTRACT_MODEL, vd. bản fine-tune qwen-receipt-sft;
+    mặc định OLLAMA_MODEL), chỉ đọc văn bản OCR. Ngược lại -> Gemini đọc ảnh + OCR."""
+    from app.llm import provider_from_env
+    if (provider or provider_from_env()) == "ollama":
+        return OllamaExtractor(model=model_labels()["extract_model"])
+    return MultimodalExtractor()
+
+
+class OllamaExtractor:
+    """Cùng interface với MultimodalExtractor (extract(image_path, ocr_text, feedback)) -> cắm thẳng vào graph."""
+    use_image = False
+
+    def __init__(self, model: str | None = None, cache_only: bool = False):
+        from app.llm.ollama import OllamaJSON
+        self.llm = OllamaJSON(namespace="agent_ollama", model=model, cache_only=cache_only)
+        self.model = self.llm.model
+        self.schema = _strict_schema()
+
+    def extract(self, image_path, ocr_text: str, feedback: tuple[dict, list[str]] | None = None
+                ) -> tuple[dict, dict]:
+        s = f"Văn bản OCR của hoá đơn:\n<<<\n{ocr_text}\n>>>"
+        if feedback:
+            prev, errors = feedback
+            s += "\n\n" + RETRY_TEXT.format(prev=json.dumps(prev, ensure_ascii=False),
+                                            errors="\n".join(f"- {e}" for e in errors))
+        return self.llm.generate(SYSTEM_TEXT, s, self.schema)
+
+
+# ---------------------------------------------------------------------------
+# Chọn model trích xuất trên giao diện. VLM (đọc thẳng ảnh) được bọc cho cùng interface với agent;
+# VLM giải mã tham lam nên thử lại cho cùng kết quả -> agent chạy với max_retries=0, bỏ qua bước OCR.
+# Mỗi lúc chỉ giữ 1 VLM trên GPU (6 GB không chứa nổi cả hai).
+# ---------------------------------------------------------------------------
+VLM_KEYS = ("qwen-vl-3b", "vintern-1b")
+
+
+def extractor_choices() -> dict[str, str]:
+    """key -> nhãn hiển thị. Model mặc định (theo LLM_PROVIDER) đứng đầu."""
+    from app.llm import provider_from_env
+    from app.llm.ollama import DEFAULT_MODEL as OLLAMA_DEFAULT, _env
+    text = {"ollama": f"Qwen2.5-7B — đọc văn bản OCR ({_env('OLLAMA_EXTRACT_MODEL', _env('OLLAMA_MODEL', OLLAMA_DEFAULT))})"}
+    if _api_key_present():
+        text["gemini"] = f"Gemini — đọc ảnh + OCR ({_model_name(None)})"
+    if provider_from_env() == "gemini" and "gemini" in text:
+        text = {"gemini": text.pop("gemini"), **text}
+    return {**text,
+            "qwen-vl-3b": "Qwen2.5-VL-3B — đọc thẳng ảnh (GPU, 4-bit)",
+            "vintern-1b": "Vintern-1B-v3.5 — đọc thẳng ảnh (GPU)"}
+
+
+def _api_key_present() -> bool:
+    try:
+        return bool(_api_key())
+    except Exception:  # noqa: BLE001
+        return False
+
+
+class VLMAgentExtractor:
+    """Bọc VLM (extract(image_path) -> (dict, meta)) thành interface của agent."""
+    use_image = True
+
+    def __init__(self, vlm):
+        self.vlm = vlm
+        self.model = vlm.model
+
+    def extract(self, image_path, ocr_text: str = "", feedback=None) -> tuple[dict, dict]:
+        return self.vlm.extract(image_path)
+
+
+_GPU_SLOT: dict = {}
+_GPU_LOCK = __import__("threading").Lock()
+
+
+def _vlm(key: str):
+    with _GPU_LOCK:                                       # nạp sẵn lúc khởi động và request không nạp chồng nhau
+        return _vlm_locked(key)
+
+
+def preload(key: str) -> float:
+    """Nạp model lên GPU/RAM trước (API gọi lúc khởi động) -> lần trích xuất đầu không phải chờ. -> giây."""
+    import time
+    t = time.perf_counter()
+    if key in VLM_KEYS:
+        m = _vlm(key)
+        m._load()
+    elif key == "ollama":
+        from app.llm.ollama import OllamaJSON
+        llm = OllamaJSON(namespace="agent_ollama", model=model_labels()["extract_model"])
+        import json
+        import urllib.request
+        body = {"model": llm.model, "keep_alive": -1}          # nạp vào RAM và giữ luôn (không tự giải phóng)
+        urllib.request.urlopen(urllib.request.Request(f"{llm.url}/api/generate", data=json.dumps(body).encode(),
+                                                      headers={"Content-Type": "application/json"}), timeout=600).read()
+    return round(time.perf_counter() - t, 1)
+
+
+def _vlm_locked(key: str):
+    if key not in _GPU_SLOT:
+        for old in list(_GPU_SLOT):                       # giải phóng VLM khác trước khi nạp model mới
+            _GPU_SLOT.pop(old)
+        import gc
+        gc.collect()
+        try:
+            import torch
+            torch.cuda.empty_cache()
+        except Exception:  # noqa: BLE001
+            pass
+        if key == "qwen-vl-3b":
+            from app.baselines.vlm_hf import HFVLMExtractor
+            _GPU_SLOT[key] = HFVLMExtractor()
+        else:
+            from app.baselines.vintern import VinternExtractor
+            _GPU_SLOT[key] = VinternExtractor()
+    return _GPU_SLOT[key]
+
+
+def make_extractor_by_key(key: str):
+    if key == "ollama":
+        return OllamaExtractor(model=model_labels()["extract_model"] if model_labels()["provider"] == "ollama"
+                               else None)
+    if key == "gemini":
+        return MultimodalExtractor()
+    if key in VLM_KEYS:
+        return _LazyVLM(key)
+    raise ValueError(f"model không hỗ trợ: {key!r}")
+
+
+class _LazyVLM(VLMAgentExtractor):
+    """Chỉ nạp VLM lên GPU ở lần gọi đầu (và nạp lại nếu đã bị VLM khác chiếm chỗ)."""
+
+    def __init__(self, key: str):
+        self.key = key
+        self.model = key
+
+    def extract(self, image_path, ocr_text: str = "", feedback=None) -> tuple[dict, dict]:
+        return _vlm(self.key).extract(image_path)

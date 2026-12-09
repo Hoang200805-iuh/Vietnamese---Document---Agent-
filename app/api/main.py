@@ -20,7 +20,7 @@ from collections import defaultdict, deque
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,6 +30,23 @@ MAX_BYTES = 10 * 1024 * 1024
 ALLOWED = {"image/jpeg": ".jpg", "image/png": ".png"}
 
 app = FastAPI(title="vn-docai-agent", version="0.4")
+
+
+@app.on_event("startup")
+def _preload_models() -> None:
+    """PRELOAD_MODELS=ollama,vintern-1b -> nạp sẵn ở luồng nền (API vẫn nhận request ngay)."""
+    keys = [k.strip() for k in os.environ.get("PRELOAD_MODELS", "").split(",") if k.strip()]
+    if not keys:
+        return
+
+    def run():
+        from app.agents.extractor import preload
+        for k in keys:
+            try:
+                print(f"[preload] {k}: {preload(k)} s", flush=True)
+            except Exception as e:  # noqa: BLE001 — nạp sẵn thất bại không được làm sập API
+                print(f"[preload] {k} lỗi: {e}", flush=True)
+    threading.Thread(target=run, daemon=True, name="preload").start()
 _lock = threading.Lock()      # OCR/GPU + dựng lại chỉ mục: xử lý tuần tự
 
 # Giới hạn request / IP trong cửa sổ trượt (demo công khai: không để 1 người dùng hết quota model của ngày).
@@ -59,16 +76,20 @@ def rate_limit(kind: str, request: Request, window: float = 3600.0) -> None:
 
 # Demo công khai (MULTI_SESSION=1, vd. Hugging Face Spaces): mỗi phiên trình duyệt có kho riêng (schema Postgres +
 # collection Qdrant "s_<id>"), ảnh tải lên chỉ vào kho của phiên đó; kho "demo" (hoá đơn tổng hợp) chỉ đọc, dùng chung.
-# Mặc định (chạy local): 1 kho chung SCHEMA = public như trước.
+# Chạy local (mặc định): 2 kho tách nhau
+#   - MY_SCHEMA (my_receipts): hoá đơn người dùng tải lên -> "Hoá đơn của tôi", lưu lâu dài
+#   - SCHEMA (public): kho mẫu (hoá đơn dev tổng hợp + MC-OCR), chỉ để demo/hỏi thử
+# MY_SCHEMA=public -> quay lại 1 kho chung như trước.
 MULTI_SESSION = os.environ.get("MULTI_SESSION", "0") == "1"
 DEMO_SCHEMA = "demo"
+MY_SCHEMA = os.environ.get("MY_SCHEMA", "my_receipts")
 _SESSION_RE = re.compile(r"^[0-9a-f]{32}$")
 _known_schemas: set[str] = set()
 
 
 def schema_for(request: Request, store: str = "mine") -> str:
     if not MULTI_SESSION:
-        return SCHEMA
+        return SCHEMA if store == "demo" else MY_SCHEMA
     if store == "demo":
         return DEMO_SCHEMA
     sid = request.headers.get("x-session-id", "")
@@ -78,8 +99,8 @@ def schema_for(request: Request, store: str = "mine") -> str:
 
 
 def ensure_session_schema(schema: str) -> None:
-    """Lần đầu phiên tải ảnh: tạo schema + cấp quyền SELECT cho user chỉ đọc của tool SQL."""
-    if not MULTI_SESSION or schema in _known_schemas:
+    """Lần đầu dùng kho (phiên / kho của tôi): tạo schema + cấp quyền SELECT cho user chỉ đọc của tool SQL."""
+    if schema in _known_schemas or schema == SCHEMA:
         return
     from app.db.sql_tool import ensure_readonly_role
     from app.db.store import ReceiptStore
@@ -89,6 +110,19 @@ def ensure_session_schema(schema: str) -> None:
     finally:
         st.close()
     _known_schemas.add(schema)
+
+
+def schema_count(schema: str) -> int:
+    """Số hoá đơn trong kho (0 nếu kho chưa có bảng)."""
+    import psycopg
+
+    from app.db.store import check_schema_name, dsn
+    schema = check_schema_name(schema)
+    with psycopg.connect(dsn(), autocommit=True) as c:
+        if not c.execute("SELECT 1 FROM information_schema.tables WHERE table_schema = %s AND table_name = 'receipts'",
+                         (schema,)).fetchone():
+            return 0
+        return c.execute(f'SELECT count(*) FROM "{schema}".receipts').fetchone()[0]
 
 
 def schema_has_data(schema: str) -> bool:
@@ -104,10 +138,16 @@ def schema_has_data(schema: str) -> bool:
 
 
 @lru_cache(maxsize=32)
-def extractor_graph(schema: str = SCHEMA):
-    from app.agents.graph import build_extractor
+def extractor_graph(schema: str = SCHEMA, model: str | None = None):
+    """model: key trong extractor_choices() (None = mặc định theo LLM_PROVIDER)."""
+    from app.agents.extractor import VLM_KEYS, make_extractor_by_key
+    from app.agents.graph import DEFAULT_MAX_RETRIES, build_extractor
     from app.db.store import ReceiptStore
-    return build_extractor(store=ReceiptStore(schema=schema))
+    retries = int(os.environ.get("EXTRACT_MAX_RETRIES", DEFAULT_MAX_RETRIES))  # Qwen: 0 tốt hơn (hướng 1)
+    if model in VLM_KEYS:
+        retries = 0                               # VLM giải mã tham lam: thử lại cho cùng kết quả
+    ex = make_extractor_by_key(model) if model else None
+    return build_extractor(extractor=ex, store=ReceiptStore(schema=schema), max_retries=retries)
 
 
 @lru_cache(maxsize=32)
@@ -128,6 +168,8 @@ def rebuild_index(schema: str = SCHEMA) -> int:
 
 def _quota_guard(e: Exception) -> None:
     """Lỗi quota/quá tải của LLM -> 503 có thông báo rõ (thay vì 500 chung chung)."""
+    if "Không gọi được Ollama" in str(e):
+        raise HTTPException(503, "Model local (Ollama) chưa chạy, vui lòng thử lại sau.") from e
     code = getattr(e, "code", None)
     if code == 429 or "RESOURCE_EXHAUSTED" in str(e):
         raise HTTPException(503, "Hết quota gọi model hôm nay, vui lòng thử lại sau.") from e
@@ -137,7 +179,7 @@ def _quota_guard(e: Exception) -> None:
 
 class ChatIn(BaseModel):
     question: str
-    store: str = "mine"          # "mine": kho của phiên | "demo": kho hoá đơn mẫu (chỉ khi MULTI_SESSION=1)
+    store: str = "mine"          # "mine": hoá đơn của tôi (hoặc của phiên) | "demo": kho hoá đơn mẫu
 
 
 @app.get("/health")
@@ -155,11 +197,23 @@ def health() -> dict:
         status["qdrant"] = True
     except Exception:  # noqa: BLE001
         pass
-    return {"status": "ok" if all(status.values()) else "degraded", **status, "multi_session": MULTI_SESSION}
+    from app.agents.extractor import extractor_choices, model_labels
+    stores = {}
+    if not MULTI_SESSION and status["postgres"]:
+        try:
+            stores = {"mine": schema_count(MY_SCHEMA), "demo": schema_count(SCHEMA)}
+        except Exception:  # noqa: BLE001
+            pass
+    return {"status": "ok" if all(status.values()) else "degraded", **status, "multi_session": MULTI_SESSION,
+            "stores": stores,
+            **model_labels(), "extractors": extractor_choices()}
 
 
 @app.post("/upload")
-async def upload(request: Request, file: UploadFile = File(...)) -> dict:
+async def upload(request: Request, file: UploadFile = File(...), model: str | None = Form(None)) -> dict:
+    from app.agents.extractor import VLM_KEYS, extractor_choices
+    if model is not None and model not in extractor_choices():
+        raise HTTPException(422, f"Model không hỗ trợ: {model}")
     if file.content_type not in ALLOWED:
         raise HTTPException(415, "Chỉ nhận ảnh JPEG hoặc PNG")
     data = await file.read(MAX_BYTES + 1)
@@ -174,7 +228,10 @@ async def upload(request: Request, file: UploadFile = File(...)) -> dict:
     with _lock, trace_request("upload", input={"filename": file.filename, "bytes": len(data)}) as tr:
         ensure_session_schema(schema)
         try:
-            st = extractor_graph(schema).invoke({"image_path": str(path), "source_id": f"upload:{file.filename}"})
+            inp = {"image_path": str(path), "source_id": f"upload:{file.filename}"}
+            if model in VLM_KEYS:
+                inp["ocr_text"] = ""                  # VLM đọc thẳng ảnh -> bỏ bước OCR
+            st = extractor_graph(schema, model).invoke(inp)
         except Exception as e:  # noqa: BLE001
             _quota_guard(e)
             raise
@@ -184,7 +241,9 @@ async def upload(request: Request, file: UploadFile = File(...)) -> dict:
             tr.update(output={"receipt": st["receipt"], "needs_review": st["needs_review"]})
     flush()
     return {"receipt_id": st.get("db_id"), "receipt": st["receipt"], "needs_review": st["needs_review"],
-            "errors": st["errors"], "attempts": len(st["attempts"]), "category_source": st.get("category_source")}
+            "errors": st["errors"], "attempts": len(st["attempts"]), "category_source": st.get("category_source"),
+            "model": model or "default",
+            "latency": round(sum(a.get("latency", 0) or 0 for a in st["attempts"]), 1)}
 
 
 @app.post("/chat")
@@ -197,7 +256,7 @@ def chat(body: ChatIn, request: Request) -> dict:
     if body.store not in ("mine", "demo"):
         raise HTTPException(422, "store phải là 'mine' hoặc 'demo'")
     schema = schema_for(request, body.store)
-    if MULTI_SESSION and schema != DEMO_SCHEMA and not schema_has_data(schema):
+    if body.store == "mine" and schema != SCHEMA and not schema_has_data(schema):
         return {"answer": "Bạn chưa tải hoá đơn nào lên. Hãy tải ảnh ở tab Trích xuất, hoặc hỏi trên kho hoá đơn mẫu.",
                 "citations": [], "route": None, "sql": None, "search_query": None}
     rate_limit("chat", request)

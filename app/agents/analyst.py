@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from typing import Any, Literal, TypedDict
 
@@ -46,6 +47,8 @@ Quy tắc viết SQL:
 - Chỉ SELECT trên 2 bảng receipts, receipt_items. Không chỉ định schema.
 - So khớp tên cửa hàng / món bằng ILIKE '%...%' (không phân biệt hoa thường), vì tên có thể khác chút ít.
 - Luôn trả kèm id hoá đơn để trích dẫn: với câu tổng hợp dùng array_agg(DISTINCT r.id) AS receipt_ids.
+- CHỈ lọc theo ngày/tháng/năm khi câu hỏi CÓ nhắc thời gian (hôm nay, tuần này, tháng 11, năm 2025...).
+  Câu hỏi không nhắc thời gian ("tổng cộng", "tất cả", "nhiều nhất") = tính trên TẤT CẢ hoá đơn, không WHERE theo ngày.
 - Năm không nói rõ thì hiểu là năm của dữ liệu (xem "Hôm nay").
 - Tiền là số nguyên VND."""
 
@@ -103,8 +106,29 @@ def _fmt_result(route: str, result: Any) -> str:
         return "\n".join(f"[id {h['receipt_id']}] {h['text']}" for h in result) or "(không có hoá đơn nào)"
     if isinstance(result, dict) and "error" in result:
         return f"Lỗi: {result['error']}"
-    return json.dumps({"sql": result["sql"], "columns": result["columns"], "rows": result["rows"],
+    rows = [[_money_str(col, v) for col, v in zip(result["columns"], row)] for row in result["rows"]]
+    return json.dumps({"sql": result["sql"], "columns": result["columns"], "rows": rows,
                        "truncated": result["truncated"]}, ensure_ascii=False, default=str)
+
+
+_TIME_RE = re.compile(r"hôm|tuần|tháng|năm|ngày|nay|qua\b|gần đây|vừa|mới|sáng|chiều|tối|cuối|đầu|"
+                      r"\d{1,2}/\d{1,4}|\b(19|20)\d{2}\b", re.IGNORECASE)
+
+
+def _mentions_time(question: str) -> bool:
+    return bool(_TIME_RE.search(question or ""))
+
+
+_NOT_MONEY = ("id", "year", "month", "day", "count", "nam", "thang", "ngay", "so_", "qty", "sl")
+
+
+def _money_str(col: str, v: Any) -> Any:
+    """Số tiền -> chuỗi đã định dạng "1.234.100" (model nhỏ hay tự định dạng sai: 1.234.100 -> 1.234.000)."""
+    from decimal import Decimal
+    if isinstance(v, bool) or not isinstance(v, (int, float, Decimal)) or abs(v) < 1000 \
+            or any(k in col.lower() for k in _NOT_MONEY):
+        return v
+    return f"{int(round(v)):,}".replace(",", ".")
 
 
 def build_analyst(llm=None, sql_tool=None, index=None, schema: str = "public", today: date | None = None,
@@ -131,7 +155,14 @@ def build_analyst(llm=None, sql_tool=None, index=None, schema: str = "public", t
         return {"llm_calls": (s.get("llm_calls") or 0) + 1, "tokens": tok}
 
     def node_plan(s: AnalystState) -> dict:
-        prompt = f"Hôm nay: {today.isoformat()}\nCâu hỏi: {s['question']}"
+        # câu hỏi trước, ngày hiện tại sau + nói rõ chỉ dùng cho mốc thời gian tương đối: model nhỏ (Qwen-7B)
+        # thấy "Hôm nay: ..." đứng đầu là tự thêm WHERE receipt_date = hôm nay vào mọi câu
+        # Chỉ đưa ngày hiện tại khi câu hỏi có nhắc thời gian: có ngày trong prompt là Qwen lọc theo ngày bất kể câu hỏi
+        prompt = f"Câu hỏi: {s['question']}"
+        if _mentions_time(s["question"]):
+            prompt += f"\n(Ngày hiện tại: {today.isoformat()})"
+        else:
+            prompt += "\n(Câu hỏi không nhắc thời gian: KHÔNG lọc theo ngày.)"
         if force_route:
             prompt += f"\nBắt buộc dùng công cụ: {force_route}"
         if s.get("sql_errors"):
@@ -160,8 +191,12 @@ def build_analyst(llm=None, sql_tool=None, index=None, schema: str = "public", t
         return {"tool_result": index.search(q, k=RETRIEVE_K, mode=retrieve_mode)}
 
     def node_answer(s: AnalystState) -> dict:
-        prompt = (f"Hôm nay: {today.isoformat()}\nCâu hỏi: {s['question']}\n\n"
-                  f"Kết quả công cụ ({s['route']}):\n{_fmt_result(s['route'], s['tool_result'])}")
+        # như node_plan: chỉ đưa ngày khi câu hỏi nhắc thời gian, tránh model nhỏ tự thêm "hôm nay" vào câu trả lời
+        prompt = (f"Câu hỏi: {s['question']}\n\n"
+                  f"Kết quả công cụ ({s['route']}):\n{_fmt_result(s['route'], s['tool_result'])}\n\n"
+                  "(Số tiền trong kết quả đã định dạng sẵn: chép nguyên văn, thêm 'đồng'.)")
+        if _mentions_time(s["question"]):
+            prompt += f"\n(Ngày hiện tại: {today.isoformat()})"
         data, meta = llm.generate(ANSWER_SYSTEM, prompt, Answer)
         allowed = _ids_in(s["tool_result"])
         cites = [c for c in data.get("citations") or [] if c in allowed]

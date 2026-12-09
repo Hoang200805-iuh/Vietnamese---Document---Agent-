@@ -19,3 +19,21 @@ baselines:
     model: qwen2.5:7b-instruct-q4_K_M
     prompt_version: c-v1
     price_per_1m_tokens: {input: 0.0, output: 0.0}
+
+  # Hướng 1: model mở + vòng self-check của agent + schema chặt (enum ràng buộc, mẫu ngày)
+  #   python scripts/run_agent.py --provider ollama --split test [--retries 0]
+  - key: Q1
+    name: "Agent + Qwen2.5-7B, schema chặt, không retry (Colab T4)"
+    method: agent-ollama-r0
+    preds: outputs/preds/agent-ollama-r0
+    model: qwen2.5:7b-instruct-q4_K_M
+    prompt_version: e-v1-text
+    price_per_1m_tokens: {input: 0.0, output: 0.0}
+
+  - key: Q2
+    name: "Agent + Qwen2.5-7B, schema chặt, self-check + retry ≤ 2 (Colab T4)"
+    method: agent-ollama
+    preds: outputs/preds/agent-ollama
+    model: qwen2.5:7b-instruct-q4_K_M
+    prompt_version: e-v1-text
+    price_per_1m_tokens: {input: 0.0, output: 0.0}

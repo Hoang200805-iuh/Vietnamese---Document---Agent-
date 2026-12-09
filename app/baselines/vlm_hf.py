@@ -15,9 +15,10 @@ from __future__ import annotations
 
 import os
 import time
+from pathlib import Path
 
 from app.baselines.vlm import SYSTEM, TEMPLATE, coerce_receipt, parse_json_block
-from app.cache import JsonCache, file_hash, make_key
+from app.cache import CACHE_DIR, JsonCache, file_hash, make_key
 from app.ocr.preprocess import load_image, resize_max
 
 PROMPT_VERSION = "b-v4"          # cùng prompt với bản Ollama
@@ -35,12 +36,24 @@ class HFVLMExtractor:
         self.cache = JsonCache("vlm_hf")
         self._model = self._processor = None
 
+    @property
+    def quantized_dir(self) -> Path:
+        """Bản đã lượng tử hoá NF4 lưu sẵn (~2,5 GB thay vì đọc 7,5 GB rồi lượng tử lại mỗi lần nạp)."""
+        return CACHE_DIR / "models" / (self.model_id.replace("/", "__") + f"-{self.quant}-{self.dtype}")
+
     def _load(self):
         if self._model is not None:
             return
         import torch
         from transformers import AutoProcessor, BitsAndBytesConfig, Qwen2_5_VLForConditionalGeneration
         dt = getattr(torch, self.dtype)
+        qdir = self.quantized_dir
+        if self.quant == "nf4" and (qdir / "config.json").exists():
+            # cùng trọng số NF4 như lượng tử lúc nạp (bitsandbytes lưu nguyên khối 4-bit) -> kết quả không đổi
+            self._model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+                qdir, dtype=dt, device_map="cuda:0", attn_implementation="sdpa").eval()
+            self._processor = AutoProcessor.from_pretrained(self.model_id)   # tokenizer gốc (bản lưu lại lệch regex)
+            return
         q = None
         if self.quant == "nf4":
             q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
@@ -51,6 +64,15 @@ class HFVLMExtractor:
             self.model_id, quantization_config=q, dtype=dt, device_map="cuda:0",
             attn_implementation="sdpa").eval()
         self._processor = AutoProcessor.from_pretrained(self.model_id)
+
+    def save_quantized(self) -> Path:
+        """Lưu bản NF4 để các lần nạp sau nhanh hơn: python -m app.baselines.vlm_hf --save-quantized"""
+        self._load()
+        qdir = self.quantized_dir
+        qdir.mkdir(parents=True, exist_ok=True)
+        self._model.save_pretrained(qdir)
+        self._processor.save_pretrained(qdir)
+        return qdir
 
     def _call(self, image_path) -> tuple[str, dict]:
         import torch
@@ -85,3 +107,9 @@ class HFVLMExtractor:
             self.cache.set(key, hit)
         pred, schema_ok = coerce_receipt(parse_json_block(hit["raw"]))
         return pred, {**hit["meta"], "cached": cached, "model": self.model, "raw_schema_ok": schema_ok}
+
+
+if __name__ == "__main__":
+    import sys
+    if "--save-quantized" in sys.argv:
+        print("Đã lưu:", HFVLMExtractor().save_quantized())

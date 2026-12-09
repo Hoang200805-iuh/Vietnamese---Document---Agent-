@@ -178,6 +178,33 @@ Cấu hình: `eval/configs/week5.yaml`; báo cáo đầy đủ: `outputs/reports
   Model tự host chỉ đáng cân nhắc khi dữ liệu không được rời máy, và khi đó nên giữ trường quan trọng
   (total, date, merchant) — chỗ Qwen 7B đã ngang Gemini — và chấp nhận item kém hơn, hoặc thêm bước self-check như agent.
 
+### Hướng 1: Qwen2.5-7B + vòng self-check của agent + schema chặt (test, chạy trên Colab T4)
+
+Prompt của agent (e-v1, bỏ các câu về ảnh vì Qwen chỉ đọc văn bản OCR), schema ràng buộc enum cho
+payment_method / category và mẫu ngày. Lời gọi model chạy trên Colab T4 (`colab/agent_ollama.ipynb`), cache mang về
+và chấm điểm trên máy bằng `scripts/run_agent.py --provider ollama --cache-only` (cùng OCR, cùng code eval).
+
+| Cấu hình | F1 tổng hợp | Item F1 | Total EM tổng hợp / MC-OCR | F1 MC-OCR | Output sai schema | Lời gọi / ảnh | Cần kiểm tra |
+|---|---|---|---|---|---|---|---|
+| Gemini, prompt C | **0.935** | **0.800** | 0.950 / **0.978** | **0.894** | 0 | 1 | – |
+| Qwen, prompt C | 0.724 | 0.180 | 0.883 / **0.978** | 0.890 | 4 | 1 | – |
+| Qwen + agent, schema chặt, không retry | 0.736 | 0.092 | **0.950** / 0.957 | 0.879 | **0** | 1 | 39 |
+| Qwen + agent, schema chặt, retry ≤ 2 | 0.731 | 0.114 | **0.950** / 0.913 | 0.861 | **0** | 1.57 | 17 |
+
+Latency lời gọi Qwen trên T4: p50 7.7 s, p95 22.2 s / lời gọi (CPU: ~57 s) — vẫn chậm hơn Gemini (~3.5 s).
+
+- **Schema chặt có tác dụng rõ**: hết output sai schema (4 → 0), total EM trên ảnh tổng hợp lên bằng Gemini
+  (0.883 → 0.950), payment_method 0.800 → 0.876, category 0.948 → 0.983.
+- **Dòng món tệ hơn** (item F1 0.180 → 0.092): prompt của agent dặn "chỉ điền đơn giá khi hoá đơn in", Qwen hiểu
+  thành bỏ trống gần hết (unit_price F1 0.404 → 0.292). Prompt viết cho Gemini không chuyển nguyên sang model nhỏ.
+- **Retry làm hại trên ảnh thật**: total EM MC-OCR 0.957 → 0.913 — sửa đúng 1 total nhưng làm hỏng 3 total đang đúng
+  (vd. mcocr_145013jyghf 53000 → 77000, mcocr_145014yworm 33 212 050 → 33 182 050): dòng món OCR đọc thiếu/sai,
+  self-check báo lệch, model **đổi total cho khớp phép cộng sai** dù prompt cấm. Cùng hiện tượng đã thấy ở Gemini
+  khi không có ảnh (tuần 3), nhưng nặng hơn với model yếu. Self-check chỉ an toàn khi model đọc lại được nguồn
+  (ảnh) để kiểm chứng; với model chỉ có văn bản, nên dùng kết quả kiểm tra để **gắn cờ cần người duyệt** thay vì retry.
+- Kết luận: thay Gemini bằng Qwen 7B qua prompt + schema + retry **không thu hẹp được khoảng cách** (0.73 so với
+  0.935). Muốn bỏ API cần hướng 2 (fine-tune trên dữ liệu tổng hợp) hoặc VLM đủ mạnh đọc thẳng ảnh.
+
 ### Observability (Langfuse, dev: 245 request của Extractor agent)
 
 | Bước | p50 | p95 | TB / request |
@@ -206,3 +233,6 @@ và retry khi 503 với thời gian chờ ngắn hơn.
   Sửa: VietOCR không còn tải cấu hình từ vocr.vn (chứng chỉ hết hạn), thứ tự nạp torch/paddle (segfault).
   Tuần 6 (bắt đầu): UI Streamlit, Dockerfile + compose cho API/UI, giới hạn request theo IP, kho theo phiên.
   117 unit test pass.
+- Tuần 5 (hướng 1): agent + Qwen2.5-7B (schema chặt, chạy trên Colab T4, chấm điểm trên máy từ cache):
+  F1 0.736 không retry / 0.731 có retry so với Gemini 0.935; schema chặt hết output sai schema, total EM tổng hợp
+  0.950; retry làm hỏng 3 total ảnh thật (đổi total cho khớp dòng món đọc sai).

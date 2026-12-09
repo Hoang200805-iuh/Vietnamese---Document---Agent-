@@ -24,6 +24,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import ValidationError
 
 from app.agents.category import classify
+from app.agents.repair import repair_items
 from app.baselines.vlm import coerce_receipt
 from app.schemas import Receipt
 from app.tracing import traced
@@ -73,12 +74,14 @@ def validate_receipt(pred: dict) -> tuple[dict, list[str]]:
 
 
 def build_extractor(extractor: Any = None, ocr: Any = None, store: Any = None,
-                    max_retries: int = DEFAULT_MAX_RETRIES, on_event: Callable[[str, dict], None] | None = None):
-    """extractor: có .extract(image_path, ocr_text, feedback=None) -> (dict, meta) — mặc định MultimodalExtractor.
+                    max_retries: int = DEFAULT_MAX_RETRIES, on_event: Callable[[str, dict], None] | None = None,
+                    repair: bool = True):
+    """extractor: có .extract(image_path, ocr_text, feedback=None) -> (dict, meta) — mặc định theo LLM_PROVIDER
+    (gemini: MultimodalExtractor; ollama: OllamaExtractor, model OLLAMA_EXTRACT_MODEL).
     ocr: có .run(path) -> kết quả có .text, .timings — mặc định OCREngine. store: có .save(state) -> id, hoặc None."""
     if extractor is None:
-        from app.agents.extractor import MultimodalExtractor
-        extractor = MultimodalExtractor()
+        from app.agents.extractor import make_extractor
+        extractor = make_extractor()
     log = on_event or (lambda *_: None)
 
     def node_ocr(s: ExtractState) -> dict:
@@ -98,6 +101,11 @@ def build_extractor(extractor: Any = None, ocr: Any = None, store: Any = None,
         feedback = (prev[0]["receipt"], prev[0]["errors"]) if prev else None
         pred, meta = extractor.extract(s["image_path"], s.get("ocr_text", ""), feedback=feedback)
         clean, errors = validate_receipt(pred)
+        if repair and "_parse_error" not in clean:
+            fixed, notes = repair_items(clean, s.get("ocr_text"))   # chỉ lấy số được in trên dòng OCR của món
+            if notes:
+                clean, errors = validate_receipt(fixed)
+                log("repair", {"notes": notes})
         att: Attempt = {"receipt": clean, "errors": errors, "latency": meta.get("latency", 0.0),
                         "in_tokens": meta.get("in_tokens", 0), "out_tokens": meta.get("out_tokens", 0),
                         "cached": meta.get("cached", False)}

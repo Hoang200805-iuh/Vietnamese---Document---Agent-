@@ -1,0 +1,18 @@
+[client]
+toolbarMode = "viewer"          # ẩn nút Deploy / menu dành cho nhà phát triển
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#6366F1"
+backgroundColor = "#0B1020"
+secondaryBackgroundColor = "#141B2F"
+textColor = "#E6E9F2"
+borderColor = "#252E48"
+showWidgetBorder = true
+baseRadius = "0.6rem"
+
+[theme.sidebar]
+backgroundColor = "#0F1528"

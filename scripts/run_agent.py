@@ -55,10 +55,14 @@ def main() -> None:
     ap.add_argument("--save-db", action="store_true")
     ap.add_argument("--cache-only", action="store_true", help="không gọi API; liệt kê hoá đơn còn thiếu")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--provider", default="gemini", choices=["gemini", "ollama"],
+                    help="ollama: Qwen2.5-7B tự host, chỉ văn bản OCR, schema chặt (OLLAMA_URL, OLLAMA_MODEL)")
     ap.add_argument("--name", help="tên thư mục dự đoán (mặc định tự đặt theo cấu hình)")
+    ap.add_argument("--no-repair", action="store_true", help="tắt bước sửa dòng món theo OCR (ablation)")
     a = ap.parse_args()
 
-    name = a.name or ("agent" + ("-noimg" if a.no_image else "") + (f"-r{a.retries}" if a.retries != 2 else ""))
+    name = a.name or ("agent" + ("-ollama" if a.provider == "ollama" else "-noimg" if a.no_image else "")
+                      + (f"-r{a.retries}" if a.retries != 2 else ""))
     samples = [s for s in load_split(a.split, a.source) if s.has_label][: a.limit]
     out_dir = ROOT / "outputs" / "preds" / name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -70,9 +74,13 @@ def main() -> None:
     if a.save_db:
         from app.db.store import ReceiptStore
         store = ReceiptStore()
-    llm = MultimodalExtractor(use_image=not a.no_image, cache_only=a.cache_only)
+    if a.provider == "ollama":
+        from app.agents.extractor import OllamaExtractor
+        llm = OllamaExtractor(cache_only=a.cache_only)
+    else:
+        llm = MultimodalExtractor(use_image=not a.no_image, cache_only=a.cache_only)
     from app.tracing import flush, trace_request
-    graph = build_extractor(extractor=llm, ocr=LockedOCR(), max_retries=a.retries)
+    graph = build_extractor(extractor=llm, ocr=LockedOCR(), max_retries=a.retries, repair=not a.no_repair)
     print(f"{name}: model {llm.model} | ảnh {'có' if llm.use_image else 'không'} | retry tối đa {a.retries}"
           f" | {len(samples)} hoá đơn")
 

@@ -84,6 +84,15 @@ def make_extractor(method: str):
             pred, meta = vlm.extract(sample.image_path)
             return pred, meta["latency"], meta
         return run
+    if method == "vintern":
+        from app.baselines.vintern import VinternExtractor
+        vlm = VinternExtractor()
+        print(f"Model: {vlm.model}")
+
+        def run(sample):
+            pred, meta = vlm.extract(sample.image_path)
+            return pred, meta["latency"], meta
+        return run
     raise SystemExit(f"Chưa hỗ trợ method {method!r}")
 
 

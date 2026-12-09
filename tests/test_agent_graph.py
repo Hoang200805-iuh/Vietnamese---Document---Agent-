@@ -93,3 +93,91 @@ def test_merchant_clusters_merges_ocr_variants_only():
     assert m["Bún Bò Huế 0 Thoa"] == "Bún Bò Huế O Thoa" and m["QUÁN LẦU BẾP LỪA"] == "Quán Lẩu Bếp Lửa"
     assert m["SIÊU THỊ MINI AN PHÚ"] == "Siêu Thị Mini An Phú"          # in hoa toàn bộ -> viết hoa chữ đầu
     assert len(set(m.values())) == 7                                     # 9 tên, 7 cửa hàng: không gộp nhầm
+
+
+def test_ollama_extractor_strict_schema_and_text_prompt():
+    import json as _json
+
+    import pytest
+    from pydantic import ValidationError
+
+    from app.agents.extractor import RETRY_TEXT, SYSTEM_TEXT, _strict_schema
+    sch = _strict_schema()
+    props = sch.model_json_schema()["properties"]
+    assert "bank_transfer" in _json.dumps(props["payment_method"])      # enum ràng buộc, không phải mô tả
+    assert "ẢNH" not in SYSTEM_TEXT and "ẢNH" not in RETRY_TEXT          # model chỉ có văn bản OCR
+    with pytest.raises(ValidationError):
+        sch.model_validate({"payment_method": "CK ngân hàng"})
+
+
+def test_make_extractor_follows_provider(monkeypatch):
+    from app.agents.extractor import MultimodalExtractor, OllamaExtractor, make_extractor, model_labels
+    monkeypatch.setenv("LLM_PROVIDER", "ollama")
+    monkeypatch.setenv("OLLAMA_MODEL", "qwen2.5:7b-instruct-q4_K_M")
+    monkeypatch.setenv("OLLAMA_EXTRACT_MODEL", "qwen-receipt-sft")
+    ex = make_extractor()
+    assert isinstance(ex, OllamaExtractor) and ex.model == "qwen-receipt-sft"
+    assert model_labels() == {"provider": "ollama", "extract_model": "qwen-receipt-sft",
+                              "chat_model": "qwen2.5:7b-instruct-q4_K_M"}
+    assert isinstance(make_extractor("gemini"), MultimodalExtractor)
+
+
+def test_extractor_choices_and_vlm_adapter(monkeypatch):
+    from app.agents import extractor as E
+    monkeypatch.setenv("LLM_PROVIDER", "ollama")
+    ch = E.extractor_choices()
+    assert list(ch)[0] == "ollama" and {"qwen-vl-3b", "vintern-1b"} <= set(ch)
+    calls = []
+
+    class FakeVLM:
+        model = "fake"
+
+        def extract(self, path):
+            calls.append(path)
+            return {"total": 1000}, {"latency": 0.1}
+    monkeypatch.setitem(E._GPU_SLOT, "vintern-1b", FakeVLM())
+    ex = E.make_extractor_by_key("vintern-1b")
+    assert ex.extract("a.jpg", "ocr bỏ qua", feedback=({}, ["x"])) == ({"total": 1000}, {"latency": 0.1})
+    assert calls == ["a.jpg"]
+
+
+def test_repair_items_uses_only_printed_numbers():
+    from app.agents.repair import repair_items
+    ocr = """Tên hàng            Đ.giá  SL        TT
+Sữa tươi đường đen      28,000   1    28,000
+Lipton gỗ            40,000   7    40,000
+Trà đá          2    10,000
+Bánh mì   2 x 15.000    30.000"""
+    r = {"items": [{"name": "Sữa tươi đường đen", "qty": 1, "unit_price": None, "line_total": 28000},
+                   {"name": "Lipton gỗ", "qty": 7, "unit_price": None, "line_total": 40000},
+                   {"name": "Trà đá", "qty": 2, "unit_price": None, "line_total": 10000},
+                   {"name": "Bánh mì", "qty": 2, "unit_price": None, "line_total": 30000}]}
+    fixed, notes = repair_items(r, ocr)
+    it = fixed["items"]
+    assert it[0]["unit_price"] == 28000                       # cột Đ.giá có in
+    assert it[1]["qty"] == 1 and it[1]["unit_price"] == 40000  # SL đọc nhầm 1 -> 7
+    assert it[2]["unit_price"] is None                         # không in đơn giá -> KHÔNG tự chia 10000/2
+    assert it[3]["unit_price"] == 15000
+    assert repair_items(r, None) == (r, [])                    # VLM: không có OCR -> giữ nguyên
+
+
+def test_repair_items_wrapped_names_and_qty_column():
+    from app.agents.repair import repair_items
+    ocr = """Tên hàng    SL   Đ.GIÁ  T.Tiền
+Nước ép      2  36.000  72.000
+dưa hấu
+Cacao đá     1  31.000  31.000
+Trà chanh    2  25.000  50.000
+giã tay
+Sinh tố      2  36.000  72.000
+xoài
+Số mặt hàng:            4
+TỔNG CỘNG:          225.000"""
+    r = {"items": [{"name": "Nước ép", "qty": 1, "unit_price": None, "line_total": 72000},
+                   {"name": "Cacao đá", "qty": 1, "unit_price": 31000, "line_total": 31000},
+                   {"name": "Trà chanh giã tay", "qty": 1, "unit_price": None, "line_total": 50000},
+                   {"name": "Sinh tố xoài", "qty": 1, "unit_price": None, "line_total": 72000}]}
+    it = repair_items(r, ocr)[0]["items"]
+    assert [(i["name"], i["qty"], i["unit_price"]) for i in it] == [
+        ("Nước ép dưa hấu", 2, 36000), ("Cacao đá", 1, 31000),
+        ("Trà chanh giã tay", 2, 25000), ("Sinh tố xoài", 2, 36000)]

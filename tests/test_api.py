@@ -62,3 +62,16 @@ def test_multi_session_isolates_stores(monkeypatch):
             raise AssertionError("phải từ chối")
         except HTTPException as e:
             assert e.status_code == 400
+
+
+def test_local_mode_separates_my_store_from_demo(monkeypatch):
+    """Chạy local: ảnh tải lên + 'Hoá đơn của tôi' -> MY_SCHEMA; 'demo' -> kho mẫu public."""
+    from types import SimpleNamespace
+
+    import app.api.main as m
+    monkeypatch.setattr(m, "MULTI_SESSION", False)
+    monkeypatch.setattr(m, "MY_SCHEMA", "my_receipts")
+    req = SimpleNamespace(headers={})
+    assert m.schema_for(req) == "my_receipts"
+    assert m.schema_for(req, "mine") == "my_receipts"
+    assert m.schema_for(req, "demo") == m.SCHEMA == "public"
