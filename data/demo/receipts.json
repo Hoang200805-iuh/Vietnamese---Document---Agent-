@@ -1,0 +1,6938 @@
+[
+{
+"source_id": "synth_0001",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-11-07",
+"items": [
+{
+"name": "Mì Quảng tôm thịt",
+"qty": 1.0,
+"unit_price": 53000,
+"line_total": 53000
+},
+{
+"name": "Trà đá",
+"qty": 4.0,
+"unit_price": 4000,
+"line_total": 16000
+},
+{
+"name": "Hủ tiếu Nam Vang",
+"qty": 1.0,
+"unit_price": 50000,
+"line_total": 50000
+},
+{
+"name": "Bún chả Hà Nội",
+"qty": 2.0,
+"unit_price": 59000,
+"line_total": 118000
+},
+{
+"name": "Nem rán (đĩa)",
+"qty": 1.0,
+"unit_price": 63000,
+"line_total": 63000
+},
+{
+"name": "Nước suối",
+"qty": 1.0,
+"unit_price": 12000,
+"line_total": 12000
+},
+{
+"name": "Rau muống xào tỏi",
+"qty": 1.0,
+"unit_price": 34000,
+"line_total": 34000
+},
+{
+"name": "Khăn lạnh",
+"qty": 4.0,
+"unit_price": 2500,
+"line_total": 10000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 356000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0003",
+"merchant": "Quán Phở Hương Cũ",
+"date": "2026-09-21",
+"items": [
+{
+"name": "Thêm bánh phở",
+"qty": 1.0,
+"unit_price": 10000,
+"line_total": 10000
+},
+{
+"name": "Bia lon",
+"qty": 4.0,
+"unit_price": 28000,
+"line_total": 112000
+},
+{
+"name": "Nước ngọt lon",
+"qty": 3.0,
+"unit_price": 16000,
+"line_total": 48000
+},
+{
+"name": "Cá kho tộ",
+"qty": 3.0,
+"unit_price": 72000,
+"line_total": 216000
+},
+{
+"name": "Cơm gà xối mỡ",
+"qty": 4.0,
+"unit_price": 62000,
+"line_total": 248000
+},
+{
+"name": "Đậu hũ chiên sả",
+"qty": 1.0,
+"unit_price": 42000,
+"line_total": 42000
+},
+{
+"name": "Hủ tiếu Nam Vang",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Canh chua cá lóc",
+"qty": 1.0,
+"unit_price": 88000,
+"line_total": 88000
+}
+],
+"subtotal": 811000,
+"discount": 162000,
+"total": 649000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0004",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-09-19",
+"items": [
+{
+"name": "Nước mắm cá cơm 500ml",
+"qty": 3.0,
+"unit_price": 44000,
+"line_total": 132000
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 1.0,
+"unit_price": 69000,
+"line_total": 69000
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 22900,
+"line_total": 22900
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 6.0,
+"unit_price": 93000,
+"line_total": 558000
+},
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 1.0,
+"unit_price": 33000,
+"line_total": 33000
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 0.813,
+"unit_price": 30900,
+"line_total": 25100
+},
+{
+"name": "Ức gà phi lê",
+"qty": 0.238,
+"unit_price": 78000,
+"line_total": 18600
+},
+{
+"name": "Cà chua",
+"qty": 1.73,
+"unit_price": 28000,
+"line_total": 48400
+}
+],
+"subtotal": 907000,
+"discount": 0,
+"total": 907000,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0005",
+"merchant": "Mart Xanh Phú Mỹ",
+"date": "2026-11-08",
+"items": [
+{
+"name": "Đường cát trắng 1kg",
+"qty": 1.0,
+"unit_price": 24000,
+"line_total": 24000
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 2.0,
+"unit_price": 163900,
+"line_total": 327800
+},
+{
+"name": "Cải ngọt",
+"qty": 0.699,
+"unit_price": 37000,
+"line_total": 25900
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 3.0,
+"unit_price": 56000,
+"line_total": 168000
+},
+{
+"name": "Cá basa phi lê",
+"qty": 0.368,
+"unit_price": 83900,
+"line_total": 30900
+},
+{
+"name": "Nước mắm cá cơm 500ml",
+"qty": 1.0,
+"unit_price": 49000,
+"line_total": 49000
+},
+{
+"name": "Gạo thơm ST25 túi 5kg",
+"qty": 2.0,
+"unit_price": 195000,
+"line_total": 390000
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 2.0,
+"unit_price": 60900,
+"line_total": 121800
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 6.0,
+"unit_price": 25000,
+"line_total": 150000
+}
+],
+"subtotal": 1287400,
+"discount": 193000,
+"total": 1094400,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0006",
+"merchant": "Cơm Tấm Sài Gòn Xưa",
+"date": "2026-10-28",
+"items": [
+{
+"name": "Lẩu thái hải sản",
+"qty": 2.0,
+"unit_price": 360000,
+"line_total": 720000
+},
+{
+"name": "Đậu hũ chiên sả",
+"qty": 2.0,
+"unit_price": 37000,
+"line_total": 74000
+}
+],
+"subtotal": 794000,
+"discount": 0,
+"total": 794000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0007",
+"merchant": "Tiệm Cà Phê Hạt Nắng",
+"date": "2026-09-02",
+"items": [
+{
+"name": "Thêm shot espresso",
+"qty": 3.0,
+"unit_price": 10000,
+"line_total": 30000
+},
+{
+"name": "Topping thạch cà phê",
+"qty": 1.0,
+"unit_price": 7000,
+"line_total": 7000
+},
+{
+"name": "Nước dừa tươi",
+"qty": 2.0,
+"unit_price": 32000,
+"line_total": 64000
+},
+{
+"name": "Nước cam ép",
+"qty": 1.0,
+"unit_price": 43000,
+"line_total": 43000
+},
+{
+"name": "Cà phê cốt dừa",
+"qty": 4.0,
+"unit_price": 51000,
+"line_total": 204000
+}
+],
+"subtotal": 348000,
+"discount": 0,
+"total": 348000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0012",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-11-24",
+"items": [
+{
+"name": "Canh chua cá lóc",
+"qty": 1.0,
+"unit_price": 73000,
+"line_total": 73000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 2.0,
+"unit_price": 7000,
+"line_total": 14000
+},
+{
+"name": "Cá kho tộ",
+"qty": 3.0,
+"unit_price": 109000,
+"line_total": 327000
+},
+{
+"name": "Hủ tiếu Nam Vang",
+"qty": 4.0,
+"unit_price": 48000,
+"line_total": 192000
+},
+{
+"name": "Cơm tấm sườn bì chả",
+"qty": 2.0,
+"unit_price": 57000,
+"line_total": 114000
+},
+{
+"name": "Nước ngọt lon",
+"qty": 1.0,
+"unit_price": 16000,
+"line_total": 16000
+},
+{
+"name": "Lẩu gà lá é",
+"qty": 2.0,
+"unit_price": 317000,
+"line_total": 634000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 1370000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0013",
+"merchant": "Cà Phê Muối Bà Tư",
+"date": "2026-10-30",
+"items": [
+{
+"name": "Bánh tiramisu",
+"qty": 1.0,
+"unit_price": 37000,
+"line_total": 37000
+}
+],
+"subtotal": 37000,
+"discount": 6000,
+"total": 31000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0014",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-10-12",
+"items": [
+{
+"name": "Bánh xèo miền Tây",
+"qty": 1.0,
+"unit_price": 78000,
+"line_total": 78000
+},
+{
+"name": "Trà đá",
+"qty": 1.0,
+"unit_price": 5000,
+"line_total": 5000
+},
+{
+"name": "Lẩu gà lá é",
+"qty": 4.0,
+"unit_price": 350000,
+"line_total": 1400000
+},
+{
+"name": "Bún chả Hà Nội",
+"qty": 1.0,
+"unit_price": 56000,
+"line_total": 56000
+},
+{
+"name": "Cơm gà xối mỡ",
+"qty": 1.0,
+"unit_price": 65000,
+"line_total": 65000
+},
+{
+"name": "Gà nướng mật ong (nửa con)",
+"qty": 1.0,
+"unit_price": 187000,
+"line_total": 187000
+},
+{
+"name": "Khăn lạnh",
+"qty": 1.0,
+"unit_price": 2500,
+"line_total": 2500
+},
+{
+"name": "Cơm trắng",
+"qty": 1.0,
+"unit_price": 12000,
+"line_total": 12000
+},
+{
+"name": "Cơm tấm sườn bì chả",
+"qty": 4.0,
+"unit_price": 63000,
+"line_total": 252000
+},
+{
+"name": "Cá kho tộ",
+"qty": 2.0,
+"unit_price": 113000,
+"line_total": 226000
+}
+],
+"subtotal": 2283500,
+"discount": 20000,
+"total": 2263500,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0015",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-08-10",
+"items": [
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 1.0,
+"unit_price": 36900,
+"line_total": 36900
+},
+{
+"name": "Cá basa phi lê",
+"qty": 0.594,
+"unit_price": 91900,
+"line_total": 54600
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 1.0,
+"unit_price": 130900,
+"line_total": 130900
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 1.0,
+"unit_price": 25000,
+"line_total": 25000
+}
+],
+"subtotal": 247400,
+"discount": 0,
+"total": 247400,
+"payment_method": "e_wallet",
+"category": "groceries"
+},
+{
+"source_id": "synth_0016",
+"merchant": "Minimart Ngã Tư",
+"date": "2026-09-03",
+"items": [
+{
+"name": "Bia lon 330ml",
+"qty": 1.0,
+"unit_price": 18000,
+"line_total": 18000
+}
+],
+"subtotal": 18000,
+"discount": 0,
+"total": 18000,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0017",
+"merchant": "Cà Phê Muối Bà Tư",
+"date": "2026-08-30",
+"items": [
+{
+"name": "Espresso",
+"qty": 2.0,
+"unit_price": 42000,
+"line_total": 84000
+},
+{
+"name": "Nước ép dưa hấu",
+"qty": 1.0,
+"unit_price": 35000,
+"line_total": 35000
+}
+],
+"subtotal": 119000,
+"discount": 12000,
+"total": 107000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0019",
+"merchant": "Cơm Tấm Sài Gòn Xưa",
+"date": "2026-09-24",
+"items": [
+{
+"name": "Cải thìa xào nấm",
+"qty": 1.0,
+"unit_price": 50000,
+"line_total": 50000
+},
+{
+"name": "Bún riêu cua",
+"qty": 1.0,
+"unit_price": 36000,
+"line_total": 36000
+},
+{
+"name": "Trà đá",
+"qty": 4.0,
+"unit_price": 3500,
+"line_total": 14000
+}
+],
+"subtotal": 100000,
+"discount": 0,
+"total": 100000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0020",
+"merchant": "Cửa Hàng Tiện Lợi 24h Sao Mai",
+"date": "2026-10-24",
+"items": [
+{
+"name": "Kem que socola",
+"qty": 2.0,
+"unit_price": 14000,
+"line_total": 28000
+},
+{
+"name": "Bánh bông lan gói",
+"qty": 1.0,
+"unit_price": 8900,
+"line_total": 8900
+}
+],
+"subtotal": 36900,
+"discount": 5000,
+"total": 31900,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0021",
+"merchant": "Quán Ăn Gia Đình Bảy Hiền",
+"date": "2026-08-23",
+"items": [
+{
+"name": "Rượu nếp (chai)",
+"qty": 1.0,
+"unit_price": 103000,
+"line_total": 103000
+},
+{
+"name": "Canh chua cá lóc",
+"qty": 1.0,
+"unit_price": 90000,
+"line_total": 90000
+},
+{
+"name": "Lẩu thái hải sản",
+"qty": 1.0,
+"unit_price": 385000,
+"line_total": 385000
+},
+{
+"name": "Đậu hũ chiên sả",
+"qty": 1.0,
+"unit_price": 50000,
+"line_total": 50000
+},
+{
+"name": "Cơm tấm sườn bì chả",
+"qty": 2.0,
+"unit_price": 58000,
+"line_total": 116000
+},
+{
+"name": "Khăn lạnh",
+"qty": 1.0,
+"unit_price": 2000,
+"line_total": 2000
+},
+{
+"name": "Rau muống xào tỏi",
+"qty": 1.0,
+"unit_price": 44000,
+"line_total": 44000
+}
+],
+"subtotal": 790000,
+"discount": 0,
+"total": 790000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0022",
+"merchant": "Cà Phê Gió Chiều",
+"date": "2026-08-22",
+"items": [
+{
+"name": "Sinh tố xoài",
+"qty": 1.0,
+"unit_price": 40000,
+"line_total": 40000
+},
+{
+"name": "Trà chanh giã tay",
+"qty": 2.0,
+"unit_price": 21000,
+"line_total": 42000
+},
+{
+"name": "Trà xanh matcha latte",
+"qty": 2.0,
+"unit_price": 51000,
+"line_total": 102000
+},
+{
+"name": "Cappuccino nóng",
+"qty": 1.0,
+"unit_price": 65000,
+"line_total": 65000
+},
+{
+"name": "Bánh croissant bơ",
+"qty": 4.0,
+"unit_price": 27000,
+"line_total": 108000
+},
+{
+"name": "Nước ép dưa hấu",
+"qty": 1.0,
+"unit_price": 37000,
+"line_total": 37000
+}
+],
+"subtotal": 394000,
+"discount": 0,
+"total": 394000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0024",
+"merchant": "Quán Lẩu Bếp Lửa",
+"date": "2026-09-07",
+"items": [
+{
+"name": "Bia lon",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 63000
+},
+{
+"name": "Cơm tấm sườn bì chả",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 50000
+},
+{
+"name": "Bún riêu cua",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 44000
+},
+{
+"name": "Bún chả Hà Nội",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 57000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 8000
+},
+{
+"name": "Trà đá",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 12000
+}
+],
+"subtotal": 234000,
+"discount": 35000,
+"total": 199000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0025",
+"merchant": "Nhà Cà Phê Mây Trắng",
+"date": "2026-09-20",
+"items": [
+{
+"name": "Nước ép dưa hấu",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 28000
+},
+{
+"name": "Nước dừa tươi",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 60000
+},
+{
+"name": "Cà phê sữa đá",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 28000
+},
+{
+"name": "Cà phê muối",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 39000
+}
+],
+"subtotal": 155000,
+"discount": 0,
+"total": 155000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0026",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-09-25",
+"items": [
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 2.0,
+"unit_price": 4500,
+"line_total": 9000
+},
+{
+"name": "Thịt bò thăn",
+"qty": 0.922,
+"unit_price": 329000,
+"line_total": 303300
+},
+{
+"name": "Trứng gà hộp 10 quả",
+"qty": 1.0,
+"unit_price": 34000,
+"line_total": 34000
+},
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 1.0,
+"unit_price": 41900,
+"line_total": 41900
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 1.0,
+"unit_price": 47900,
+"line_total": 47900
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 2.0,
+"unit_price": 47900,
+"line_total": 95800
+},
+{
+"name": "Cải ngọt",
+"qty": 1.416,
+"unit_price": 28900,
+"line_total": 40900
+},
+{
+"name": "Nước mắm cá cơm 500ml",
+"qty": 4.0,
+"unit_price": 51000,
+"line_total": 204000
+},
+{
+"name": "Túi đựng phân huỷ sinh học",
+"qty": 1.0,
+"unit_price": 1000,
+"line_total": 1000
+},
+{
+"name": "Nước tăng lực lon 250ml",
+"qty": 1.0,
+"unit_price": 13900,
+"line_total": 13900
+},
+{
+"name": "Cà chua",
+"qty": 0.785,
+"unit_price": 31000,
+"line_total": 24300
+},
+{
+"name": "Ức gà phi lê",
+"qty": 1.287,
+"unit_price": 98000,
+"line_total": 126100
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 2.0,
+"unit_price": 33900,
+"line_total": 67800
+},
+{
+"name": "Cam sành",
+"qty": 1.725,
+"unit_price": 29000,
+"line_total": 50000
+}
+],
+"subtotal": 1059900,
+"discount": 0,
+"total": 1059900,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0027",
+"merchant": "Cafe Góc Nhỏ",
+"date": "2026-11-15",
+"items": [
+{
+"name": "Trà sữa trân châu đường đen",
+"qty": 1.0,
+"unit_price": 35000,
+"line_total": 35000
+},
+{
+"name": "Sữa chua đánh đá",
+"qty": 1.0,
+"unit_price": 29000,
+"line_total": 29000
+},
+{
+"name": "Sinh tố xoài",
+"qty": 1.0,
+"unit_price": 44000,
+"line_total": 44000
+}
+],
+"subtotal": 108000,
+"discount": 5000,
+"total": 103000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0029",
+"merchant": "Mart Xanh Phú Mỹ",
+"date": "2026-08-27",
+"items": [
+{
+"name": "Bột giặt 3kg",
+"qty": 1.0,
+"unit_price": 167000,
+"line_total": 167000
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 1.421,
+"unit_price": 29000,
+"line_total": 41200
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 1.0,
+"unit_price": 58900,
+"line_total": 58900
+},
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 1.0,
+"unit_price": 7000,
+"line_total": 7000
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 2.0,
+"unit_price": 61000,
+"line_total": 122000
+},
+{
+"name": "Khoai tây Đà Lạt",
+"qty": 1.703,
+"unit_price": 25900,
+"line_total": 44100
+},
+{
+"name": "Gạo thơm ST25 túi 5kg",
+"qty": 1.0,
+"unit_price": 190900,
+"line_total": 190900
+},
+{
+"name": "Cá basa phi lê",
+"qty": 0.315,
+"unit_price": 82000,
+"line_total": 25800
+},
+{
+"name": "Thịt bò thăn",
+"qty": 0.339,
+"unit_price": 290900,
+"line_total": 98600
+},
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 1.304,
+"unit_price": 218000,
+"line_total": 284300
+},
+{
+"name": "Nước tăng lực lon 250ml",
+"qty": 1.0,
+"unit_price": 12900,
+"line_total": 12900
+},
+{
+"name": "Túi đựng phân huỷ sinh học",
+"qty": 2.0,
+"unit_price": 2000,
+"line_total": 4000
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 6.0,
+"unit_price": 16900,
+"line_total": 101400
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 1.0,
+"unit_price": 52900,
+"line_total": 52900
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 1.0,
+"unit_price": 21900,
+"line_total": 21900
+},
+{
+"name": "Nước suối chai 500ml",
+"qty": 3.0,
+"unit_price": 6000,
+"line_total": 18000
+}
+],
+"subtotal": 1250900,
+"discount": 50000,
+"total": 1200900,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0031",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-09-29",
+"items": [
+{
+"name": "Cá basa phi lê",
+"qty": 0.707,
+"unit_price": 89000,
+"line_total": 62900
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Thịt bò thăn",
+"qty": 1.195,
+"unit_price": 376000,
+"line_total": 449300
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 1.0,
+"unit_price": 130000,
+"line_total": 130000
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 1.0,
+"unit_price": 29900,
+"line_total": 29900
+},
+{
+"name": "Nước suối chai 500ml",
+"qty": 1.0,
+"unit_price": 5000,
+"line_total": 5000
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 21900,
+"line_total": 21900
+},
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 1.0,
+"unit_price": 41900,
+"line_total": 41900
+},
+{
+"name": "Đường cát trắng 1kg",
+"qty": 1.0,
+"unit_price": 25900,
+"line_total": 25900
+},
+{
+"name": "Nước rửa chén hương chanh 750ml",
+"qty": 6.0,
+"unit_price": 42900,
+"line_total": 257400
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Cam sành",
+"qty": 0.413,
+"unit_price": 34000,
+"line_total": 14000
+},
+{
+"name": "Khoai tây Đà Lạt",
+"qty": 0.343,
+"unit_price": 34000,
+"line_total": 11700
+}
+],
+"subtotal": 1143900,
+"discount": 0,
+"total": 1143900,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0033",
+"merchant": "Siêu Thị Gia Đình Hoà Bình",
+"date": "2026-10-31",
+"items": [
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 1.586,
+"unit_price": 26900,
+"line_total": 42700
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 1.0,
+"unit_price": 25000,
+"line_total": 25000
+},
+{
+"name": "Dầu gội đầu 650ml",
+"qty": 4.0,
+"unit_price": 132900,
+"line_total": 531600
+},
+{
+"name": "Ức gà phi lê",
+"qty": 1.706,
+"unit_price": 97000,
+"line_total": 165500
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 1.0,
+"unit_price": 77900,
+"line_total": 77900
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 2.0,
+"unit_price": 81000,
+"line_total": 162000
+}
+],
+"subtotal": 1004700,
+"discount": 0,
+"total": 1004700,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0034",
+"merchant": "Minimart Ngã Tư",
+"date": "2026-08-12",
+"items": [
+{
+"name": "Sạc cáp USB-C",
+"qty": 1.0,
+"unit_price": 77900,
+"line_total": 77900
+},
+{
+"name": "Sữa tươi hộp 180ml",
+"qty": 2.0,
+"unit_price": 7900,
+"line_total": 15800
+},
+{
+"name": "Nước tăng lực lon 330ml",
+"qty": 2.0,
+"unit_price": 13900,
+"line_total": 27800
+}
+],
+"subtotal": 121500,
+"discount": 50000,
+"total": 71500,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0035",
+"merchant": "Cà Phê Muối Bà Tư",
+"date": "2026-11-28",
+"items": [
+{
+"name": "Cacao đá",
+"qty": 1.0,
+"unit_price": 44000,
+"line_total": 44000
+},
+{
+"name": "Nước dừa tươi",
+"qty": 2.0,
+"unit_price": 27000,
+"line_total": 54000
+},
+{
+"name": "Sinh tố xoài",
+"qty": 3.0,
+"unit_price": 38000,
+"line_total": 114000
+},
+{
+"name": "Cà phê đen đá",
+"qty": 2.0,
+"unit_price": 33000,
+"line_total": 66000
+},
+{
+"name": "Bánh tiramisu",
+"qty": 1.0,
+"unit_price": 39000,
+"line_total": 39000
+},
+{
+"name": "Sữa chua đánh đá",
+"qty": 3.0,
+"unit_price": 31000,
+"line_total": 93000
+}
+],
+"subtotal": 410000,
+"discount": 82000,
+"total": 328000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0036",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-11-08",
+"items": [
+{
+"name": "Lẩu thái hải sản",
+"qty": 1.0,
+"unit_price": 379000,
+"line_total": 379000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 2.0,
+"unit_price": 5000,
+"line_total": 10000
+},
+{
+"name": "Gỏi cuốn tôm thịt (đĩa)",
+"qty": 2.0,
+"unit_price": 44000,
+"line_total": 88000
+},
+{
+"name": "Canh chua cá lóc",
+"qty": 3.0,
+"unit_price": 74000,
+"line_total": 222000
+},
+{
+"name": "Hủ tiếu Nam Vang",
+"qty": 3.0,
+"unit_price": 66000,
+"line_total": 198000
+},
+{
+"name": "Bún riêu cua",
+"qty": 1.0,
+"unit_price": 45000,
+"line_total": 45000
+},
+{
+"name": "Mì Quảng tôm thịt",
+"qty": 2.0,
+"unit_price": 54000,
+"line_total": 108000
+},
+{
+"name": "Gà nướng mật ong (nửa con)",
+"qty": 4.0,
+"unit_price": 189000,
+"line_total": 756000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 1806000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0037",
+"merchant": "Mart Xanh Phú Mỹ",
+"date": "2026-10-09",
+"items": [
+{
+"name": "Nước mắm cá cơm 500ml",
+"qty": 1.0,
+"unit_price": 36900,
+"line_total": 36900
+},
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 4.0,
+"unit_price": 40900,
+"line_total": 163600
+},
+{
+"name": "Túi đựng phân huỷ sinh học",
+"qty": 1.0,
+"unit_price": 500,
+"line_total": 500
+},
+{
+"name": "Nước rửa chén hương chanh 750ml",
+"qty": 1.0,
+"unit_price": 34900,
+"line_total": 34900
+},
+{
+"name": "Thịt heo ba chỉ",
+"qty": 0.229,
+"unit_price": 186000,
+"line_total": 42600
+},
+{
+"name": "Cam sành",
+"qty": 0.232,
+"unit_price": 25900,
+"line_total": 6000
+}
+],
+"subtotal": 284500,
+"discount": 0,
+"total": 284500,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0038",
+"merchant": "Tiệm Cà Phê Hạt Nắng",
+"date": "2026-11-11",
+"items": [
+{
+"name": "Sinh tố xoài",
+"qty": 1.0,
+"unit_price": 40000,
+"line_total": 40000
+},
+{
+"name": "Sữa chua đánh đá",
+"qty": 1.0,
+"unit_price": 27000,
+"line_total": 27000
+},
+{
+"name": "Trà vải hoa hồng",
+"qty": 1.0,
+"unit_price": 39000,
+"line_total": 39000
+},
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": 46000,
+"line_total": 46000
+},
+{
+"name": "Trà chanh giã tay",
+"qty": 1.0,
+"unit_price": 28000,
+"line_total": 28000
+}
+],
+"subtotal": 180000,
+"discount": 5000,
+"total": 175000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0039",
+"merchant": "Siêu Thị Gia Đình Hoà Bình",
+"date": "2026-10-28",
+"items": [
+{
+"name": "Kem đánh răng 180g",
+"qty": 1.0,
+"unit_price": 30000,
+"line_total": 30000
+},
+{
+"name": "Thịt heo ba chỉ",
+"qty": 0.43,
+"unit_price": 185000,
+"line_total": 79600
+},
+{
+"name": "Cải ngọt",
+"qty": 1.222,
+"unit_price": 31900,
+"line_total": 39000
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 1.429,
+"unit_price": 30000,
+"line_total": 42900
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 1.0,
+"unit_price": 180000,
+"line_total": 180000
+},
+{
+"name": "Thịt bò thăn",
+"qty": 0.914,
+"unit_price": 290000,
+"line_total": 265100
+},
+{
+"name": "Đường cát trắng 1kg",
+"qty": 1.0,
+"unit_price": 27000,
+"line_total": 27000
+}
+],
+"subtotal": 663600,
+"discount": 0,
+"total": 663600,
+"payment_method": null,
+"category": "groceries"
+},
+{
+"source_id": "synth_0040",
+"merchant": "Quán Lẩu Bếp Lửa",
+"date": "2026-11-10",
+"items": [
+{
+"name": "Mì Quảng tôm thịt",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 50000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 228000
+}
+],
+"subtotal": 278000,
+"discount": 56000,
+"total": 222000,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0041",
+"merchant": "Chợ Sạch Bình Minh",
+"date": "2026-11-04",
+"items": [
+{
+"name": "Nước suối chai 500ml",
+"qty": 1.0,
+"unit_price": 5900,
+"line_total": 5900
+},
+{
+"name": "Cà chua",
+"qty": 0.465,
+"unit_price": 33000,
+"line_total": 15300
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 4.0,
+"unit_price": 167000,
+"line_total": 668000
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 1.0,
+"unit_price": 67900,
+"line_total": 67900
+},
+{
+"name": "Đường cát trắng 1kg",
+"qty": 1.0,
+"unit_price": 23900,
+"line_total": 23900
+},
+{
+"name": "Khoai tây Đà Lạt",
+"qty": 0.904,
+"unit_price": 39000,
+"line_total": 35300
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 1.0,
+"unit_price": 79900,
+"line_total": 79900
+},
+{
+"name": "Cải ngọt",
+"qty": 0.371,
+"unit_price": 37900,
+"line_total": 14100
+},
+{
+"name": "Dầu gội đầu 650ml",
+"qty": 1.0,
+"unit_price": 167000,
+"line_total": 167000
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 1.0,
+"unit_price": 40900,
+"line_total": 40900
+},
+{
+"name": "Cam sành",
+"qty": 0.916,
+"unit_price": 30000,
+"line_total": 27500
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 9900,
+"line_total": 9900
+},
+{
+"name": "Ức gà phi lê",
+"qty": 1.473,
+"unit_price": 75000,
+"line_total": 110500
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 1.0,
+"unit_price": 26000,
+"line_total": 26000
+},
+{
+"name": "Túi đựng phân huỷ sinh học",
+"qty": 6.0,
+"unit_price": 2000,
+"line_total": 12000
+},
+{
+"name": "Sữa chua có đường hộp 100g",
+"qty": 1.0,
+"unit_price": 6900,
+"line_total": 6900
+},
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 1.501,
+"unit_price": 119900,
+"line_total": 180000
+}
+],
+"subtotal": 1491000,
+"discount": 0,
+"total": 1491000,
+"payment_method": null,
+"category": "groceries"
+},
+{
+"source_id": "synth_0042",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-08-14",
+"items": [
+{
+"name": "Gạo thơm ST25 túi 5kg",
+"qty": 3.0,
+"unit_price": 185000,
+"line_total": 555000
+},
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 1.0,
+"unit_price": 5000,
+"line_total": 5000
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 2.0,
+"unit_price": 90000,
+"line_total": 180000
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 2.0,
+"unit_price": 21900,
+"line_total": 43800
+},
+{
+"name": "Sữa chua có đường hộp 100g",
+"qty": 2.0,
+"unit_price": 8000,
+"line_total": 16000
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 1.0,
+"unit_price": 83900,
+"line_total": 83900
+},
+{
+"name": "Cải ngọt",
+"qty": 1.704,
+"unit_price": 40000,
+"line_total": 68200
+},
+{
+"name": "Cam sành",
+"qty": 1.777,
+"unit_price": 38000,
+"line_total": 67500
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 1.0,
+"unit_price": 57900,
+"line_total": 57900
+},
+{
+"name": "Nước suối chai 500ml",
+"qty": 2.0,
+"unit_price": 4000,
+"line_total": 8000
+}
+],
+"subtotal": 1085300,
+"discount": 30000,
+"total": 1055300,
+"payment_method": "card",
+"category": "groceries"
+},
+{
+"source_id": "synth_0051",
+"merchant": "Siêu Thị Gia Đình Hoà Bình",
+"date": "2026-11-13",
+"items": [
+{
+"name": "Nước rửa chén hương chanh 750ml",
+"qty": 2.0,
+"unit_price": 41900,
+"line_total": 83800
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 14900,
+"line_total": 14900
+},
+{
+"name": "Khoai tây Đà Lạt",
+"qty": 1.717,
+"unit_price": 39900,
+"line_total": 68500
+},
+{
+"name": "Dầu gội đầu 650ml",
+"qty": 4.0,
+"unit_price": 104000,
+"line_total": 416000
+},
+{
+"name": "Cà chua",
+"qty": 0.443,
+"unit_price": 34900,
+"line_total": 15500
+},
+{
+"name": "Cải ngọt",
+"qty": 1.302,
+"unit_price": 36900,
+"line_total": 48000
+},
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 1.0,
+"unit_price": 41000,
+"line_total": 41000
+},
+{
+"name": "Gạo thơm ST25 túi 5kg",
+"qty": 2.0,
+"unit_price": 176900,
+"line_total": 353800
+}
+],
+"subtotal": 1041500,
+"discount": 0,
+"total": 1041500,
+"payment_method": "card",
+"category": "groceries"
+},
+{
+"source_id": "synth_0052",
+"merchant": "Nhà Cà Phê Mây Trắng",
+"date": "2026-11-13",
+"items": [
+{
+"name": "Trà chanh giã tay",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 60000
+},
+{
+"name": "Sinh tố xoài",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 42000
+},
+{
+"name": "Cà phê sữa đá",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 28000
+}
+],
+"subtotal": 130000,
+"discount": 15000,
+"total": 115000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0054",
+"merchant": "Quán Phở Hương Cũ",
+"date": "2026-10-16",
+"items": [
+{
+"name": "Bún riêu cua",
+"qty": 1.0,
+"unit_price": 52000,
+"line_total": 52000
+},
+{
+"name": "Mực chiên nước mắm",
+"qty": 1.0,
+"unit_price": 134000,
+"line_total": 134000
+},
+{
+"name": "Cơm trắng",
+"qty": 3.0,
+"unit_price": 7000,
+"line_total": 21000
+},
+{
+"name": "Gỏi cuốn tôm thịt (đĩa)",
+"qty": 3.0,
+"unit_price": 37000,
+"line_total": 111000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 1.0,
+"unit_price": 8000,
+"line_total": 8000
+},
+{
+"name": "Sườn nướng than hoa",
+"qty": 1.0,
+"unit_price": 92000,
+"line_total": 92000
+},
+{
+"name": "Bia lon",
+"qty": 4.0,
+"unit_price": 19000,
+"line_total": 76000
+}
+],
+"subtotal": 494000,
+"discount": 0,
+"total": 494000,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0056",
+"merchant": "Chợ Sạch Bình Minh",
+"date": "2026-10-02",
+"items": [
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 1.0,
+"unit_price": 49900,
+"line_total": 49900
+},
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 3.0,
+"unit_price": 7000,
+"line_total": 21000
+},
+{
+"name": "Ức gà phi lê",
+"qty": 0.664,
+"unit_price": 105900,
+"line_total": 70300
+},
+{
+"name": "Thịt bò thăn",
+"qty": 0.407,
+"unit_price": 299900,
+"line_total": 122100
+},
+{
+"name": "Nước rửa chén hương chanh 750ml",
+"qty": 1.0,
+"unit_price": 38000,
+"line_total": 38000
+},
+{
+"name": "Dầu gội đầu 650ml",
+"qty": 1.0,
+"unit_price": 106900,
+"line_total": 106900
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 1.0,
+"unit_price": 38000,
+"line_total": 38000
+},
+{
+"name": "Nước suối chai 500ml",
+"qty": 1.0,
+"unit_price": 6000,
+"line_total": 6000
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 3.0,
+"unit_price": 108900,
+"line_total": 326700
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 1.0,
+"unit_price": 39000,
+"line_total": 39000
+}
+],
+"subtotal": 817900,
+"discount": 82000,
+"total": 735900,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0057",
+"merchant": "Siêu Thị Thành Đạt",
+"date": "2026-11-19",
+"items": [
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 0.371,
+"unit_price": 145000,
+"line_total": 53800
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 4.0,
+"unit_price": 88000,
+"line_total": 352000
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 4.0,
+"unit_price": 21900,
+"line_total": 87600
+},
+{
+"name": "Nước tăng lực lon 250ml",
+"qty": 6.0,
+"unit_price": 12000,
+"line_total": 72000
+},
+{
+"name": "Cá basa phi lê",
+"qty": 0.289,
+"unit_price": 93900,
+"line_total": 27100
+},
+{
+"name": "Nước suối chai 500ml",
+"qty": 1.0,
+"unit_price": 7000,
+"line_total": 7000
+},
+{
+"name": "Dầu gội đầu 650ml",
+"qty": 1.0,
+"unit_price": 104900,
+"line_total": 104900
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 1.0,
+"unit_price": 33900,
+"line_total": 33900
+},
+{
+"name": "Gạo thơm ST25 túi 5kg",
+"qty": 2.0,
+"unit_price": 214900,
+"line_total": 429800
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 4.0,
+"unit_price": 47000,
+"line_total": 188000
+},
+{
+"name": "Thịt bò thăn",
+"qty": 0.965,
+"unit_price": 349900,
+"line_total": 337700
+},
+{
+"name": "Đường cát trắng 1kg",
+"qty": 1.0,
+"unit_price": 28000,
+"line_total": 28000
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 4.0,
+"unit_price": 56900,
+"line_total": 227600
+},
+{
+"name": "Ức gà phi lê",
+"qty": 0.811,
+"unit_price": 92900,
+"line_total": 75300
+},
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 1.0,
+"unit_price": 36900,
+"line_total": 36900
+}
+],
+"subtotal": 2061600,
+"discount": 5000,
+"total": 2056600,
+"payment_method": "card",
+"category": "groceries"
+},
+{
+"source_id": "synth_0058",
+"merchant": "Cà Phê Phố Cũ",
+"date": "2026-08-30",
+"items": [
+{
+"name": "Hướng dương rang",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 20000
+},
+{
+"name": "Cà phê muối",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 37000
+},
+{
+"name": "Bánh croissant bơ",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 26000
+},
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 46000
+}
+],
+"subtotal": 129000,
+"discount": 0,
+"total": 129000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0059",
+"merchant": "Cơm Tấm Sài Gòn Xưa",
+"date": "2026-09-09",
+"items": [
+{
+"name": "Trà đá",
+"qty": 6.0,
+"unit_price": 3500,
+"line_total": 21000
+},
+{
+"name": "Cá kho tộ",
+"qty": 1.0,
+"unit_price": 121000,
+"line_total": 121000
+}
+],
+"subtotal": 142000,
+"discount": 0,
+"total": 142000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0060",
+"merchant": "Siêu Thị Gia Đình Hoà Bình",
+"date": "2026-10-08",
+"items": [
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 1.0,
+"unit_price": 61000,
+"line_total": 61000
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 6.0,
+"unit_price": 32000,
+"line_total": 192000
+},
+{
+"name": "Nước mắm cá cơm 500ml",
+"qty": 6.0,
+"unit_price": 76000,
+"line_total": 456000
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 0.472,
+"unit_price": 31000,
+"line_total": 14600
+}
+],
+"subtotal": 723600,
+"discount": 0,
+"total": 723600,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0062",
+"merchant": "Nhà Hàng Lá Chuối",
+"date": "2026-09-02",
+"items": [
+{
+"name": "Đậu hũ chiên sả",
+"qty": 1.0,
+"unit_price": 37000,
+"line_total": 37000
+},
+{
+"name": "Bún riêu cua",
+"qty": 2.0,
+"unit_price": 46000,
+"line_total": 92000
+},
+{
+"name": "Gỏi cuốn tôm thịt (đĩa)",
+"qty": 2.0,
+"unit_price": 34000,
+"line_total": 68000
+},
+{
+"name": "Canh chua cá lóc",
+"qty": 3.0,
+"unit_price": 82000,
+"line_total": 246000
+},
+{
+"name": "Sườn nướng than hoa",
+"qty": 2.0,
+"unit_price": 95000,
+"line_total": 190000
+},
+{
+"name": "Cơm trắng",
+"qty": 5.0,
+"unit_price": 6000,
+"line_total": 30000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 663000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0064",
+"merchant": "Cơm Tấm Sài Gòn Xưa",
+"date": "2026-08-02",
+"items": [
+{
+"name": "Gà nướng mật ong (nửa con)",
+"qty": 1.0,
+"unit_price": 210000,
+"line_total": 210000
+},
+{
+"name": "Nem rán (đĩa)",
+"qty": 3.0,
+"unit_price": 53000,
+"line_total": 159000
+}
+],
+"subtotal": 369000,
+"discount": 15000,
+"total": 354000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0065",
+"merchant": "Cafe Góc Nhỏ",
+"date": "2026-11-19",
+"items": [
+{
+"name": "Bánh croissant bơ",
+"qty": 1.0,
+"unit_price": 28000,
+"line_total": 28000
+},
+{
+"name": "Trà xanh matcha latte",
+"qty": 1.0,
+"unit_price": 54000,
+"line_total": 54000
+},
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": 49000,
+"line_total": 49000
+}
+],
+"subtotal": 131000,
+"discount": 0,
+"total": 131000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0069",
+"merchant": "Quán Lẩu Bếp Lửa",
+"date": "2026-08-11",
+"items": [
+{
+"name": "Cơm tấm sườn bì chả",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 48000
+},
+{
+"name": "Trà đá",
+"qty": 6.0,
+"unit_price": null,
+"line_total": 18000
+}
+],
+"subtotal": 66000,
+"discount": 0,
+"total": 66000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0070",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-09-17",
+"items": [
+{
+"name": "Phở gà ta",
+"qty": 1.0,
+"unit_price": 69000,
+"line_total": 69000
+},
+{
+"name": "Nước ngọt lon",
+"qty": 1.0,
+"unit_price": 21000,
+"line_total": 21000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 1.0,
+"unit_price": 7000,
+"line_total": 7000
+},
+{
+"name": "Trà đá",
+"qty": 3.0,
+"unit_price": 3000,
+"line_total": 9000
+},
+{
+"name": "Phở bò tái chín",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 1.0,
+"unit_price": 59000,
+"line_total": 59000
+},
+{
+"name": "Cơm trắng",
+"qty": 1.0,
+"unit_price": 8000,
+"line_total": 8000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 220000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0071",
+"merchant": "Cà Phê Sân Thượng",
+"date": "2026-09-16",
+"items": [
+{
+"name": "Nước cam ép",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 43000
+},
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 52000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 95000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0073",
+"merchant": "Cà Phê Phố Cũ",
+"date": "2026-08-23",
+"items": [
+{
+"name": "Cappuccino nóng",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 61000
+},
+{
+"name": "Cà phê đen đá",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 34000
+},
+{
+"name": "Cà phê muối",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 34000
+},
+{
+"name": "Bạc xỉu",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 41000
+},
+{
+"name": "Latte đá",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 90000
+},
+{
+"name": "Nước cam ép",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 41000
+}
+],
+"subtotal": 301000,
+"discount": 0,
+"total": 301000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0074",
+"merchant": "Quán Lẩu Bếp Lửa",
+"date": "2026-11-07",
+"items": [
+{
+"name": "Rau muống xào tỏi",
+"qty": 4.0,
+"unit_price": null,
+"line_total": 160000
+},
+{
+"name": "Lẩu thái hải sản",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 1284000
+},
+{
+"name": "Phở bò tái chín",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 126000
+},
+{
+"name": "Canh chua cá lóc",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 100000
+},
+{
+"name": "Bia lon",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 25000
+},
+{
+"name": "Bún riêu cua",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 94000
+},
+{
+"name": "Khăn lạnh",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 4000
+}
+],
+"subtotal": 1793000,
+"discount": 0,
+"total": 1793000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0076",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-09-02",
+"items": [
+{
+"name": "Cơm gà xối mỡ",
+"qty": 1.0,
+"unit_price": 49000,
+"line_total": 49000
+},
+{
+"name": "Lẩu gà lá é",
+"qty": 1.0,
+"unit_price": 314000,
+"line_total": 314000
+},
+{
+"name": "Mực chiên nước mắm",
+"qty": 2.0,
+"unit_price": 147000,
+"line_total": 294000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 1.0,
+"unit_price": 6000,
+"line_total": 6000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 663000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0077",
+"merchant": "Siêu Thị Gia Đình Hoà Bình",
+"date": "2026-11-24",
+"items": [
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 1.651,
+"unit_price": 216900,
+"line_total": 358100
+},
+{
+"name": "Cá basa phi lê",
+"qty": 1.388,
+"unit_price": 107000,
+"line_total": 148500
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 1.0,
+"unit_price": 129900,
+"line_total": 129900
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 1.0,
+"unit_price": 51000,
+"line_total": 51000
+},
+{
+"name": "Cà chua",
+"qty": 0.231,
+"unit_price": 38000,
+"line_total": 8800
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 1.0,
+"unit_price": 78000,
+"line_total": 78000
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 1.0,
+"unit_price": 43000,
+"line_total": 43000
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 2.0,
+"unit_price": 66900,
+"line_total": 133800
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 2.0,
+"unit_price": 23000,
+"line_total": 46000
+},
+{
+"name": "Gạo thơm ST25 túi 5kg",
+"qty": 2.0,
+"unit_price": 161000,
+"line_total": 322000
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 20900,
+"line_total": 20900
+},
+{
+"name": "Thịt heo ba chỉ",
+"qty": 0.924,
+"unit_price": 186000,
+"line_total": 171900
+}
+],
+"subtotal": 1511900,
+"discount": 76000,
+"total": 1435900,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0079",
+"merchant": "Nhà Cà Phê Mây Trắng",
+"date": "2026-08-22",
+"items": [
+{
+"name": "Nước ép dưa hấu",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 38000
+},
+{
+"name": "Cà phê sữa đá",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 30000
+}
+],
+"subtotal": 68000,
+"discount": 0,
+"total": 68000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0082",
+"merchant": "Siêu Thị Gia Đình Hoà Bình",
+"date": "2026-08-16",
+"items": [
+{
+"name": "Ức gà phi lê",
+"qty": 0.376,
+"unit_price": 85000,
+"line_total": 32000
+},
+{
+"name": "Khoai tây Đà Lạt",
+"qty": 0.565,
+"unit_price": 27000,
+"line_total": 15300
+},
+{
+"name": "Trứng gà hộp 10 quả",
+"qty": 1.0,
+"unit_price": 39000,
+"line_total": 39000
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 6.0,
+"unit_price": 53000,
+"line_total": 318000
+},
+{
+"name": "Cà chua",
+"qty": 1.223,
+"unit_price": 39900,
+"line_total": 48800
+},
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 2.0,
+"unit_price": 4500,
+"line_total": 9000
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 4.0,
+"unit_price": 69000,
+"line_total": 276000
+},
+{
+"name": "Túi đựng phân huỷ sinh học",
+"qty": 2.0,
+"unit_price": 1500,
+"line_total": 3000
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 1.0,
+"unit_price": 54900,
+"line_total": 54900
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 1.0,
+"unit_price": 69900,
+"line_total": 69900
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 1.0,
+"unit_price": 185000,
+"line_total": 185000
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 1.254,
+"unit_price": 26000,
+"line_total": 32600
+}
+],
+"subtotal": 1083500,
+"discount": 0,
+"total": 1083500,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0083",
+"merchant": "Tiệm Cà Phê Hạt Nắng",
+"date": "2026-10-06",
+"items": [
+{
+"name": "Trà xanh matcha latte",
+"qty": 1.0,
+"unit_price": 51000,
+"line_total": 51000
+},
+{
+"name": "Cà phê muối",
+"qty": 1.0,
+"unit_price": 45000,
+"line_total": 45000
+},
+{
+"name": "Sữa chua đánh đá",
+"qty": 1.0,
+"unit_price": 32000,
+"line_total": 32000
+}
+],
+"subtotal": 128000,
+"discount": 0,
+"total": 128000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0084",
+"merchant": "Cà Phê Muối Bà Tư",
+"date": "2026-09-17",
+"items": [
+{
+"name": "Sinh tố xoài",
+"qty": 1.0,
+"unit_price": 39000,
+"line_total": 39000
+},
+{
+"name": "Cà phê đen đá",
+"qty": 2.0,
+"unit_price": 34000,
+"line_total": 68000
+},
+{
+"name": "Cà phê sữa đá",
+"qty": 1.0,
+"unit_price": 28000,
+"line_total": 28000
+},
+{
+"name": "Trà vải hoa hồng",
+"qty": 4.0,
+"unit_price": 51000,
+"line_total": 204000
+},
+{
+"name": "Hướng dương rang",
+"qty": 2.0,
+"unit_price": 13000,
+"line_total": 26000
+},
+{
+"name": "Cà phê muối",
+"qty": 1.0,
+"unit_price": 31000,
+"line_total": 31000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 396000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0085",
+"merchant": "Cà Phê Muối Bà Tư",
+"date": "2026-08-06",
+"items": [
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": 37000,
+"line_total": 37000
+},
+{
+"name": "Nước dừa tươi",
+"qty": 2.0,
+"unit_price": 34000,
+"line_total": 68000
+},
+{
+"name": "Bạc xỉu",
+"qty": 2.0,
+"unit_price": 29000,
+"line_total": 58000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 163000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0087",
+"merchant": "Siêu Thị Gia Đình Hoà Bình",
+"date": "2026-09-25",
+"items": [
+{
+"name": "Nước rửa chén hương chanh 750ml",
+"qty": 4.0,
+"unit_price": 40900,
+"line_total": 163600
+},
+{
+"name": "Nước tăng lực lon 250ml",
+"qty": 2.0,
+"unit_price": 12000,
+"line_total": 24000
+},
+{
+"name": "Cà chua",
+"qty": 0.877,
+"unit_price": 28900,
+"line_total": 25300
+},
+{
+"name": "Khoai tây Đà Lạt",
+"qty": 1.265,
+"unit_price": 32000,
+"line_total": 40500
+},
+{
+"name": "Cá basa phi lê",
+"qty": 1.318,
+"unit_price": 99000,
+"line_total": 130500
+},
+{
+"name": "Ức gà phi lê",
+"qty": 1.267,
+"unit_price": 76000,
+"line_total": 96300
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 4.0,
+"unit_price": 33900,
+"line_total": 135600
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 1.0,
+"unit_price": 20000,
+"line_total": 20000
+},
+{
+"name": "Trứng gà hộp 10 quả",
+"qty": 4.0,
+"unit_price": 40900,
+"line_total": 163600
+},
+{
+"name": "Cải ngọt",
+"qty": 1.794,
+"unit_price": 32000,
+"line_total": 57400
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 20900,
+"line_total": 20900
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 1.0,
+"unit_price": 84900,
+"line_total": 84900
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 1.0,
+"unit_price": 25000,
+"line_total": 25000
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 1.0,
+"unit_price": 61900,
+"line_total": 61900
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 1.599,
+"unit_price": 27000,
+"line_total": 43200
+},
+{
+"name": "Sữa chua có đường hộp 100g",
+"qty": 4.0,
+"unit_price": 5900,
+"line_total": 23600
+}
+],
+"subtotal": 1116300,
+"discount": 167000,
+"total": 949300,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0088",
+"merchant": "Nhà Cà Phê Mây Trắng",
+"date": "2026-09-13",
+"items": [
+{
+"name": "Nước dừa tươi",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 102000
+}
+],
+"subtotal": 102000,
+"discount": 0,
+"total": 102000,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0089",
+"merchant": "Cà Phê Gió Chiều",
+"date": "2026-08-29",
+"items": [
+{
+"name": "Trà xanh matcha latte",
+"qty": 2.0,
+"unit_price": 51000,
+"line_total": 102000
+},
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": 36000,
+"line_total": 36000
+},
+{
+"name": "Latte đá",
+"qty": 2.0,
+"unit_price": 50000,
+"line_total": 100000
+},
+{
+"name": "Bánh tiramisu",
+"qty": 2.0,
+"unit_price": 53000,
+"line_total": 106000
+}
+],
+"subtotal": 344000,
+"discount": 0,
+"total": 344000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0090",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-11-22",
+"items": [
+{
+"name": "Sườn nướng than hoa",
+"qty": 2.0,
+"unit_price": 117000,
+"line_total": 234000
+},
+{
+"name": "Trà đá",
+"qty": 3.0,
+"unit_price": 4000,
+"line_total": 12000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 2.0,
+"unit_price": 61000,
+"line_total": 122000
+},
+{
+"name": "Cải thìa xào nấm",
+"qty": 3.0,
+"unit_price": 44000,
+"line_total": 132000
+},
+{
+"name": "Canh chua cá lóc",
+"qty": 2.0,
+"unit_price": 78000,
+"line_total": 156000
+},
+{
+"name": "Phở gà ta",
+"qty": 1.0,
+"unit_price": 50000,
+"line_total": 50000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 706000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0091",
+"merchant": "Cơm Tấm Sài Gòn Xưa",
+"date": "2026-08-20",
+"items": [
+{
+"name": "Mực chiên nước mắm",
+"qty": 1.0,
+"unit_price": 136000,
+"line_total": 136000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 2.0,
+"unit_price": 76000,
+"line_total": 152000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 1.0,
+"unit_price": 6000,
+"line_total": 6000
+},
+{
+"name": "Gà nướng mật ong (nửa con)",
+"qty": 1.0,
+"unit_price": 244000,
+"line_total": 244000
+},
+{
+"name": "Mì Quảng tôm thịt",
+"qty": 1.0,
+"unit_price": 60000,
+"line_total": 60000
+},
+{
+"name": "Bún chả Hà Nội",
+"qty": 1.0,
+"unit_price": 49000,
+"line_total": 49000
+},
+{
+"name": "Phở bò tái chín",
+"qty": 2.0,
+"unit_price": 60000,
+"line_total": 120000
+},
+{
+"name": "Trà đá",
+"qty": 6.0,
+"unit_price": 4500,
+"line_total": 27000
+}
+],
+"subtotal": 794000,
+"discount": 0,
+"total": 794000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0093",
+"merchant": "Cửa Hàng Tiện Lợi 24h Sao Mai",
+"date": "2026-09-08",
+"items": [
+{
+"name": "Kem que socola",
+"qty": 1.0,
+"unit_price": 15900,
+"line_total": 15900
+},
+{
+"name": "Cơm nắm cá ngừ",
+"qty": 2.0,
+"unit_price": 20900,
+"line_total": 41800
+},
+{
+"name": "Xôi gà xé",
+"qty": 1.0,
+"unit_price": 20000,
+"line_total": 20000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 77700,
+"payment_method": "e_wallet",
+"category": "groceries"
+},
+{
+"source_id": "synth_0094",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-09-25",
+"items": [
+{
+"name": "Bột giặt 3kg",
+"qty": 1.0,
+"unit_price": 155900,
+"line_total": 155900
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 1.0,
+"unit_price": 39900,
+"line_total": 39900
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 1.0,
+"unit_price": 45900,
+"line_total": 45900
+}
+],
+"subtotal": 241700,
+"discount": 20000,
+"total": 221700,
+"payment_method": "card",
+"category": "groceries"
+},
+{
+"source_id": "synth_0095",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-09-29",
+"items": [
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 1.749,
+"unit_price": 137900,
+"line_total": 241200
+},
+{
+"name": "Đường cát trắng 1kg",
+"qty": 1.0,
+"unit_price": 27900,
+"line_total": 27900
+},
+{
+"name": "Sữa chua có đường hộp 100g",
+"qty": 3.0,
+"unit_price": 6900,
+"line_total": 20700
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 1.0,
+"unit_price": 29900,
+"line_total": 29900
+},
+{
+"name": "Gạo thơm ST25 túi 5kg",
+"qty": 1.0,
+"unit_price": 192900,
+"line_total": 192900
+},
+{
+"name": "Cà chua",
+"qty": 0.866,
+"unit_price": 40000,
+"line_total": 34600
+}
+],
+"subtotal": 547200,
+"discount": 0,
+"total": 547200,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0099",
+"merchant": "Cà Phê Gió Chiều",
+"date": "2026-11-06",
+"items": [
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": 44000,
+"line_total": 44000
+},
+{
+"name": "Bạc xỉu",
+"qty": 3.0,
+"unit_price": 30000,
+"line_total": 90000
+},
+{
+"name": "Trà chanh giã tay",
+"qty": 2.0,
+"unit_price": 21000,
+"line_total": 42000
+},
+{
+"name": "Sữa chua đánh đá",
+"qty": 2.0,
+"unit_price": 28000,
+"line_total": 56000
+},
+{
+"name": "Cà phê cốt dừa",
+"qty": 1.0,
+"unit_price": 50000,
+"line_total": 50000
+},
+{
+"name": "Hướng dương rang",
+"qty": 2.0,
+"unit_price": 12000,
+"line_total": 24000
+}
+],
+"subtotal": 306000,
+"discount": 0,
+"total": 306000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0100",
+"merchant": "Nhà Hàng Lá Chuối",
+"date": "2026-11-27",
+"items": [
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 1.0,
+"unit_price": 76000,
+"line_total": 76000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 3.0,
+"unit_price": 47000,
+"line_total": 141000
+},
+{
+"name": "Phở bò tái chín",
+"qty": 4.0,
+"unit_price": 75000,
+"line_total": 300000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 3.0,
+"unit_price": 10000,
+"line_total": 30000
+},
+{
+"name": "Trà đá",
+"qty": 3.0,
+"unit_price": 4500,
+"line_total": 13500
+},
+{
+"name": "Nem rán (đĩa)",
+"qty": 3.0,
+"unit_price": 44000,
+"line_total": 132000
+},
+{
+"name": "Sườn nướng than hoa",
+"qty": 2.0,
+"unit_price": 147000,
+"line_total": 294000
+},
+{
+"name": "Cơm trắng",
+"qty": 2.0,
+"unit_price": 10000,
+"line_total": 20000
+}
+],
+"subtotal": 1006500,
+"discount": 10000,
+"total": 996500,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0102",
+"merchant": "Nhà Hàng Lá Chuối",
+"date": "2026-08-18",
+"items": [
+{
+"name": "Canh chua cá lóc",
+"qty": 1.0,
+"unit_price": 119000,
+"line_total": 119000
+},
+{
+"name": "Rau muống xào tỏi",
+"qty": 3.0,
+"unit_price": 49000,
+"line_total": 147000
+},
+{
+"name": "Rượu nếp (chai)",
+"qty": 1.0,
+"unit_price": 143000,
+"line_total": 143000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 1.0,
+"unit_price": 60000,
+"line_total": 60000
+},
+{
+"name": "Khăn lạnh",
+"qty": 3.0,
+"unit_price": 2000,
+"line_total": 6000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 475000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0103",
+"merchant": "Nhà Cà Phê Mây Trắng",
+"date": "2026-11-13",
+"items": [
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 48000
+},
+{
+"name": "Espresso",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 86000
+},
+{
+"name": "Bánh mì que pate",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 33000
+},
+{
+"name": "Cà phê đen đá",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 19000
+}
+],
+"subtotal": 186000,
+"discount": 0,
+"total": 186000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0105",
+"merchant": "Cà Phê Muối Bà Tư",
+"date": "2026-11-02",
+"items": [
+{
+"name": "Espresso",
+"qty": 1.0,
+"unit_price": 42000,
+"line_total": 42000
+},
+{
+"name": "Cà phê muối",
+"qty": 1.0,
+"unit_price": 33000,
+"line_total": 33000
+},
+{
+"name": "Bánh tiramisu",
+"qty": 3.0,
+"unit_price": 35000,
+"line_total": 105000
+},
+{
+"name": "Nước cam ép",
+"qty": 1.0,
+"unit_price": 38000,
+"line_total": 38000
+},
+{
+"name": "Bánh croissant bơ",
+"qty": 1.0,
+"unit_price": 28000,
+"line_total": 28000
+},
+{
+"name": "Trà vải hoa hồng",
+"qty": 3.0,
+"unit_price": 37000,
+"line_total": 111000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 357000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0106",
+"merchant": "Bún Chả Hàng Mây",
+"date": "2026-09-28",
+"items": [
+{
+"name": "Hủ tiếu Nam Vang",
+"qty": 2.0,
+"unit_price": 55000,
+"line_total": 110000
+},
+{
+"name": "Gà nướng mật ong (nửa con)",
+"qty": 1.0,
+"unit_price": 222000,
+"line_total": 222000
+},
+{
+"name": "Lẩu gà lá é",
+"qty": 3.0,
+"unit_price": 336000,
+"line_total": 1008000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 1340000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0108",
+"merchant": "Cà Phê Muối Bà Tư",
+"date": "2026-11-21",
+"items": [
+{
+"name": "Bánh mì que pate",
+"qty": 1.0,
+"unit_price": 20000,
+"line_total": 20000
+},
+{
+"name": "Latte đá",
+"qty": 4.0,
+"unit_price": 60000,
+"line_total": 240000
+},
+{
+"name": "Nước ép dưa hấu",
+"qty": 1.0,
+"unit_price": 34000,
+"line_total": 34000
+},
+{
+"name": "Cà phê sữa đá",
+"qty": 1.0,
+"unit_price": 37000,
+"line_total": 37000
+},
+{
+"name": "Trà chanh giã tay",
+"qty": 3.0,
+"unit_price": 26000,
+"line_total": 78000
+},
+{
+"name": "Bánh tiramisu",
+"qty": 2.0,
+"unit_price": 46000,
+"line_total": 92000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 501000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0109",
+"merchant": "Cửa Hàng Tiện Lợi 24h Sao Mai",
+"date": "2026-10-15",
+"items": [
+{
+"name": "Sạc cáp USB-C",
+"qty": 1.0,
+"unit_price": 106900,
+"line_total": 106900
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 106900,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0110",
+"merchant": "Siêu Thị Thành Đạt",
+"date": "2026-10-16",
+"items": [
+{
+"name": "Khăn giấy rút hộp",
+"qty": 6.0,
+"unit_price": 22900,
+"line_total": 137400
+},
+{
+"name": "Cà chua",
+"qty": 1.054,
+"unit_price": 35000,
+"line_total": 36900
+},
+{
+"name": "Cải ngọt",
+"qty": 1.099,
+"unit_price": 28000,
+"line_total": 30800
+},
+{
+"name": "Cá basa phi lê",
+"qty": 0.4,
+"unit_price": 76000,
+"line_total": 30400
+}
+],
+"subtotal": 235500,
+"discount": 0,
+"total": 235500,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0111",
+"merchant": "Cafe Góc Nhỏ",
+"date": "2026-11-12",
+"items": [
+{
+"name": "Cacao đá",
+"qty": 2.0,
+"unit_price": 38000,
+"line_total": 76000
+},
+{
+"name": "Cà phê sữa đá",
+"qty": 2.0,
+"unit_price": 23000,
+"line_total": 46000
+},
+{
+"name": "Nước cam ép",
+"qty": 4.0,
+"unit_price": 43000,
+"line_total": 172000
+}
+],
+"subtotal": 294000,
+"discount": 0,
+"total": 294000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0112",
+"merchant": "Tiệm Cà Phê Hạt Nắng",
+"date": "2026-08-25",
+"items": [
+{
+"name": "Sinh tố bơ",
+"qty": 2.0,
+"unit_price": 39000,
+"line_total": 78000
+},
+{
+"name": "Cacao đá",
+"qty": 1.0,
+"unit_price": 42000,
+"line_total": 42000
+},
+{
+"name": "Latte đá",
+"qty": 2.0,
+"unit_price": 58000,
+"line_total": 116000
+},
+{
+"name": "Cà phê đen đá",
+"qty": 2.0,
+"unit_price": 21000,
+"line_total": 42000
+},
+{
+"name": "Cà phê sữa đá",
+"qty": 1.0,
+"unit_price": 27000,
+"line_total": 27000
+}
+],
+"subtotal": 305000,
+"discount": 10000,
+"total": 295000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0113",
+"merchant": "Siêu Thị Thành Đạt",
+"date": "2026-10-08",
+"items": [
+{
+"name": "Ức gà phi lê",
+"qty": 0.629,
+"unit_price": 107900,
+"line_total": 67900
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 3.0,
+"unit_price": 85900,
+"line_total": 257700
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 2.0,
+"unit_price": 66000,
+"line_total": 132000
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 1.0,
+"unit_price": 35900,
+"line_total": 35900
+}
+],
+"subtotal": 493500,
+"discount": 0,
+"total": 493500,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0115",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-08-16",
+"items": [
+{
+"name": "Bia lon",
+"qty": 1.0,
+"unit_price": 30000,
+"line_total": 30000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 1.0,
+"unit_price": 58000,
+"line_total": 58000
+},
+{
+"name": "Cơm tấm sườn bì chả",
+"qty": 3.0,
+"unit_price": 49000,
+"line_total": 147000
+},
+{
+"name": "Phở gà ta",
+"qty": 1.0,
+"unit_price": 54000,
+"line_total": 54000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 1.0,
+"unit_price": 56000,
+"line_total": 56000
+},
+{
+"name": "Bún riêu cua",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Mì Quảng tôm thịt",
+"qty": 1.0,
+"unit_price": 42000,
+"line_total": 42000
+},
+{
+"name": "Cải thìa xào nấm",
+"qty": 1.0,
+"unit_price": 43000,
+"line_total": 43000
+},
+{
+"name": "Cá kho tộ",
+"qty": 1.0,
+"unit_price": 116000,
+"line_total": 116000
+},
+{
+"name": "Đậu hũ chiên sả",
+"qty": 1.0,
+"unit_price": 41000,
+"line_total": 41000
+}
+],
+"subtotal": 634000,
+"discount": 30000,
+"total": 604000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0116",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-11-05",
+"items": [
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 4.0,
+"unit_price": 6900,
+"line_total": 27600
+},
+{
+"name": "Thịt bò thăn",
+"qty": 0.996,
+"unit_price": 322000,
+"line_total": 320700
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 3.0,
+"unit_price": 24000,
+"line_total": 72000
+},
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 1.397,
+"unit_price": 202900,
+"line_total": 283500
+},
+{
+"name": "Thịt heo ba chỉ",
+"qty": 1.444,
+"unit_price": 166900,
+"line_total": 241000
+},
+{
+"name": "Ức gà phi lê",
+"qty": 1.04,
+"unit_price": 91000,
+"line_total": 94600
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 1.0,
+"unit_price": 33000,
+"line_total": 33000
+},
+{
+"name": "Cà chua",
+"qty": 1.701,
+"unit_price": 39900,
+"line_total": 67900
+},
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 2.0,
+"unit_price": 37900,
+"line_total": 75800
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 1.0,
+"unit_price": 35000,
+"line_total": 35000
+},
+{
+"name": "Dầu gội đầu 650ml",
+"qty": 2.0,
+"unit_price": 162900,
+"line_total": 325800
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 3.0,
+"unit_price": 49000,
+"line_total": 147000
+},
+{
+"name": "Cam sành",
+"qty": 0.381,
+"unit_price": 26900,
+"line_total": 10200
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 4.0,
+"unit_price": 21900,
+"line_total": 87600
+},
+{
+"name": "Nước tăng lực lon 250ml",
+"qty": 1.0,
+"unit_price": 12000,
+"line_total": 12000
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 3.0,
+"unit_price": 61000,
+"line_total": 183000
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 1.0,
+"unit_price": 47900,
+"line_total": 47900
+},
+{
+"name": "Nước rửa chén hương chanh 750ml",
+"qty": 3.0,
+"unit_price": 45000,
+"line_total": 135000
+}
+],
+"subtotal": 2199600,
+"discount": 50000,
+"total": 2149600,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0117",
+"merchant": "Cà Phê Gió Chiều",
+"date": "2026-09-24",
+"items": [
+{
+"name": "Thêm shot espresso",
+"qty": 1.0,
+"unit_price": 14000,
+"line_total": 14000
+},
+{
+"name": "Topping thạch cà phê",
+"qty": 1.0,
+"unit_price": 6000,
+"line_total": 6000
+},
+{
+"name": "Sinh tố bơ",
+"qty": 3.0,
+"unit_price": 52000,
+"line_total": 156000
+},
+{
+"name": "Sinh tố xoài",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Trà đào cam sả",
+"qty": 1.0,
+"unit_price": 37000,
+"line_total": 37000
+},
+{
+"name": "Cà phê đen đá",
+"qty": 1.0,
+"unit_price": 35000,
+"line_total": 35000
+}
+],
+"subtotal": 295000,
+"discount": 0,
+"total": 295000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0119",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-09-05",
+"items": [
+{
+"name": "Bánh xèo miền Tây",
+"qty": 1.0,
+"unit_price": 79000,
+"line_total": 79000
+},
+{
+"name": "Sườn nướng than hoa",
+"qty": 2.0,
+"unit_price": 151000,
+"line_total": 302000
+},
+{
+"name": "Rau muống xào tỏi",
+"qty": 2.0,
+"unit_price": 33000,
+"line_total": 66000
+},
+{
+"name": "Hủ tiếu Nam Vang",
+"qty": 2.0,
+"unit_price": 63000,
+"line_total": 126000
+},
+{
+"name": "Khăn lạnh",
+"qty": 1.0,
+"unit_price": 2500,
+"line_total": 2500
+},
+{
+"name": "Cá kho tộ",
+"qty": 2.0,
+"unit_price": 109000,
+"line_total": 218000
+},
+{
+"name": "Bún riêu cua",
+"qty": 1.0,
+"unit_price": 51000,
+"line_total": 51000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 2.0,
+"unit_price": 8000,
+"line_total": 16000
+},
+{
+"name": "Lẩu gà lá é",
+"qty": 1.0,
+"unit_price": 316000,
+"line_total": 316000
+},
+{
+"name": "Đậu hũ chiên sả",
+"qty": 2.0,
+"unit_price": 46000,
+"line_total": 92000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 1268500,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0120",
+"merchant": "Cơm Tấm Sài Gòn Xưa",
+"date": "2026-11-10",
+"items": [
+{
+"name": "Gà nướng mật ong (nửa con)",
+"qty": 4.0,
+"unit_price": 165000,
+"line_total": 660000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 1.0,
+"unit_price": 6000,
+"line_total": 6000
+},
+{
+"name": "Cải thìa xào nấm",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Bún chả Hà Nội",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Nước suối",
+"qty": 1.0,
+"unit_price": 9000,
+"line_total": 9000
+},
+{
+"name": "Gỏi cuốn tôm thịt (đĩa)",
+"qty": 4.0,
+"unit_price": 48000,
+"line_total": 192000
+},
+{
+"name": "Cơm trắng",
+"qty": 4.0,
+"unit_price": 11000,
+"line_total": 44000
+},
+{
+"name": "Lẩu gà lá é",
+"qty": 1.0,
+"unit_price": 281000,
+"line_total": 281000
+}
+],
+"subtotal": 1286000,
+"discount": 0,
+"total": 1286000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0121",
+"merchant": "Chợ Sạch Bình Minh",
+"date": "2026-11-01",
+"items": [
+{
+"name": "Cải ngọt",
+"qty": 1.348,
+"unit_price": 39000,
+"line_total": 52600
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 1.306,
+"unit_price": 31000,
+"line_total": 40500
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 6.0,
+"unit_price": 92000,
+"line_total": 552000
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 4.0,
+"unit_price": 34000,
+"line_total": 136000
+},
+{
+"name": "Sữa chua có đường hộp 100g",
+"qty": 1.0,
+"unit_price": 6900,
+"line_total": 6900
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 3.0,
+"unit_price": 54000,
+"line_total": 162000
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 23000,
+"line_total": 23000
+}
+],
+"subtotal": 973000,
+"discount": 5000,
+"total": 968000,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0122",
+"merchant": "Quán Lẩu Bếp Lửa",
+"date": "2026-11-20",
+"items": [
+{
+"name": "Nước ngọt lon",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 21000
+},
+{
+"name": "Bún riêu cua",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 36000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 66000
+},
+{
+"name": "Đậu hũ chiên sả",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 138000
+},
+{
+"name": "Rượu nếp (chai)",
+"qty": 4.0,
+"unit_price": null,
+"line_total": 428000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 9000
+},
+{
+"name": "Gỏi cuốn tôm thịt (đĩa)",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 40000
+},
+{
+"name": "Lẩu gà lá é",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 684000
+},
+{
+"name": "Nước suối",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 14000
+}
+],
+"subtotal": 1436000,
+"discount": 10000,
+"total": 1426000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0123",
+"merchant": "Minimart Ngã Tư",
+"date": "2026-10-12",
+"items": [
+{
+"name": "Pin AA vỉ 2 viên",
+"qty": 1.0,
+"unit_price": 33900,
+"line_total": 33900
+}
+],
+"subtotal": 33900,
+"discount": 0,
+"total": 33900,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0124",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-11-08",
+"items": [
+{
+"name": "Hủ tiếu Nam Vang",
+"qty": 1.0,
+"unit_price": 69000,
+"line_total": 69000
+},
+{
+"name": "Cá kho tộ",
+"qty": 1.0,
+"unit_price": 93000,
+"line_total": 93000
+},
+{
+"name": "Nem rán (đĩa)",
+"qty": 4.0,
+"unit_price": 63000,
+"line_total": 252000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 2.0,
+"unit_price": 61000,
+"line_total": 122000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 2.0,
+"unit_price": 76000,
+"line_total": 152000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 688000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0125",
+"merchant": "Mart Xanh Phú Mỹ",
+"date": "2026-10-01",
+"items": [
+{
+"name": "Nước tăng lực lon 250ml",
+"qty": 2.0,
+"unit_price": 12900,
+"line_total": 25800
+},
+{
+"name": "Nước rửa chén hương chanh 750ml",
+"qty": 1.0,
+"unit_price": 30000,
+"line_total": 30000
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 2.0,
+"unit_price": 23900,
+"line_total": 47800
+},
+{
+"name": "Ức gà phi lê",
+"qty": 1.468,
+"unit_price": 76000,
+"line_total": 111600
+},
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 1.708,
+"unit_price": 217000,
+"line_total": 370600
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 4.0,
+"unit_price": 68000,
+"line_total": 272000
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 1.0,
+"unit_price": 87900,
+"line_total": 87900
+},
+{
+"name": "Túi đựng phân huỷ sinh học",
+"qty": 1.0,
+"unit_price": 1000,
+"line_total": 1000
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 1.0,
+"unit_price": 124000,
+"line_total": 124000
+},
+{
+"name": "Sữa chua có đường hộp 100g",
+"qty": 2.0,
+"unit_price": 8000,
+"line_total": 16000
+},
+{
+"name": "Đường cát trắng 1kg",
+"qty": 1.0,
+"unit_price": 22900,
+"line_total": 22900
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 1.0,
+"unit_price": 30000,
+"line_total": 30000
+},
+{
+"name": "Thịt bò thăn",
+"qty": 0.57,
+"unit_price": 334900,
+"line_total": 190900
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 1.0,
+"unit_price": 94000,
+"line_total": 94000
+}
+],
+"subtotal": 1424500,
+"discount": 0,
+"total": 1424500,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0127",
+"merchant": "Chợ Sạch Bình Minh",
+"date": "2026-08-11",
+"items": [
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 2.0,
+"unit_price": 4900,
+"line_total": 9800
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 1.0,
+"unit_price": 42000,
+"line_total": 42000
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 2.0,
+"unit_price": 45000,
+"line_total": 90000
+},
+{
+"name": "Gạo thơm ST25 túi 5kg",
+"qty": 6.0,
+"unit_price": 197000,
+"line_total": 1182000
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 3.0,
+"unit_price": 61900,
+"line_total": 185700
+},
+{
+"name": "Trứng gà hộp 10 quả",
+"qty": 1.0,
+"unit_price": 29000,
+"line_total": 29000
+},
+{
+"name": "Nước mắm cá cơm 500ml",
+"qty": 1.0,
+"unit_price": 45000,
+"line_total": 45000
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 4.0,
+"unit_price": 74000,
+"line_total": 296000
+},
+{
+"name": "Nước suối chai 500ml",
+"qty": 2.0,
+"unit_price": 5900,
+"line_total": 11800
+},
+{
+"name": "Khoai tây Đà Lạt",
+"qty": 0.838,
+"unit_price": 37000,
+"line_total": 31000
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 1.0,
+"unit_price": 38000,
+"line_total": 38000
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 1.203,
+"unit_price": 28900,
+"line_total": 34800
+},
+{
+"name": "Đường cát trắng 1kg",
+"qty": 1.0,
+"unit_price": 26900,
+"line_total": 26900
+},
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 1.332,
+"unit_price": 150000,
+"line_total": 199800
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 14900,
+"line_total": 14900
+},
+{
+"name": "Thịt bò thăn",
+"qty": 1.06,
+"unit_price": 298000,
+"line_total": 315900
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 2.0,
+"unit_price": 21000,
+"line_total": 42000
+},
+{
+"name": "Cam sành",
+"qty": 0.283,
+"unit_price": 42000,
+"line_total": 11900
+}
+],
+"subtotal": 2606500,
+"discount": 0,
+"total": 2606500,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0128",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-08-20",
+"items": [
+{
+"name": "Thịt heo ba chỉ",
+"qty": 1.37,
+"unit_price": 150900,
+"line_total": 206700
+},
+{
+"name": "Thịt bò thăn",
+"qty": 1.119,
+"unit_price": 288900,
+"line_total": 323300
+},
+{
+"name": "Nước mắm cá cơm 500ml",
+"qty": 1.0,
+"unit_price": 39900,
+"line_total": 39900
+},
+{
+"name": "Nước suối chai 500ml",
+"qty": 1.0,
+"unit_price": 4500,
+"line_total": 4500
+},
+{
+"name": "Cải ngọt",
+"qty": 0.749,
+"unit_price": 38900,
+"line_total": 29100
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 2.0,
+"unit_price": 32000,
+"line_total": 64000
+},
+{
+"name": "Trứng gà hộp 10 quả",
+"qty": 1.0,
+"unit_price": 34900,
+"line_total": 34900
+},
+{
+"name": "Túi đựng phân huỷ sinh học",
+"qty": 1.0,
+"unit_price": 1000,
+"line_total": 1000
+},
+{
+"name": "Ức gà phi lê",
+"qty": 0.447,
+"unit_price": 83900,
+"line_total": 37500
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 1.0,
+"unit_price": 72000,
+"line_total": 72000
+},
+{
+"name": "Dầu gội đầu 650ml",
+"qty": 1.0,
+"unit_price": 123900,
+"line_total": 123900
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 3.0,
+"unit_price": 25000,
+"line_total": 75000
+},
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 1.0,
+"unit_price": 5000,
+"line_total": 5000
+}
+],
+"subtotal": 1016800,
+"discount": 0,
+"total": 1016800,
+"payment_method": null,
+"category": "groceries"
+},
+{
+"source_id": "synth_0129",
+"merchant": "Cơm Tấm Sài Gòn Xưa",
+"date": "2026-08-30",
+"items": [
+{
+"name": "Gà nướng mật ong (nửa con)",
+"qty": 2.0,
+"unit_price": 179000,
+"line_total": 358000
+},
+{
+"name": "Phở gà ta",
+"qty": 1.0,
+"unit_price": 48000,
+"line_total": 48000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 1.0,
+"unit_price": 62000,
+"line_total": 62000
+},
+{
+"name": "Khăn lạnh",
+"qty": 2.0,
+"unit_price": 2500,
+"line_total": 5000
+}
+],
+"subtotal": 473000,
+"discount": 0,
+"total": 473000,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0130",
+"merchant": "Quán Phở Hương Cũ",
+"date": "2026-11-23",
+"items": [
+{
+"name": "Cải thìa xào nấm",
+"qty": 1.0,
+"unit_price": 42000,
+"line_total": 42000
+},
+{
+"name": "Bún riêu cua",
+"qty": 4.0,
+"unit_price": 49000,
+"line_total": 196000
+},
+{
+"name": "Rau muống xào tỏi",
+"qty": 4.0,
+"unit_price": 36000,
+"line_total": 144000
+},
+{
+"name": "Nem rán (đĩa)",
+"qty": 1.0,
+"unit_price": 51000,
+"line_total": 51000
+},
+{
+"name": "Lẩu thái hải sản",
+"qty": 1.0,
+"unit_price": 424000,
+"line_total": 424000
+},
+{
+"name": "Canh chua cá lóc",
+"qty": 3.0,
+"unit_price": 82000,
+"line_total": 246000
+},
+{
+"name": "Nước suối",
+"qty": 1.0,
+"unit_price": 8000,
+"line_total": 8000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 4.0,
+"unit_price": 77000,
+"line_total": 308000
+}
+],
+"subtotal": 1419000,
+"discount": 0,
+"total": 1419000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0131",
+"merchant": "Siêu Thị Thành Đạt",
+"date": "2026-10-13",
+"items": [
+{
+"name": "Nước rửa chén hương chanh 750ml",
+"qty": 1.0,
+"unit_price": 39900,
+"line_total": 39900
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 1.0,
+"unit_price": 37000,
+"line_total": 37000
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 3.0,
+"unit_price": 13000,
+"line_total": 39000
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 1.0,
+"unit_price": 166900,
+"line_total": 166900
+},
+{
+"name": "Nước suối chai 500ml",
+"qty": 4.0,
+"unit_price": 4500,
+"line_total": 18000
+},
+{
+"name": "Thịt bò thăn",
+"qty": 1.004,
+"unit_price": 295900,
+"line_total": 297100
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 3.0,
+"unit_price": 16900,
+"line_total": 50700
+},
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 1.0,
+"unit_price": 5000,
+"line_total": 5000
+},
+{
+"name": "Cà chua",
+"qty": 1.758,
+"unit_price": 34000,
+"line_total": 59800
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 3.0,
+"unit_price": 34900,
+"line_total": 104700
+},
+{
+"name": "Nước mắm cá cơm 500ml",
+"qty": 1.0,
+"unit_price": 63000,
+"line_total": 63000
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 2.0,
+"unit_price": 22000,
+"line_total": 44000
+},
+{
+"name": "Gạo thơm ST25 túi 5kg",
+"qty": 4.0,
+"unit_price": 214900,
+"line_total": 859600
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 3.0,
+"unit_price": 75900,
+"line_total": 227700
+},
+{
+"name": "Ức gà phi lê",
+"qty": 1.261,
+"unit_price": 86000,
+"line_total": 108400
+}
+],
+"subtotal": 2120800,
+"discount": 0,
+"total": 2120800,
+"payment_method": "e_wallet",
+"category": "groceries"
+},
+{
+"source_id": "synth_0133",
+"merchant": "Nhà Hàng Lá Chuối",
+"date": "2026-09-02",
+"items": [
+{
+"name": "Gà nướng mật ong (nửa con)",
+"qty": 2.0,
+"unit_price": 209000,
+"line_total": 418000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 1.0,
+"unit_price": 57000,
+"line_total": 57000
+},
+{
+"name": "Lẩu gà lá é",
+"qty": 1.0,
+"unit_price": 360000,
+"line_total": 360000
+},
+{
+"name": "Đậu hũ chiên sả",
+"qty": 2.0,
+"unit_price": 49000,
+"line_total": 98000
+},
+{
+"name": "Rượu nếp (chai)",
+"qty": 3.0,
+"unit_price": 133000,
+"line_total": 399000
+},
+{
+"name": "Sườn nướng than hoa",
+"qty": 2.0,
+"unit_price": 143000,
+"line_total": 286000
+},
+{
+"name": "Cải thìa xào nấm",
+"qty": 1.0,
+"unit_price": 46000,
+"line_total": 46000
+},
+{
+"name": "Phở gà ta",
+"qty": 1.0,
+"unit_price": 64000,
+"line_total": 64000
+},
+{
+"name": "Nước ngọt lon",
+"qty": 1.0,
+"unit_price": 16000,
+"line_total": 16000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 1744000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0135",
+"merchant": "Cà Phê Sân Thượng",
+"date": "2026-08-07",
+"items": [
+{
+"name": "Cacao đá",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 40000
+},
+{
+"name": "Nước cam ép",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 72000
+},
+{
+"name": "Thêm shot espresso",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 26000
+},
+{
+"name": "Cà phê cốt dừa",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 45000
+},
+{
+"name": "Bánh mì que pate",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 17000
+},
+{
+"name": "Hướng dương rang",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 15000
+}
+],
+"subtotal": 215000,
+"discount": 43000,
+"total": 172000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0137",
+"merchant": "Quán Lẩu Bếp Lửa",
+"date": "2026-11-16",
+"items": [
+{
+"name": "Cải thìa xào nấm",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 48000
+},
+{
+"name": "Khăn lạnh",
+"qty": 6.0,
+"unit_price": null,
+"line_total": 15000
+},
+{
+"name": "Nước suối",
+"qty": 4.0,
+"unit_price": null,
+"line_total": 60000
+},
+{
+"name": "Sườn nướng than hoa",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 141000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 7000
+},
+{
+"name": "Phở bò tái chín",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 60000
+},
+{
+"name": "Canh chua cá lóc",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 207000
+}
+],
+"subtotal": 538000,
+"discount": 0,
+"total": 538000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0138",
+"merchant": "Quán Phở Hương Cũ",
+"date": "2026-09-07",
+"items": [
+{
+"name": "Mực chiên nước mắm",
+"qty": 2.0,
+"unit_price": 131000,
+"line_total": 262000
+},
+{
+"name": "Hủ tiếu Nam Vang",
+"qty": 1.0,
+"unit_price": 58000,
+"line_total": 58000
+}
+],
+"subtotal": 320000,
+"discount": 10000,
+"total": 310000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0139",
+"merchant": "Hủ Tiếu Nam Vang Kim Thành",
+"date": "2026-08-11",
+"items": [
+{
+"name": "Cơm gà xối mỡ",
+"qty": 1.0,
+"unit_price": 56000,
+"line_total": 56000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 2.0,
+"unit_price": 57000,
+"line_total": 114000
+},
+{
+"name": "Mì Quảng tôm thịt",
+"qty": 1.0,
+"unit_price": 57000,
+"line_total": 57000
+},
+{
+"name": "Sườn nướng than hoa",
+"qty": 1.0,
+"unit_price": 124000,
+"line_total": 124000
+},
+{
+"name": "Cơm trắng",
+"qty": 1.0,
+"unit_price": 11000,
+"line_total": 11000
+},
+{
+"name": "Lẩu thái hải sản",
+"qty": 2.0,
+"unit_price": 368000,
+"line_total": 736000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 1098000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0140",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-11-20",
+"items": [
+{
+"name": "Gà nướng mật ong (nửa con)",
+"qty": 1.0,
+"unit_price": 226000,
+"line_total": 226000
+},
+{
+"name": "Nem rán (đĩa)",
+"qty": 1.0,
+"unit_price": 52000,
+"line_total": 52000
+},
+{
+"name": "Gỏi cuốn tôm thịt (đĩa)",
+"qty": 1.0,
+"unit_price": 35000,
+"line_total": 35000
+},
+{
+"name": "Cá kho tộ",
+"qty": 1.0,
+"unit_price": 102000,
+"line_total": 102000
+},
+{
+"name": "Đậu hũ chiên sả",
+"qty": 1.0,
+"unit_price": 45000,
+"line_total": 45000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 1.0,
+"unit_price": 71000,
+"line_total": 71000
+},
+{
+"name": "Cơm gà xối mỡ",
+"qty": 1.0,
+"unit_price": 55000,
+"line_total": 55000
+},
+{
+"name": "Cơm tấm sườn bì chả",
+"qty": 1.0,
+"unit_price": 69000,
+"line_total": 69000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 655000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0142",
+"merchant": "Cà Phê Muối Bà Tư",
+"date": "2026-10-03",
+"items": [
+{
+"name": "Trà vải hoa hồng",
+"qty": 1.0,
+"unit_price": 49000,
+"line_total": 49000
+},
+{
+"name": "Bánh croissant bơ",
+"qty": 1.0,
+"unit_price": 34000,
+"line_total": 34000
+},
+{
+"name": "Cappuccino nóng",
+"qty": 2.0,
+"unit_price": 61000,
+"line_total": 122000
+},
+{
+"name": "Hướng dương rang",
+"qty": 3.0,
+"unit_price": 17000,
+"line_total": 51000
+},
+{
+"name": "Trà chanh giã tay",
+"qty": 2.0,
+"unit_price": 26000,
+"line_total": 52000
+},
+{
+"name": "Bánh tiramisu",
+"qty": 1.0,
+"unit_price": 36000,
+"line_total": 36000
+}
+],
+"subtotal": 344000,
+"discount": 30000,
+"total": 314000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0143",
+"merchant": "Cà Phê Gió Chiều",
+"date": "2026-09-09",
+"items": [
+{
+"name": "Nước dừa tươi",
+"qty": 1.0,
+"unit_price": 31000,
+"line_total": 31000
+},
+{
+"name": "Thêm shot espresso",
+"qty": 2.0,
+"unit_price": 10000,
+"line_total": 20000
+},
+{
+"name": "Bạc xỉu",
+"qty": 1.0,
+"unit_price": 38000,
+"line_total": 38000
+},
+{
+"name": "Latte đá",
+"qty": 1.0,
+"unit_price": 51000,
+"line_total": 51000
+},
+{
+"name": "Cà phê đen đá",
+"qty": 1.0,
+"unit_price": 33000,
+"line_total": 33000
+},
+{
+"name": "Cacao đá",
+"qty": 1.0,
+"unit_price": 43000,
+"line_total": 43000
+}
+],
+"subtotal": 216000,
+"discount": 0,
+"total": 216000,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0144",
+"merchant": "Cafe Góc Nhỏ",
+"date": "2026-10-27",
+"items": [
+{
+"name": "Espresso",
+"qty": 1.0,
+"unit_price": 42000,
+"line_total": 42000
+},
+{
+"name": "Cà phê đen đá",
+"qty": 1.0,
+"unit_price": 19000,
+"line_total": 19000
+},
+{
+"name": "Topping thạch cà phê",
+"qty": 1.0,
+"unit_price": 6000,
+"line_total": 6000
+},
+{
+"name": "Trà xanh matcha latte",
+"qty": 2.0,
+"unit_price": 52000,
+"line_total": 104000
+},
+{
+"name": "Nước cam ép",
+"qty": 1.0,
+"unit_price": 35000,
+"line_total": 35000
+},
+{
+"name": "Thêm shot espresso",
+"qty": 2.0,
+"unit_price": 11000,
+"line_total": 22000
+}
+],
+"subtotal": 228000,
+"discount": 0,
+"total": 228000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0145",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-10-23",
+"items": [
+{
+"name": "Canh chua cá lóc",
+"qty": 1.0,
+"unit_price": 79000,
+"line_total": 79000
+},
+{
+"name": "Cơm gà xối mỡ",
+"qty": 1.0,
+"unit_price": 46000,
+"line_total": 46000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 2.0,
+"unit_price": 66000,
+"line_total": 132000
+},
+{
+"name": "Nước suối",
+"qty": 1.0,
+"unit_price": 12000,
+"line_total": 12000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 269000,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0146",
+"merchant": "Quán Ăn Gia Đình Bảy Hiền",
+"date": "2026-11-21",
+"items": [
+{
+"name": "Gà nướng mật ong (nửa con)",
+"qty": 3.0,
+"unit_price": 187000,
+"line_total": 561000
+},
+{
+"name": "Cơm tấm sườn bì chả",
+"qty": 2.0,
+"unit_price": 51000,
+"line_total": 102000
+},
+{
+"name": "Trà đá",
+"qty": 6.0,
+"unit_price": 4000,
+"line_total": 24000
+},
+{
+"name": "Nem rán (đĩa)",
+"qty": 1.0,
+"unit_price": 59000,
+"line_total": 59000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Cải thìa xào nấm",
+"qty": 1.0,
+"unit_price": 37000,
+"line_total": 37000
+},
+{
+"name": "Rượu nếp (chai)",
+"qty": 1.0,
+"unit_price": 141000,
+"line_total": 141000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 2.0,
+"unit_price": 51000,
+"line_total": 102000
+},
+{
+"name": "Bún chả Hà Nội",
+"qty": 1.0,
+"unit_price": 61000,
+"line_total": 61000
+},
+{
+"name": "Canh chua cá lóc",
+"qty": 4.0,
+"unit_price": 83000,
+"line_total": 332000
+}
+],
+"subtotal": 1466000,
+"discount": 0,
+"total": 1466000,
+"payment_method": "card",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0147",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-09-22",
+"items": [
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 4.0,
+"unit_price": 18900,
+"line_total": 75600
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 24000,
+"line_total": 24000
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 1.274,
+"unit_price": 30900,
+"line_total": 39400
+},
+{
+"name": "Nước tăng lực lon 250ml",
+"qty": 4.0,
+"unit_price": 13000,
+"line_total": 52000
+}
+],
+"subtotal": 191000,
+"discount": 0,
+"total": 191000,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0148",
+"merchant": "Nhà Cà Phê Mây Trắng",
+"date": "2026-08-07",
+"items": [
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 50000
+},
+{
+"name": "Nước cam ép",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 40000
+},
+{
+"name": "Latte đá",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 102000
+},
+{
+"name": "Nước ép dưa hấu",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 39000
+},
+{
+"name": "Trà đào cam sả",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 72000
+}
+],
+"subtotal": 303000,
+"discount": 0,
+"total": 303000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0149",
+"merchant": "Cà Phê Sân Thượng",
+"date": "2026-11-27",
+"items": [
+{
+"name": "Trà đào cam sả",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 104000
+},
+{
+"name": "Sữa chua đánh đá",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 102000
+},
+{
+"name": "Cappuccino nóng",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 144000
+},
+{
+"name": "Cà phê sữa đá",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 78000
+}
+],
+"subtotal": 428000,
+"discount": 64000,
+"total": 364000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0150",
+"merchant": "Minimart Ngã Tư",
+"date": "2026-10-31",
+"items": [
+{
+"name": "Trà xanh chai 455ml",
+"qty": 1.0,
+"unit_price": 10900,
+"line_total": 10900
+},
+{
+"name": "Bánh bông lan gói",
+"qty": 1.0,
+"unit_price": 6900,
+"line_total": 6900
+}
+],
+"subtotal": 17800,
+"discount": 0,
+"total": 17800,
+"payment_method": null,
+"category": "groceries"
+},
+{
+"source_id": "synth_0151",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-10-31",
+"items": [
+{
+"name": "Khăn giấy rút hộp",
+"qty": 1.0,
+"unit_price": 20000,
+"line_total": 20000
+},
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 0.575,
+"unit_price": 133000,
+"line_total": 76500
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 1.0,
+"unit_price": 37900,
+"line_total": 37900
+},
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 1.0,
+"unit_price": 29900,
+"line_total": 29900
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 1.0,
+"unit_price": 65900,
+"line_total": 65900
+}
+],
+"subtotal": 230200,
+"discount": 12000,
+"total": 218200,
+"payment_method": "card",
+"category": "groceries"
+},
+{
+"source_id": "synth_0152",
+"merchant": "Nhà Cà Phê Mây Trắng",
+"date": "2026-08-24",
+"items": [
+{
+"name": "Nước cam ép",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 30000
+},
+{
+"name": "Latte đá",
+"qty": 4.0,
+"unit_price": null,
+"line_total": 184000
+},
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 52000
+}
+],
+"subtotal": 266000,
+"discount": 0,
+"total": 266000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0153",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-08-24",
+"items": [
+{
+"name": "Kem đánh răng 180g",
+"qty": 1.0,
+"unit_price": 28900,
+"line_total": 28900
+},
+{
+"name": "Cải ngọt",
+"qty": 1.603,
+"unit_price": 35000,
+"line_total": 56100
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 4.0,
+"unit_price": 186900,
+"line_total": 747600
+},
+{
+"name": "Ức gà phi lê",
+"qty": 0.5,
+"unit_price": 100000,
+"line_total": 50000
+},
+{
+"name": "Trứng gà hộp 10 quả",
+"qty": 1.0,
+"unit_price": 38000,
+"line_total": 38000
+},
+{
+"name": "Nước mắm cá cơm 500ml",
+"qty": 1.0,
+"unit_price": 49000,
+"line_total": 49000
+},
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 6.0,
+"unit_price": 32900,
+"line_total": 197400
+},
+{
+"name": "Cam sành",
+"qty": 1.092,
+"unit_price": 42900,
+"line_total": 46800
+},
+{
+"name": "Nước tăng lực lon 250ml",
+"qty": 1.0,
+"unit_price": 9900,
+"line_total": 9900
+},
+{
+"name": "Khoai tây Đà Lạt",
+"qty": 1.76,
+"unit_price": 28000,
+"line_total": 49300
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 1.0,
+"unit_price": 91900,
+"line_total": 91900
+},
+{
+"name": "Cá basa phi lê",
+"qty": 0.322,
+"unit_price": 102900,
+"line_total": 33100
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 1.0,
+"unit_price": 24900,
+"line_total": 24900
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 1.0,
+"unit_price": 59000,
+"line_total": 59000
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 10900,
+"line_total": 10900
+},
+{
+"name": "Thịt bò thăn",
+"qty": 1.21,
+"unit_price": 370900,
+"line_total": 448800
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 2.0,
+"unit_price": 50000,
+"line_total": 100000
+}
+],
+"subtotal": 2041600,
+"discount": 0,
+"total": 2041600,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0154",
+"merchant": "Nhà Cà Phê Mây Trắng",
+"date": "2026-09-16",
+"items": [
+{
+"name": "Nước cam ép",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 68000
+},
+{
+"name": "Hướng dương rang",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 26000
+},
+{
+"name": "Bạc xỉu",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 42000
+},
+{
+"name": "Nước ép dưa hấu",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 62000
+},
+{
+"name": "Cà phê muối",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 117000
+}
+],
+"subtotal": 315000,
+"discount": 30000,
+"total": 285000,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0155",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-11-24",
+"items": [
+{
+"name": "Rượu nếp (chai)",
+"qty": 1.0,
+"unit_price": 107000,
+"line_total": 107000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 1.0,
+"unit_price": 50000,
+"line_total": 50000
+},
+{
+"name": "Nước ngọt lon",
+"qty": 3.0,
+"unit_price": 20000,
+"line_total": 60000
+},
+{
+"name": "Cơm tấm sườn bì chả",
+"qty": 2.0,
+"unit_price": 43000,
+"line_total": 86000
+},
+{
+"name": "Nem rán (đĩa)",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Trà đá",
+"qty": 3.0,
+"unit_price": 3000,
+"line_total": 9000
+},
+{
+"name": "Canh chua cá lóc",
+"qty": 2.0,
+"unit_price": 61000,
+"line_total": 122000
+},
+{
+"name": "Đậu hũ chiên sả",
+"qty": 1.0,
+"unit_price": 52000,
+"line_total": 52000
+},
+{
+"name": "Khăn lạnh",
+"qty": 3.0,
+"unit_price": 2500,
+"line_total": 7500
+}
+],
+"subtotal": 540500,
+"discount": 15000,
+"total": 525500,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0156",
+"merchant": "Minimart Ngã Tư",
+"date": "2026-09-28",
+"items": [
+{
+"name": "Bánh bông lan gói",
+"qty": 1.0,
+"unit_price": 7000,
+"line_total": 7000
+},
+{
+"name": "Cơm nắm cá ngừ",
+"qty": 1.0,
+"unit_price": 16000,
+"line_total": 16000
+},
+{
+"name": "Kem que socola",
+"qty": 1.0,
+"unit_price": 11900,
+"line_total": 11900
+},
+{
+"name": "Snack bắp nướng bơ",
+"qty": 1.0,
+"unit_price": 12900,
+"line_total": 12900
+}
+],
+"subtotal": 47800,
+"discount": 5000,
+"total": 42800,
+"payment_method": null,
+"category": "groceries"
+},
+{
+"source_id": "synth_0158",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-10-04",
+"items": [
+{
+"name": "Trà đá",
+"qty": 3.0,
+"unit_price": 3000,
+"line_total": 9000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 2.0,
+"unit_price": 58000,
+"line_total": 116000
+},
+{
+"name": "Nước suối",
+"qty": 1.0,
+"unit_price": 9000,
+"line_total": 9000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 134000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0160",
+"merchant": "Quán Lẩu Bếp Lửa",
+"date": "2026-11-25",
+"items": [
+{
+"name": "Phở gà ta",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 58000
+},
+{
+"name": "Lẩu thái hải sản",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 419000
+},
+{
+"name": "Cơm gà xối mỡ",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 40000
+}
+],
+"subtotal": 517000,
+"discount": 52000,
+"total": 465000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0162",
+"merchant": "Cửa Hàng Tiện Lợi 24h Sao Mai",
+"date": "2026-08-22",
+"items": [
+{
+"name": "Bánh mì sandwich trứng",
+"qty": 1.0,
+"unit_price": 20900,
+"line_total": 20900
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 20900,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0163",
+"merchant": "Nhà Hàng Lá Chuối",
+"date": "2026-09-13",
+"items": [
+{
+"name": "Rau muống xào tỏi",
+"qty": 1.0,
+"unit_price": 38000,
+"line_total": 38000
+},
+{
+"name": "Cơm gà xối mỡ",
+"qty": 2.0,
+"unit_price": 53000,
+"line_total": 106000
+},
+{
+"name": "Trà đá",
+"qty": 6.0,
+"unit_price": 5000,
+"line_total": 30000
+}
+],
+"subtotal": 174000,
+"discount": 30000,
+"total": 144000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0165",
+"merchant": "Minimart Ngã Tư",
+"date": "2026-08-07",
+"items": [
+{
+"name": "Nước tăng lực lon 330ml",
+"qty": 2.0,
+"unit_price": 14000,
+"line_total": 28000
+},
+{
+"name": "Trà xanh chai 455ml",
+"qty": 2.0,
+"unit_price": 12900,
+"line_total": 25800
+},
+{
+"name": "Xúc xích nướng",
+"qty": 3.0,
+"unit_price": 16000,
+"line_total": 48000
+},
+{
+"name": "Bánh bông lan gói",
+"qty": 1.0,
+"unit_price": 10900,
+"line_total": 10900
+},
+{
+"name": "Snack bắp nướng bơ",
+"qty": 1.0,
+"unit_price": 8000,
+"line_total": 8000
+}
+],
+"subtotal": 120700,
+"discount": 0,
+"total": 120700,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0168",
+"merchant": "Cà Phê Phố Cũ",
+"date": "2026-09-18",
+"items": [
+{
+"name": "Topping thạch cà phê",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 8000
+},
+{
+"name": "Sinh tố bơ",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 84000
+},
+{
+"name": "Bánh tiramisu",
+"qty": 2.0,
+"unit_price": null,
+"line_total": 90000
+},
+{
+"name": "Cappuccino nóng",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 56000
+},
+{
+"name": "Thêm shot espresso",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 36000
+}
+],
+"subtotal": 274000,
+"discount": 0,
+"total": 274000,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0169",
+"merchant": "Cà Phê Muối Bà Tư",
+"date": "2026-09-19",
+"items": [
+{
+"name": "Espresso",
+"qty": 1.0,
+"unit_price": 46000,
+"line_total": 46000
+},
+{
+"name": "Hướng dương rang",
+"qty": 1.0,
+"unit_price": 13000,
+"line_total": 13000
+}
+],
+"subtotal": 59000,
+"discount": 15000,
+"total": 44000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0170",
+"merchant": "Siêu Thị Gia Đình Hoà Bình",
+"date": "2026-08-29",
+"items": [
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 6.0,
+"unit_price": 90900,
+"line_total": 545400
+},
+{
+"name": "Cá basa phi lê",
+"qty": 1.173,
+"unit_price": 83900,
+"line_total": 98400
+},
+{
+"name": "Cam sành",
+"qty": 1.446,
+"unit_price": 24900,
+"line_total": 36000
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 1.0,
+"unit_price": 35000,
+"line_total": 35000
+},
+{
+"name": "Đường cát trắng 1kg",
+"qty": 1.0,
+"unit_price": 28900,
+"line_total": 28900
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 2.0,
+"unit_price": 66900,
+"line_total": 133800
+}
+],
+"subtotal": 877500,
+"discount": 0,
+"total": 877500,
+"payment_method": "e_wallet",
+"category": "groceries"
+},
+{
+"source_id": "synth_0172",
+"merchant": "Quán Phở Hương Cũ",
+"date": "2026-09-09",
+"items": [
+{
+"name": "Cải thìa xào nấm",
+"qty": 2.0,
+"unit_price": 52000,
+"line_total": 104000
+},
+{
+"name": "Gỏi cuốn tôm thịt (đĩa)",
+"qty": 1.0,
+"unit_price": 50000,
+"line_total": 50000
+},
+{
+"name": "Đậu hũ chiên sả",
+"qty": 1.0,
+"unit_price": 40000,
+"line_total": 40000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+}
+],
+"subtotal": 241000,
+"discount": 0,
+"total": 241000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0175",
+"merchant": "Cửa Hàng Tiện Lợi 24h Sao Mai",
+"date": "2026-11-30",
+"items": [
+{
+"name": "Sạc cáp USB-C",
+"qty": 1.0,
+"unit_price": 70000,
+"line_total": 70000
+},
+{
+"name": "Xúc xích nướng",
+"qty": 1.0,
+"unit_price": 13900,
+"line_total": 13900
+},
+{
+"name": "Bánh bông lan gói",
+"qty": 1.0,
+"unit_price": 7000,
+"line_total": 7000
+},
+{
+"name": "Sữa tươi hộp 180ml",
+"qty": 1.0,
+"unit_price": 12000,
+"line_total": 12000
+}
+],
+"subtotal": 102900,
+"discount": 15000,
+"total": 87900,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0176",
+"merchant": "Siêu Thị Mini An Phú",
+"date": "2026-11-02",
+"items": [
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 1.0,
+"unit_price": 6900,
+"line_total": 6900
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 1.0,
+"unit_price": 45000,
+"line_total": 45000
+},
+{
+"name": "Túi đựng phân huỷ sinh học",
+"qty": 2.0,
+"unit_price": 1500,
+"line_total": 3000
+},
+{
+"name": "Nước tăng lực lon 250ml",
+"qty": 1.0,
+"unit_price": 11900,
+"line_total": 11900
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 2.0,
+"unit_price": 80000,
+"line_total": 160000
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 1.0,
+"unit_price": 61900,
+"line_total": 61900
+},
+{
+"name": "Thịt heo ba chỉ",
+"qty": 1.673,
+"unit_price": 149900,
+"line_total": 250800
+},
+{
+"name": "Trứng gà hộp 10 quả",
+"qty": 1.0,
+"unit_price": 34900,
+"line_total": 34900
+},
+{
+"name": "Dầu gội đầu 650ml",
+"qty": 2.0,
+"unit_price": 158900,
+"line_total": 317800
+},
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 1.203,
+"unit_price": 136900,
+"line_total": 164700
+},
+{
+"name": "Nước rửa chén hương chanh 750ml",
+"qty": 1.0,
+"unit_price": 42000,
+"line_total": 42000
+},
+{
+"name": "Cá basa phi lê",
+"qty": 0.943,
+"unit_price": 99900,
+"line_total": 94200
+},
+{
+"name": "Cải ngọt",
+"qty": 0.371,
+"unit_price": 35000,
+"line_total": 13000
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 3.0,
+"unit_price": 29000,
+"line_total": 87000
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 1.0,
+"unit_price": 31900,
+"line_total": 31900
+}
+],
+"subtotal": 1325000,
+"discount": 265000,
+"total": 1060000,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0177",
+"merchant": "Nhà Hàng Lá Chuối",
+"date": "2026-10-12",
+"items": [
+{
+"name": "Lẩu gà lá é",
+"qty": 1.0,
+"unit_price": 369000,
+"line_total": 369000
+},
+{
+"name": "Nước suối",
+"qty": 1.0,
+"unit_price": 14000,
+"line_total": 14000
+},
+{
+"name": "Cơm tấm sườn bì chả",
+"qty": 1.0,
+"unit_price": 40000,
+"line_total": 40000
+},
+{
+"name": "Bún bò Huế đặc biệt",
+"qty": 1.0,
+"unit_price": 72000,
+"line_total": 72000
+},
+{
+"name": "Phở gà ta",
+"qty": 1.0,
+"unit_price": 63000,
+"line_total": 63000
+},
+{
+"name": "Cải thìa xào nấm",
+"qty": 3.0,
+"unit_price": 40000,
+"line_total": 120000
+},
+{
+"name": "Rượu nếp (chai)",
+"qty": 1.0,
+"unit_price": 121000,
+"line_total": 121000
+}
+],
+"subtotal": 799000,
+"discount": 160000,
+"total": 639000,
+"payment_method": "e_wallet",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0178",
+"merchant": "Cafe Góc Nhỏ",
+"date": "2026-09-14",
+"items": [
+{
+"name": "Nước cam ép",
+"qty": 2.0,
+"unit_price": 32000,
+"line_total": 64000
+},
+{
+"name": "Cà phê muối",
+"qty": 1.0,
+"unit_price": 30000,
+"line_total": 30000
+},
+{
+"name": "Trà đào cam sả",
+"qty": 1.0,
+"unit_price": 47000,
+"line_total": 47000
+},
+{
+"name": "Sinh tố xoài",
+"qty": 2.0,
+"unit_price": 43000,
+"line_total": 86000
+},
+{
+"name": "Thêm shot espresso",
+"qty": 1.0,
+"unit_price": 11000,
+"line_total": 11000
+},
+{
+"name": "Sinh tố bơ",
+"qty": 1.0,
+"unit_price": 44000,
+"line_total": 44000
+}
+],
+"subtotal": 282000,
+"discount": 0,
+"total": 282000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0179",
+"merchant": "Siêu Thị Gia Đình Hoà Bình",
+"date": "2026-11-08",
+"items": [
+{
+"name": "Ức gà phi lê",
+"qty": 1.674,
+"unit_price": 93900,
+"line_total": 157200
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 4.0,
+"unit_price": 61900,
+"line_total": 247600
+},
+{
+"name": "Dầu gội đầu 650ml",
+"qty": 2.0,
+"unit_price": 115000,
+"line_total": 230000
+}
+],
+"subtotal": 634800,
+"discount": 95000,
+"total": 539800,
+"payment_method": null,
+"category": "groceries"
+},
+{
+"source_id": "synth_0181",
+"merchant": "Tiệm Cà Phê Hạt Nắng",
+"date": "2026-09-18",
+"items": [
+{
+"name": "Latte đá",
+"qty": 2.0,
+"unit_price": 51000,
+"line_total": 102000
+},
+{
+"name": "Espresso",
+"qty": 1.0,
+"unit_price": 32000,
+"line_total": 32000
+}
+],
+"subtotal": 134000,
+"discount": 27000,
+"total": 107000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0183",
+"merchant": "Mart Xanh Phú Mỹ",
+"date": "2026-10-31",
+"items": [
+{
+"name": "Sữa tươi tiệt trùng 1L",
+"qty": 1.0,
+"unit_price": 32000,
+"line_total": 32000
+},
+{
+"name": "Dầu gội đầu 650ml",
+"qty": 2.0,
+"unit_price": 163900,
+"line_total": 327800
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 1.0,
+"unit_price": 14900,
+"line_total": 14900
+},
+{
+"name": "Hạt nêm vị heo 400g",
+"qty": 1.0,
+"unit_price": 32900,
+"line_total": 32900
+},
+{
+"name": "Thịt bò thăn",
+"qty": 1.225,
+"unit_price": 376900,
+"line_total": 461700
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 1.0,
+"unit_price": 63900,
+"line_total": 63900
+},
+{
+"name": "Gạo thơm ST25 túi 5kg",
+"qty": 2.0,
+"unit_price": 188900,
+"line_total": 377800
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 1.0,
+"unit_price": 22000,
+"line_total": 22000
+},
+{
+"name": "Cải ngọt",
+"qty": 0.285,
+"unit_price": 32900,
+"line_total": 9400
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 1.0,
+"unit_price": 17900,
+"line_total": 17900
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 1.436,
+"unit_price": 26900,
+"line_total": 38600
+},
+{
+"name": "Ức gà phi lê",
+"qty": 0.608,
+"unit_price": 80900,
+"line_total": 49200
+},
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 1.0,
+"unit_price": 5900,
+"line_total": 5900
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 1.0,
+"unit_price": 58900,
+"line_total": 58900
+},
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 0.919,
+"unit_price": 166000,
+"line_total": 152600
+},
+{
+"name": "Cà chua",
+"qty": 1.384,
+"unit_price": 30000,
+"line_total": 41500
+},
+{
+"name": "Dầu ăn đậu nành 1L",
+"qty": 2.0,
+"unit_price": 44900,
+"line_total": 89800
+},
+{
+"name": "Trứng gà hộp 10 quả",
+"qty": 1.0,
+"unit_price": 34000,
+"line_total": 34000
+}
+],
+"subtotal": 1830800,
+"discount": 0,
+"total": 1830800,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0184",
+"merchant": "Mart Xanh Phú Mỹ",
+"date": "2026-11-15",
+"items": [
+{
+"name": "Thịt heo ba chỉ",
+"qty": 1.3,
+"unit_price": 160900,
+"line_total": 209200
+},
+{
+"name": "Đường cát trắng 1kg",
+"qty": 1.0,
+"unit_price": 30000,
+"line_total": 30000
+},
+{
+"name": "Bột giặt 3kg",
+"qty": 1.0,
+"unit_price": 174000,
+"line_total": 174000
+},
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 1.0,
+"unit_price": 4900,
+"line_total": 4900
+},
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 2.0,
+"unit_price": 19900,
+"line_total": 39800
+},
+{
+"name": "Nước suối chai 500ml",
+"qty": 1.0,
+"unit_price": 6000,
+"line_total": 6000
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 1.0,
+"unit_price": 19900,
+"line_total": 19900
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 2.0,
+"unit_price": 60900,
+"line_total": 121800
+},
+{
+"name": "Bánh quy bơ hộp 300g",
+"qty": 4.0,
+"unit_price": 76900,
+"line_total": 307600
+},
+{
+"name": "Cà phê hoà tan hộp 18 gói",
+"qty": 1.0,
+"unit_price": 56900,
+"line_total": 56900
+}
+],
+"subtotal": 970100,
+"discount": 0,
+"total": 970100,
+"payment_method": "e_wallet",
+"category": "groceries"
+},
+{
+"source_id": "synth_0186",
+"merchant": "Mart Xanh Phú Mỹ",
+"date": "2026-11-17",
+"items": [
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 4.0,
+"unit_price": 21900,
+"line_total": 87600
+},
+{
+"name": "Ức gà phi lê",
+"qty": 1.356,
+"unit_price": 81900,
+"line_total": 111100
+},
+{
+"name": "Nước mắm cá cơm 500ml",
+"qty": 6.0,
+"unit_price": 71900,
+"line_total": 431400
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 1.0,
+"unit_price": 59000,
+"line_total": 59000
+}
+],
+"subtotal": 689100,
+"discount": 0,
+"total": 689100,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0187",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-08-01",
+"items": [
+{
+"name": "Lẩu thái hải sản",
+"qty": 2.0,
+"unit_price": 320000,
+"line_total": 640000
+},
+{
+"name": "Mì Quảng tôm thịt",
+"qty": 1.0,
+"unit_price": 46000,
+"line_total": 46000
+},
+{
+"name": "Lẩu gà lá é",
+"qty": 1.0,
+"unit_price": 236000,
+"line_total": 236000
+},
+{
+"name": "Bánh xèo miền Tây",
+"qty": 1.0,
+"unit_price": 55000,
+"line_total": 55000
+},
+{
+"name": "Cá kho tộ",
+"qty": 1.0,
+"unit_price": 117000,
+"line_total": 117000
+},
+{
+"name": "Thêm bánh phở",
+"qty": 1.0,
+"unit_price": 7000,
+"line_total": 7000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 1101000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0188",
+"merchant": "Tiện Lợi Nhanh Plus",
+"date": "2026-09-11",
+"items": [
+{
+"name": "Kẹo cao su vỉ",
+"qty": 1.0,
+"unit_price": 12000,
+"line_total": 12000
+},
+{
+"name": "Cơm nắm cá ngừ",
+"qty": 3.0,
+"unit_price": 15000,
+"line_total": 45000
+}
+],
+"subtotal": 57000,
+"discount": 0,
+"total": 57000,
+"payment_method": "cash",
+"category": "groceries"
+},
+{
+"source_id": "synth_0189",
+"merchant": "Cà Phê Gió Chiều",
+"date": "2026-11-21",
+"items": [
+{
+"name": "Cà phê muối",
+"qty": 1.0,
+"unit_price": 37000,
+"line_total": 37000
+},
+{
+"name": "Sinh tố bơ",
+"qty": 2.0,
+"unit_price": 39000,
+"line_total": 78000
+},
+{
+"name": "Bánh tiramisu",
+"qty": 1.0,
+"unit_price": 42000,
+"line_total": 42000
+},
+{
+"name": "Cà phê sữa đá",
+"qty": 1.0,
+"unit_price": 39000,
+"line_total": 39000
+},
+{
+"name": "Topping thạch cà phê",
+"qty": 4.0,
+"unit_price": 9000,
+"line_total": 36000
+},
+{
+"name": "Trà vải hoa hồng",
+"qty": 1.0,
+"unit_price": 54000,
+"line_total": 54000
+}
+],
+"subtotal": 286000,
+"discount": 0,
+"total": 286000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0190",
+"merchant": "Quán Ăn Gia Đình Bảy Hiền",
+"date": "2026-08-27",
+"items": [
+{
+"name": "Bún chả Hà Nội",
+"qty": 1.0,
+"unit_price": 57000,
+"line_total": 57000
+},
+{
+"name": "Nước suối",
+"qty": 1.0,
+"unit_price": 9000,
+"line_total": 9000
+},
+{
+"name": "Bia lon",
+"qty": 4.0,
+"unit_price": 24000,
+"line_total": 96000
+},
+{
+"name": "Cải thìa xào nấm",
+"qty": 1.0,
+"unit_price": 43000,
+"line_total": 43000
+},
+{
+"name": "Phở bò tái chín",
+"qty": 1.0,
+"unit_price": 53000,
+"line_total": 53000
+},
+{
+"name": "Mì Quảng tôm thịt",
+"qty": 3.0,
+"unit_price": 44000,
+"line_total": 132000
+},
+{
+"name": "Nem rán (đĩa)",
+"qty": 1.0,
+"unit_price": 64000,
+"line_total": 64000
+},
+{
+"name": "Hủ tiếu Nam Vang",
+"qty": 1.0,
+"unit_price": 69000,
+"line_total": 69000
+}
+],
+"subtotal": 523000,
+"discount": 26000,
+"total": 497000,
+"payment_method": "bank_transfer",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0192",
+"merchant": "Nhà Hàng Lá Chuối",
+"date": "2026-08-13",
+"items": [
+{
+"name": "Nước suối",
+"qty": 1.0,
+"unit_price": 14000,
+"line_total": 14000
+},
+{
+"name": "Cơm gà xối mỡ",
+"qty": 3.0,
+"unit_price": 54000,
+"line_total": 162000
+},
+{
+"name": "Nước ngọt lon",
+"qty": 1.0,
+"unit_price": 21000,
+"line_total": 21000
+},
+{
+"name": "Sườn nướng than hoa",
+"qty": 1.0,
+"unit_price": 116000,
+"line_total": 116000
+}
+],
+"subtotal": 313000,
+"discount": 63000,
+"total": 250000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0193",
+"merchant": "Siêu Thị Gia Đình Hoà Bình",
+"date": "2026-08-21",
+"items": [
+{
+"name": "Snack khoai tây vị tảo biển",
+"qty": 2.0,
+"unit_price": 11900,
+"line_total": 23800
+},
+{
+"name": "Sữa chua có đường hộp 100g",
+"qty": 1.0,
+"unit_price": 9000,
+"line_total": 9000
+},
+{
+"name": "Chuối già Nam Mỹ",
+"qty": 0.329,
+"unit_price": 31900,
+"line_total": 10500
+},
+{
+"name": "Nước xả vải túi 1.5L",
+"qty": 2.0,
+"unit_price": 73000,
+"line_total": 146000
+},
+{
+"name": "Thịt heo ba chỉ",
+"qty": 0.971,
+"unit_price": 175000,
+"line_total": 169900
+},
+{
+"name": "Mì ăn liền tôm chua cay gói 75g",
+"qty": 1.0,
+"unit_price": 5900,
+"line_total": 5900
+},
+{
+"name": "Trứng gà hộp 10 quả",
+"qty": 3.0,
+"unit_price": 29900,
+"line_total": 89700
+},
+{
+"name": "Ức gà phi lê",
+"qty": 0.769,
+"unit_price": 86000,
+"line_total": 66100
+}
+],
+"subtotal": 520900,
+"discount": 0,
+"total": 520900,
+"payment_method": "card",
+"category": "groceries"
+},
+{
+"source_id": "synth_0194",
+"merchant": "Nhà Cà Phê Mây Trắng",
+"date": "2026-08-23",
+"items": [
+{
+"name": "Trà đào cam sả",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 50000
+},
+{
+"name": "Cacao đá",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 132000
+},
+{
+"name": "Nước dừa tươi",
+"qty": 3.0,
+"unit_price": null,
+"line_total": 99000
+},
+{
+"name": "Bánh tiramisu",
+"qty": 1.0,
+"unit_price": null,
+"line_total": 40000
+}
+],
+"subtotal": 321000,
+"discount": 5000,
+"total": 316000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0196",
+"merchant": "Chợ Sạch Bình Minh",
+"date": "2026-10-22",
+"items": [
+{
+"name": "Cà chua",
+"qty": 0.723,
+"unit_price": 40000,
+"line_total": 28900
+},
+{
+"name": "Túi đựng phân huỷ sinh học",
+"qty": 1.0,
+"unit_price": 2000,
+"line_total": 2000
+},
+{
+"name": "Khăn giấy rút hộp",
+"qty": 2.0,
+"unit_price": 21900,
+"line_total": 43800
+},
+{
+"name": "Cá basa phi lê",
+"qty": 0.395,
+"unit_price": 91900,
+"line_total": 36300
+},
+{
+"name": "Thịt bò thăn",
+"qty": 1.721,
+"unit_price": 335000,
+"line_total": 576500
+},
+{
+"name": "Nước tương đậu nành 500ml",
+"qty": 3.0,
+"unit_price": 17900,
+"line_total": 53700
+},
+{
+"name": "Trứng gà hộp 10 quả",
+"qty": 1.0,
+"unit_price": 33000,
+"line_total": 33000
+},
+{
+"name": "Đường cát trắng 1kg",
+"qty": 2.0,
+"unit_price": 22000,
+"line_total": 44000
+},
+{
+"name": "Nước tăng lực lon 250ml",
+"qty": 1.0,
+"unit_price": 13000,
+"line_total": 13000
+},
+{
+"name": "Giấy vệ sinh lốc 10 cuộn",
+"qty": 2.0,
+"unit_price": 92000,
+"line_total": 184000
+},
+{
+"name": "Kem đánh răng 180g",
+"qty": 2.0,
+"unit_price": 28000,
+"line_total": 56000
+},
+{
+"name": "Cam sành",
+"qty": 1.781,
+"unit_price": 27000,
+"line_total": 48100
+},
+{
+"name": "Táo Envy nhập khẩu",
+"qty": 1.768,
+"unit_price": 155900,
+"line_total": 275600
+},
+{
+"name": "Cải ngọt",
+"qty": 1.155,
+"unit_price": 27000,
+"line_total": 31200
+}
+],
+"subtotal": 1426100,
+"discount": 0,
+"total": 1426100,
+"payment_method": "bank_transfer",
+"category": "groceries"
+},
+{
+"source_id": "synth_0197",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-09-23",
+"items": [
+{
+"name": "Canh chua cá lóc",
+"qty": 1.0,
+"unit_price": 94000,
+"line_total": 94000
+},
+{
+"name": "Bún riêu cua",
+"qty": 1.0,
+"unit_price": 52000,
+"line_total": 52000
+},
+{
+"name": "Khăn lạnh",
+"qty": 3.0,
+"unit_price": 3000,
+"line_total": 9000
+},
+{
+"name": "Cá kho tộ",
+"qty": 1.0,
+"unit_price": 123000,
+"line_total": 123000
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 278000,
+"payment_method": null,
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0199",
+"merchant": "Bún Bò Huế O Thoa",
+"date": "2026-09-25",
+"items": [
+{
+"name": "Rau muống xào tỏi",
+"qty": 2.0,
+"unit_price": 42000,
+"line_total": 84000
+},
+{
+"name": "Hủ tiếu Nam Vang",
+"qty": 3.0,
+"unit_price": 60000,
+"line_total": 180000
+}
+],
+"subtotal": 264000,
+"discount": 13000,
+"total": 251000,
+"payment_method": "cash",
+"category": "food_and_drink"
+},
+{
+"source_id": "synth_0200",
+"merchant": "Cửa Hàng Tiện Lợi 24h Sao Mai",
+"date": "2026-09-23",
+"items": [
+{
+"name": "Cơm nắm cá ngừ",
+"qty": 1.0,
+"unit_price": 20000,
+"line_total": 20000
+},
+{
+"name": "Cà phê lon 235ml",
+"qty": 1.0,
+"unit_price": 14900,
+"line_total": 14900
+}
+],
+"subtotal": null,
+"discount": 0,
+"total": 34900,
+"payment_method": null,
+"category": "groceries"
+}
+]

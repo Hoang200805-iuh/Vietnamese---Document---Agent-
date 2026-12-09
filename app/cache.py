@@ -24,6 +24,7 @@ def make_key(*parts: Any) -> str:
 
 class JsonCache:
     def __init__(self, namespace: str):
+        self.namespace = namespace
         self.dir = CACHE_DIR / namespace
         self.dir.mkdir(parents=True, exist_ok=True)
 

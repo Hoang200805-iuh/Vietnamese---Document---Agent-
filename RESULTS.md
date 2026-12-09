@@ -156,6 +156,40 @@ Chấm: `python -m eval.qa --split test [--schema qa_gold] [--judge]`.
 | Tính toán | 19 | | |
 | Ngữ nghĩa | 16 | | |
 
+## Tuần 5 — Gemini API so với model mở tự host (test, n = 106)
+
+Cùng prompt Baseline C (c-v1), cùng văn bản OCR; chỉ đổi model (`LLM_PROVIDER` / `--method ollama`).
+Cấu hình: `eval/configs/week5.yaml`; báo cáo đầy đủ: `outputs/reports/week5_test.md`.
+
+| Model | Field F1 tổng hợp (n=60) | Item F1 | Total EM tổng hợp / MC-OCR | Field F1 MC-OCR (n=46) | Output sai schema | Latency p50 / p95 | Chi phí / ảnh |
+|---|---|---|---|---|---|---|---|
+| Gemini 3.5 flash-lite (API) | **0.935** | **0.800** | **0.950** / 0.978 | **0.894** | 0 | 4.0 / 7.9 s | $0.00127 |
+| Qwen2.5-7B-Instruct Q4_K_M (Ollama, **CPU**) | 0.724 | 0.180 | 0.883 / 0.978 | 0.890 | 4 | 50.7 / 122.1 s | $0 (tiền API) |
+
+- **Trên 3 trường của ảnh thật (merchant, date, total) hai model gần như ngang nhau** (0.890 so với 0.894, total EM
+  bằng nhau 0.978). Khoảng cách nằm ở **dòng món**: Qwen thường bỏ đơn giá ở dòng số lượng 1, sai dấu tên món, và tự
+  điền subtotal khi hoá đơn không in (53 hoá đơn sai số lượng / đơn giá so với 17 của Gemini).
+- 4 output sai schema của Qwen: `payment_method = "CK ngân hàng"` (thay vì `bank_transfer`, 2 lần) và ngày không tồn
+  tại (`2026-19-19`, `2026-18-07`). Schema gửi cho 2 model như nhau (giá trị liệt kê nằm trong mô tả trường, không
+  phải enum ràng buộc) — Gemini tuân thủ, Qwen 7B thì không.
+- **Latency của Qwen là trên CPU, không đại diện cho GPU**: runner CUDA của Ollama 0.40.21 lỗi "device kernel image is
+  invalid" với driver NVIDIA 546.92 (RTX 3060 Laptop 6 GB), backend Vulkan cho kết quả sai. Cần driver mới hơn để đo GPU.
+- Kết luận: với khối lượng demo, Gemini rẻ (~$1.3 / 1000 hoá đơn), nhanh và chính xác hơn rõ ở dòng món → dùng API.
+  Model tự host chỉ đáng cân nhắc khi dữ liệu không được rời máy, và khi đó nên giữ trường quan trọng
+  (total, date, merchant) — chỗ Qwen 7B đã ngang Gemini — và chấp nhận item kém hơn, hoặc thêm bước self-check như agent.
+
+### Observability (Langfuse, dev: 245 request của Extractor agent)
+
+| Bước | p50 | p95 | TB / request |
+|---|---|---|---|
+| Lời gọi Gemini (extract_llm) | 3.49 s | 20.51 s | 7.15 s |
+| OCR (PaddleOCR + VietOCR) | 2.73 s | 5.57 s | 3.11 s |
+| validate, finalize, classify, save | < 0.01 s | < 0.01 s | < 0.01 s |
+
+Chi phí TB $0.00171 / hoá đơn (p95 $0.00332; tăng so với C vì gửi kèm ảnh và có retry). Bước chậm nhất là lời gọi LLM;
+p95 cao do chờ thử lại khi API báo 503. Giảm bằng: gọi song song OCR với tải ảnh lên model, thu nhỏ ảnh (đang 1600 px),
+và retry khi 503 với thời gian chờ ngắn hơn.
+
 ## Nhật ký
 
 - Tuần 1: khung repo + Docker (Postgres, Qdrant, Langfuse); 200 hoá đơn tổng hợp + 1 ảnh thật có nhãn; schema Pydantic; chia dev/test 141/60; `eval/extraction.py` (self-test = 1.0 trên dev và test); 49 unit test pass. Bổ sung 150 ảnh thật MC-OCR 2021 (nhãn một phần), eval hỗ trợ nhãn một phần; 53 unit test pass.
@@ -166,3 +200,9 @@ Chấm: `python -m eval.qa --split test [--schema qa_gold] [--judge]`.
 - Tuần 4 (đang chạy): 60 câu Q&A (51 test) sinh từ nhãn; retriever BM25 / bge-m3 / hybrid trên Qdrant: recall@5 test
   0.697 / 0.767 / 0.797; tool SQL chỉ đọc 2 lớp; Analyst agent + API FastAPI (/upload, /chat, /health); chuẩn hoá tên
   cửa hàng. Q&A accuracy chờ quota. 113 unit test pass.
+- Tuần 5: client LLM chung interface (`LLM_PROVIDER=gemini|ollama`); tracing Langfuse (trace / request, span / node,
+  token + chi phí / lời gọi LLM) + `scripts/langfuse_report.py`; CI GitHub Actions (pytest + Postgres + eval tập con
+  phát lại output đã ghi); Qwen2.5-7B Q4 trên CPU: F1 0.724 tổng hợp / 0.890 MC-OCR so với Gemini 0.935 / 0.894.
+  Sửa: VietOCR không còn tải cấu hình từ vocr.vn (chứng chỉ hết hạn), thứ tự nạp torch/paddle (segfault).
+  Tuần 6 (bắt đầu): UI Streamlit, Dockerfile + compose cho API/UI, giới hạn request theo IP, kho theo phiên.
+  117 unit test pass.

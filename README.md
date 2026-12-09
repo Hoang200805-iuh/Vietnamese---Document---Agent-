@@ -11,7 +11,39 @@ có bộ đánh giá định lượng, tracing và deploy. *(Đang xây dựng �
 | 2 | Pipeline OCR + 3 baseline trích xuất (regex / VLM / OCR + LLM), bảng so sánh | Xong |
 | 3 | Extractor agent LangGraph (ảnh + OCR → Gemini, self-check + retry, phân loại, lưu Postgres) | Xong trên dev (F1 0.988); số trên test đang chờ quota API |
 | 4 | Bộ 60 câu hỏi, retriever bge-m3 + Qdrant (BM25 / dense / hybrid), tool SQL chỉ đọc, Analyst agent, API `/upload` `/chat` | Code xong, recall@5 hybrid 0.797; chấm Q&A đang chờ quota API |
-| 5–6 | Tracing, UI + deploy | Chưa làm |
+| 5 | CI có eval tập con, tracing Langfuse, so sánh Gemini với Qwen2.5-7B tự host | Xong (Gemini F1 0.935 vs Qwen 0.724 trên tổng hợp; ngang nhau trên ảnh thật) |
+| 6 | UI Streamlit + Docker | UI chạy local; deploy công khai tạm dừng (bộ deploy Hugging Face Spaces chuẩn bị sẵn trong `spaces/`) |
+
+## Kiến trúc
+
+```mermaid
+flowchart LR
+    U[Người dùng<br/>Streamlit UI] -->|ảnh| API[FastAPI<br/>/upload /chat]
+    U -->|câu hỏi| API
+    subgraph EX[Extractor agent · LangGraph]
+        direction LR
+        OCR[OCR<br/>PaddleOCR + VietOCR] --> X[Gemini đa phương thức<br/>ảnh + văn bản OCR → JSON]
+        X --> V{Self-check<br/>Pydantic + tổng = Σ món − giảm giá}
+        V -->|lỗi, retry ≤ 2<br/>kèm phản hồi lỗi| X
+        V -->|khớp / hết lượt| C[Phân loại<br/>danh mục] --> S[(Lưu)]
+    end
+    subgraph AN[Analyst agent · LangGraph]
+        direction LR
+        P[Router + lập kế hoạch<br/>1 lời gọi LLM] -->|tính toán| SQL[Tool SQL<br/>chỉ SELECT, user chỉ đọc]
+        P -->|ngữ nghĩa| R[Hybrid search<br/>BM25 + bge-m3, RRF]
+        SQL -->|lỗi SQL, ≤ 3 lần| P
+        SQL --> A[Trả lời<br/>+ trích dẫn hoá đơn]
+        R --> A
+    end
+    API --> EX
+    API --> AN
+    S --> PG[(PostgreSQL)]
+    S --> QD[(Qdrant)]
+    SQL --> PG
+    R --> QD
+    EX -.trace.-> LF[Langfuse]
+    AN -.trace.-> LF
+```
 
 ## Kết quả tuần 2 — baseline trích xuất (tập test khoá)
 
@@ -33,12 +65,19 @@ git clone https://github.com/Hoang200805-iuh/Vietnamese---Document---Agent-.git 
 cd vn-docai-agent
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Linux/macOS: .venv/bin/pip
 python scripts/init_env.py          # sinh .env với bí mật ngẫu nhiên (không commit file này)
-docker compose up -d                # postgres, qdrant, langfuse (+ clickhouse, redis, minio)
+# thêm GEMINI_API_KEY vào .env
+docker compose up -d --build        # api + ui + postgres, qdrant, langfuse (+ clickhouse, redis, minio)
 python scripts/check_services.py --wait 120
 ```
 
+Lần đầu API tải model OCR và bge-m3 vào volume (vài phút). Trọng số VietOCR lấy từ vocr.vn, nơi chứng chỉ HTTPS
+đã hết hạn: nếu tải lỗi, chép file `vietocr_vgg_transformer.pth` vào `.cache/models/` hoặc đặt `VIETOCR_WEIGHTS_URL`
+trỏ tới bản mirror; file luôn được kiểm tra SHA-256 trước khi dùng.
+
 | Service | Địa chỉ |
 |---|---|
+| UI (Streamlit) | http://localhost:8501 |
+| API (FastAPI) | http://localhost:8000/docs |
 | PostgreSQL | `localhost:5432` (DB `docai`) |
 | Qdrant dashboard | http://localhost:6333/dashboard |
 | Langfuse UI | http://localhost:3000 (tài khoản in ra khi chạy `init_env.py`) |
@@ -107,7 +146,21 @@ python -m eval.retrieval --split test --schema qa_agent      # recall@5 cho BM25
 python -m eval.qa --split test --judge                        # độ chính xác Q&A theo loại câu hỏi
 
 uvicorn app.api.main:app --reload                 # POST /upload (ảnh hoá đơn), POST /chat {"question": ...}
+streamlit run ui/app.py                           # UI: upload ảnh / chọn hoá đơn mẫu, xem JSON, khung chat
 ```
+
+## Đổi model, tracing, CI (tuần 5)
+
+- **Đổi LLM bằng 1 biến**: `LLM_PROVIDER=gemini` (mặc định) hoặc `LLM_PROVIDER=ollama` (Qwen2.5-7B 4-bit tự host,
+  `OLLAMA_MODEL`, `OLLAMA_URL`). Hai client chung interface `generate(system, prompt, schema)` ([app/llm/](app/llm/)).
+  Baseline C với model mở: `python scripts/run_baseline.py --method ollama --split test`.
+- **Tracing Langfuse** ([app/tracing.py](app/tracing.py)): mỗi request là 1 trace, mỗi node LangGraph 1 span, mỗi lời
+  gọi LLM 1 generation (token, chi phí USD, latency thật). Tự tắt khi thiếu key hoặc server không chạy.
+  Tổng hợp latency p50/p95 từng bước và chi phí: `python scripts/langfuse_report.py --name extract:agent`.
+- **CI** ([.github/workflows/ci.yml](.github/workflows/ci.yml)): mỗi lần push chạy toàn bộ pytest với Postgres thật,
+  cộng eval tập con ([tests/test_eval_ci.py](tests/test_eval_ci.py)): phát lại output model đã ghi
+  (`scripts/make_ci_fixtures.py`) qua code thật của agent và tool SQL, CI đỏ nếu F1 / độ chính xác tụt dưới ngưỡng.
+  CI không gọi API, không cần GPU hay OCR.
 
 ## Quy tắc dữ liệu
 

@@ -91,7 +91,7 @@ def row_params(state: dict) -> dict:
     """State của agent -> tham số cho câu UPSERT (tách riêng để test không cần DB)."""
     r = state["receipt"]
     return {
-        "image_hash": file_hash(state["image_path"]),
+        "image_hash": state.get("image_hash") or file_hash(state["image_path"]),   # CI: không có file ảnh
         "source_id": state.get("source_id"),
         "merchant": r.get("merchant"), "date": r.get("date"), "subtotal": r.get("subtotal"),
         "discount": r.get("discount") or 0, "total": r.get("total"),

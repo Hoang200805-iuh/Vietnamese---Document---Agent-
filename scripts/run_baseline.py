@@ -54,6 +54,18 @@ def make_extractor(method: str):
             pred, meta = llm.extract(r.text, file_hash(sample.image_path))
             return pred, r.timings.get("total", 0.0) + meta["latency"], meta
         return run
+    if method == "ollama":
+        # Baseline C với model mở tự host: CÙNG prompt, CÙNG văn bản OCR, chỉ đổi Gemini -> Qwen2.5-7B
+        from app.baselines.llm import SYSTEM, _Receipt
+        from app.llm.ollama import OllamaJSON
+        llm = OllamaJSON(namespace="llm_ollama")
+        print(f"Model: {llm.model}")
+
+        def run(sample):
+            r = ocr.run(sample.image_path)
+            pred, meta = llm.generate(SYSTEM, f"Văn bản OCR của hoá đơn:\n<<<\n{r.text}\n>>>", _Receipt)
+            return pred, r.timings.get("total", 0.0) + meta["latency"], meta
+        return run
     if method == "vlm":
         from app.baselines.vlm import OllamaVLMExtractor
         vlm = OllamaVLMExtractor()

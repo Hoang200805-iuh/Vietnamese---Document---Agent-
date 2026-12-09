@@ -1,0 +1,21 @@
+# Tuần 5: Gemini API so với model mở tự host, CÙNG prompt Baseline C (c-v1), CÙNG văn bản OCR.
+#   python scripts/run_baseline.py --method ollama --split test      # OLLAMA_URL trỏ tới server Ollama
+#   python scripts/report_baselines.py --split test --config eval/configs/week5.yaml --out outputs/reports/week5_test.md
+# Chi phí model mở = 0 tiền API; phần cứng ghi riêng (latency phụ thuộc máy chạy).
+
+baselines:
+  - key: C
+    name: "C — OCR + Gemini 3.5 flash-lite (API)"
+    method: gemini
+    preds: outputs/preds/gemini
+    model: gemini-3.5-flash-lite
+    prompt_version: c-v1
+    price_per_1m_tokens: {input: 0.30, output: 2.50}
+
+  - key: Q
+    name: "C — OCR + Qwen2.5-7B-Instruct Q4_K_M (Ollama, CPU)"
+    method: ollama
+    preds: outputs/preds/ollama
+    model: qwen2.5:7b-instruct-q4_K_M
+    prompt_version: c-v1
+    price_per_1m_tokens: {input: 0.0, output: 0.0}

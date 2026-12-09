@@ -25,6 +25,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
 from app.db.sql_tool import SCHEMA_PROMPT
+from app.tracing import traced
 
 MAX_SQL_TRIES = 3
 RETRIEVE_K = 15
@@ -111,8 +112,8 @@ def build_analyst(llm=None, sql_tool=None, index=None, schema: str = "public", t
     """llm: có .generate(system, prompt, schema) -> (dict, meta). sql_tool: có .run(sql) -> dict.
     index: có .search(q, k, mode) -> list[dict]. force_route: 'sql' | 'retrieval' để ablation router."""
     if llm is None:
-        from app.llm.gemini import GeminiJSON
-        llm = GeminiJSON(namespace="analyst", model_env="ANALYST_MODEL")
+        from app.llm import make_llm
+        llm = make_llm("analyst", model_env="ANALYST_MODEL")       # LLM_PROVIDER: gemini | ollama
     if sql_tool is None:
         from app.db.sql_tool import SQLTool
         sql_tool = SQLTool(schema)
@@ -172,7 +173,7 @@ def build_analyst(llm=None, sql_tool=None, index=None, schema: str = "public", t
     g = StateGraph(AnalystState)
     for name, fn in [("plan", node_plan), ("run_sql", node_run_sql), ("retrieve", node_retrieve),
                      ("answer", node_answer)]:
-        g.add_node(name, fn)
+        g.add_node(name, traced(name, fn))
     g.add_edge(START, "plan")
     g.add_conditional_edges("plan", route, {"run_sql": "run_sql", "retrieve": "retrieve"})
     g.add_conditional_edges("run_sql", after_sql, {"plan": "plan", "answer": "answer"})

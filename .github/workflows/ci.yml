@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: docai
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: docai
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U docai" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: docai
+      POSTGRES_USER: docai
+      POSTGRES_PASSWORD: ci-only-password
+      POSTGRES_RO_PASSWORD: ci-only-ro-password
+      LANGFUSE_ENABLED: "0"          # không trace trong CI
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Cài thư viện (bỏ sentence-transformers: kéo torch ~2 GB, CI không chạy embedding)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libgl1
+          grep -v -E '^(sentence-transformers)' requirements.txt > /tmp/req-ci.txt
+          pip install -r /tmp/req-ci.txt
+      - name: Unit test + eval tập con (phát lại output model đã ghi, không gọi API)
+        run: pytest -q

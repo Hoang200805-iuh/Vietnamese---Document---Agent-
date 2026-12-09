@@ -135,9 +135,19 @@ def embed(texts: list[str]) -> list[list[float]]:
 # ---------------------------------------------------------------------------
 # Qdrant
 # ---------------------------------------------------------------------------
+_EMBEDDED = None
+
+
 def qdrant_client():
+    """Server Qdrant (QDRANT_URL) hoặc Qdrant nhúng trong tiến trình (QDRANT_PATH, vd. Hugging Face Spaces: không
+    chạy được container phụ). Bản nhúng khoá thư mục dữ liệu -> chỉ 1 client dùng chung cho cả tiến trình."""
+    global _EMBEDDED
     from qdrant_client import QdrantClient
     env = {**dotenv_values(ROOT / ".env"), **os.environ}
+    if env.get("QDRANT_PATH"):
+        if _EMBEDDED is None:
+            _EMBEDDED = QdrantClient(path=env["QDRANT_PATH"])
+        return _EMBEDDED
     return QdrantClient(url=env.get("QDRANT_URL") or f"http://localhost:{env.get('QDRANT_PORT', '6333')}")
 
 

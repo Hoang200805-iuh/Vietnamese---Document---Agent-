@@ -1,0 +1,1064 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "samples": [
+  {
+   "id": "synth_0001",
+   "outputs": [
+    {
+     "merchant": "Bún Bò Huế O Thoa",
+     "date": "2026-11-07",
+     "items": [
+      {
+       "name": "Mì Quảng tôm thịt",
+       "qty": 1,
+       "unit_price": 53000,
+       "line_total": 53000
+      },
+      {
+       "name": "Trà đá",
+       "qty": 4,
+       "unit_price": 4000,
+       "line_total": 16000
+      },
+      {
+       "name": "Hủ tiếu Nam Vang",
+       "qty": 1,
+       "unit_price": 50000,
+       "line_total": 50000
+      },
+      {
+       "name": "Bún chả Hà Nội",
+       "qty": 2,
+       "unit_price": 59000,
+       "line_total": 118000
+      },
+      {
+       "name": "Nem rán (đĩa)",
+       "qty": 1,
+       "unit_price": 63000,
+       "line_total": 63000
+      },
+      {
+       "name": "Nước suối",
+       "qty": 1,
+       "unit_price": 12000,
+       "line_total": 12000
+      },
+      {
+       "name": "Rau muống xào tỏi",
+       "qty": 1,
+       "unit_price": 34000,
+       "line_total": 34000
+      },
+      {
+       "name": "Khăn lạnh",
+       "qty": 4,
+       "unit_price": 2500,
+       "line_total": 10000
+      }
+     ],
+     "subtotal": null,
+     "discount": 0,
+     "total": 356000,
+     "payment_method": "cash",
+     "category": "food_and_drink"
+    }
+   ],
+   "ocr_text": "Bún Bò Huế Ở Thoa\n299 Lý Thường Kiệt, Quân Ninh Kiêu, Cần\nTw\n01: 994.078.418\nPHIẾU THANH TOÁN\nSố: HD33196868\n07/11/2026 18:16\nTên hàng    SL   Đ.G16  T.Tiên\nM1 Quảng        53.000  53.000\ntôm thịt\nTrà đã      1 4   A,000 16.000\nHỦ TIỂU NAM     56.000  56.000\nVang\nBún chá Ha  2  59.000 118,eee\nNO1\nNêm răn     1  63.000  63.00e\n(đia)\nNước Buổi    1  12.000  12.000\nRau muống    1   34.000  34.000\nxào tói\nKhán lạnh        2.50e  19.000\n8\nTHANH TOÁN:          TIỀN MẶT\nHình thức B\nTiền khách dưa:   1.000.000 VND\nTiền thổi lại      644.000 VND\n616 đã bao gồm thuê vát",
+   "label": {
+    "merchant": "Bún Bò Huế O Thoa",
+    "date": "2026-11-07",
+    "items": [
+     {
+      "name": "Mì Quảng tôm thịt",
+      "qty": 1.0,
+      "unit_price": 53000,
+      "line_total": 53000
+     },
+     {
+      "name": "Trà đá",
+      "qty": 4.0,
+      "unit_price": 4000,
+      "line_total": 16000
+     },
+     {
+      "name": "Hủ tiếu Nam Vang",
+      "qty": 1.0,
+      "unit_price": 50000,
+      "line_total": 50000
+     },
+     {
+      "name": "Bún chả Hà Nội",
+      "qty": 2.0,
+      "unit_price": 59000,
+      "line_total": 118000
+     },
+     {
+      "name": "Nem rán (đĩa)",
+      "qty": 1.0,
+      "unit_price": 63000,
+      "line_total": 63000
+     },
+     {
+      "name": "Nước suối",
+      "qty": 1.0,
+      "unit_price": 12000,
+      "line_total": 12000
+     },
+     {
+      "name": "Rau muống xào tỏi",
+      "qty": 1.0,
+      "unit_price": 34000,
+      "line_total": 34000
+     },
+     {
+      "name": "Khăn lạnh",
+      "qty": 4.0,
+      "unit_price": 2500,
+      "line_total": 10000
+     }
+    ],
+    "subtotal": null,
+    "discount": 0,
+    "total": 356000,
+    "payment_method": "cash",
+    "category": "food_and_drink"
+   }
+  },
+  {
+   "id": "synth_0003",
+   "outputs": [
+    {
+     "merchant": "QUÁN PHỞ HƯƠNG CŨ",
+     "date": "2026-09-21",
+     "items": [
+      {
+       "name": "Thêm bánh phở",
+       "qty": 1,
+       "unit_price": 10000,
+       "line_total": 10000
+      },
+      {
+       "name": "Bia lon",
+       "qty": 4,
+       "unit_price": 28000,
+       "line_total": 112000
+      },
+      {
+       "name": "Nước ngọt lon",
+       "qty": 3,
+       "unit_price": 16000,
+       "line_total": 48000
+      },
+      {
+       "name": "Cá kho tộ",
+       "qty": 3,
+       "unit_price": 72000,
+       "line_total": 216000
+      },
+      {
+       "name": "Cơm gà xối mỡ",
+       "qty": 4,
+       "unit_price": 62000,
+       "line_total": 248000
+      },
+      {
+       "name": "Đậu hũ chiên sả",
+       "qty": 1,
+       "unit_price": 42000,
+       "line_total": 42000
+      },
+      {
+       "name": "Hủ tiếu Nam Vang",
+       "qty": 1,
+       "unit_price": 47000,
+       "line_total": 47000
+      },
+      {
+       "name": "Canh chua cá lóc",
+       "qty": 1,
+       "unit_price": 88000,
+       "line_total": 88000
+      }
+     ],
+     "subtotal": 811000,
+     "discount": 162000,
+     "total": 649000,
+     "payment_method": "cash",
+     "category": "food_and_drink"
+    }
+   ],
+   "ocr_text": "QUẢN PHỜ HƯƠNG CŨ\n321 Điện Biên Phụ Tr.P. Chi\nClinn\n07: 0704.337.174\nPHIẾU TÍNH TIỀN\nSỐ HO: H088974652\n21/09/2926 10:59\n2 Trù ngân: Hùng Số\nkhách: 4\nThêm bánh phở\n15.16.000       16.000\nBia 10n 1x 28.000      112.000\nNước ngọt 10       48.000\n16.000\ncá kho tộ\n31 72.000      216.000\ncam gọ xối mô\n62.000      248.000\n42.000      42.000\nHù Tiêu\n1747.000      47.000\nCanh chua Thiếc\n1 - 88.000      88.000\nsố mặt hàng:            8\nTruntinh         811.000\n102.000\n649.000\nHình thức  Tiền Thị Trong\nTiên Khách Cưa\nTiên thổi 11      351.000\nvui lông kiển trọ ping trước khi xửi",
+   "label": {
+    "merchant": "Quán Phở Hương Cũ",
+    "date": "2026-09-21",
+    "items": [
+     {
+      "name": "Thêm bánh phở",
+      "qty": 1.0,
+      "unit_price": 10000,
+      "line_total": 10000
+     },
+     {
+      "name": "Bia lon",
+      "qty": 4.0,
+      "unit_price": 28000,
+      "line_total": 112000
+     },
+     {
+      "name": "Nước ngọt lon",
+      "qty": 3.0,
+      "unit_price": 16000,
+      "line_total": 48000
+     },
+     {
+      "name": "Cá kho tộ",
+      "qty": 3.0,
+      "unit_price": 72000,
+      "line_total": 216000
+     },
+     {
+      "name": "Cơm gà xối mỡ",
+      "qty": 4.0,
+      "unit_price": 62000,
+      "line_total": 248000
+     },
+     {
+      "name": "Đậu hũ chiên sả",
+      "qty": 1.0,
+      "unit_price": 42000,
+      "line_total": 42000
+     },
+     {
+      "name": "Hủ tiếu Nam Vang",
+      "qty": 1.0,
+      "unit_price": 47000,
+      "line_total": 47000
+     },
+     {
+      "name": "Canh chua cá lóc",
+      "qty": 1.0,
+      "unit_price": 88000,
+      "line_total": 88000
+     }
+    ],
+    "subtotal": 811000,
+    "discount": 162000,
+    "total": 649000,
+    "payment_method": "cash",
+    "category": "food_and_drink"
+   }
+  },
+  {
+   "id": "synth_0004",
+   "outputs": [
+    {
+     "merchant": "SIÊU THỊ MINI AN PHÚ",
+     "date": "2026-09-19",
+     "items": [
+      {
+       "name": "Nước mắm cá cơm 500ml",
+       "qty": 3,
+       "unit_price": 44000,
+       "line_total": 132000
+      },
+      {
+       "name": "Cà phê hoà tan hộp 18 gói",
+       "qty": 1,
+       "unit_price": 69000,
+       "line_total": 69000
+      },
+      {
+       "name": "Snack khoai tây vị tảo biển",
+       "qty": 1,
+       "unit_price": 22900,
+       "line_total": 22900
+      },
+      {
+       "name": "Nước xả vải túi 1.5L",
+       "qty": 6,
+       "unit_price": 93000,
+       "line_total": 558000
+      },
+      {
+       "name": "Sữa tươi tiệt trùng 1L",
+       "qty": 1,
+       "unit_price": 33000,
+       "line_total": 33000
+      },
+      {
+       "name": "Chuối già Nam Mỹ",
+       "qty": 0.813,
+       "unit_price": 30900,
+       "line_total": 25100
+      },
+      {
+       "name": "Ức gà phi lê",
+       "qty": 0.238,
+       "unit_price": 78000,
+       "line_total": 18600
+      },
+      {
+       "name": "Cà chua",
+       "qty": 1.73,
+       "unit_price": 28000,
+       "line_total": 48400
+      }
+     ],
+     "subtotal": 907000,
+     "discount": 0,
+     "total": 907000,
+     "payment_method": "bank_transfer",
+     "category": "groceries"
+    }
+   ],
+   "ocr_text": "SIÊU THỊ MINI AN PHÚ\n36 Trần Hưng Đạo, Quận Bình Thạnh, TP. Hồ\nchỉ minh\n07: 0917.774.229\nHOÁ ĐƠN BẢN HÀNG\nMÃ HĐ: 045476\n2026-09-19 14:17:43\nThu ngân: Tuấn\nTên hàng     SL   Đ.Giá  7.Tiền\nNước mắm cá      44,000 132,000\ncơm 500ml\ncà phê hoà       69,000  69,000\ntan hộp 18\ngói\nSnack khoai      22,900 22,900\ntây vị tảo\nbiển\nNước xà vài   6  93,000 658,000\ntúi 1.5L\nsữa tươi      1  33,000  33,000\ntiệt trùng\n11\nChuối già 0.813  30,900  25,100\nNam Mỹ\nỨc gà phi 0.238  78,000  18,600\n1\nCà chua  1.730  28,000  48,400\nTổng tiền hàng      907,000 VND\nTổng thanh toán:     907,000 VND\nPTTT            ck ngân hàng\n00\nCảm ơn quý khách đã ủng hội\nCảm ơn quý khách - Hẹn gắp lại",
+   "label": {
+    "merchant": "Siêu Thị Mini An Phú",
+    "date": "2026-09-19",
+    "items": [
+     {
+      "name": "Nước mắm cá cơm 500ml",
+      "qty": 3.0,
+      "unit_price": 44000,
+      "line_total": 132000
+     },
+     {
+      "name": "Cà phê hoà tan hộp 18 gói",
+      "qty": 1.0,
+      "unit_price": 69000,
+      "line_total": 69000
+     },
+     {
+      "name": "Snack khoai tây vị tảo biển",
+      "qty": 1.0,
+      "unit_price": 22900,
+      "line_total": 22900
+     },
+     {
+      "name": "Nước xả vải túi 1.5L",
+      "qty": 6.0,
+      "unit_price": 93000,
+      "line_total": 558000
+     },
+     {
+      "name": "Sữa tươi tiệt trùng 1L",
+      "qty": 1.0,
+      "unit_price": 33000,
+      "line_total": 33000
+     },
+     {
+      "name": "Chuối già Nam Mỹ",
+      "qty": 0.813,
+      "unit_price": 30900,
+      "line_total": 25100
+     },
+     {
+      "name": "Ức gà phi lê",
+      "qty": 0.238,
+      "unit_price": 78000,
+      "line_total": 18600
+     },
+     {
+      "name": "Cà chua",
+      "qty": 1.73,
+      "unit_price": 28000,
+      "line_total": 48400
+     }
+    ],
+    "subtotal": 907000,
+    "discount": 0,
+    "total": 907000,
+    "payment_method": "bank_transfer",
+    "category": "groceries"
+   }
+  },
+  {
+   "id": "synth_0005",
+   "outputs": [
+    {
+     "merchant": "MART XANH PHÚ MỸ",
+     "date": "2026-11-08",
+     "items": [
+      {
+       "name": "Đường cát trắng 1kg",
+       "qty": 1,
+       "unit_price": 24000,
+       "line_total": 24000
+      },
+      {
+       "name": "Bột giặt 3kg",
+       "qty": 2,
+       "unit_price": 163900,
+       "line_total": 327800
+      },
+      {
+       "name": "Cải ngọt",
+       "qty": 0.699,
+       "unit_price": 37000,
+       "line_total": 25900
+      },
+      {
+       "name": "Cà phê hoà tan hộp 18 gói",
+       "qty": 3,
+       "unit_price": 56000,
+       "line_total": 168000
+      },
+      {
+       "name": "Cá basa phi lê",
+       "qty": 0.368,
+       "unit_price": 83900,
+       "line_total": 30900
+      },
+      {
+       "name": "Nước mắm cá cơm 500ml",
+       "qty": 1,
+       "unit_price": 49000,
+       "line_total": 49000
+      },
+      {
+       "name": "Gạo thơm ST25 túi 5kg",
+       "qty": 2,
+       "unit_price": 195000,
+       "line_total": 390000
+      },
+      {
+       "name": "Giấy vệ sinh lốc 10 cuộn",
+       "qty": 2,
+       "unit_price": 60900,
+       "line_total": 121800
+      },
+      {
+       "name": "Khăn giấy rút hộp",
+       "qty": 6,
+       "unit_price": 25000,
+       "line_total": 150000
+      }
+     ],
+     "subtotal": 1287400,
+     "discount": 193000,
+     "total": 1094400,
+     "payment_method": "cash",
+     "category": "groceries"
+    }
+   ],
+   "ocr_text": "MART XANH PHÚ MỸ\n136 Lý Thường Kiệt, Quận Ninh Kiều, Cần Tho\nĐT:0972.154.126\nHOÁ ĐƠN BÁN HÀNG\nSố: 261108-925\nNgày: 08/11/2026 Giờ: 21:04\nThu ngân: Minh\nĐường cát trắng 1kg\n1x 24.000 a            24.000 đ\nBột giặt 3kg\n2x163.900 đ            327.800 đ\nCải ngọt\n0.699 x 37.000 đ            25.900 đ\nCà phê hoà tan hộp 18 gói\n3x56.000 đ            168.000 đ\nCá basa phi lê\n0,368 x 83.900 đ            30.900 đ\nNước mắm cá cơm 500ml\n1x49.000 đ            49.000 đ\nGạo thơm ST25 túi 5kg\n2 x 195.000 đ            390.000 đ\nGiấy vệ sinh lốc 10 cuộn\n2 x 60.900 đ            121.800 đ\nKhăn giấy rút hộp\n6 x 25.000 đ            150.000 đ\nSố mặt hàng:            9\nTổng tiền hàng:            1.287.400 d\nChiết khấu (15%):            193.000 đ\nTỔNG TIỀN            1.094.400 đ\nHình thức TT:            TIỀN MẶT\nHotline góp ý: 1900 xxxx\nVui lòng kiểm tra hàng trước khi rời quầy",
+   "label": {
+    "merchant": "Mart Xanh Phú Mỹ",
+    "date": "2026-11-08",
+    "items": [
+     {
+      "name": "Đường cát trắng 1kg",
+      "qty": 1.0,
+      "unit_price": 24000,
+      "line_total": 24000
+     },
+     {
+      "name": "Bột giặt 3kg",
+      "qty": 2.0,
+      "unit_price": 163900,
+      "line_total": 327800
+     },
+     {
+      "name": "Cải ngọt",
+      "qty": 0.699,
+      "unit_price": 37000,
+      "line_total": 25900
+     },
+     {
+      "name": "Cà phê hoà tan hộp 18 gói",
+      "qty": 3.0,
+      "unit_price": 56000,
+      "line_total": 168000
+     },
+     {
+      "name": "Cá basa phi lê",
+      "qty": 0.368,
+      "unit_price": 83900,
+      "line_total": 30900
+     },
+     {
+      "name": "Nước mắm cá cơm 500ml",
+      "qty": 1.0,
+      "unit_price": 49000,
+      "line_total": 49000
+     },
+     {
+      "name": "Gạo thơm ST25 túi 5kg",
+      "qty": 2.0,
+      "unit_price": 195000,
+      "line_total": 390000
+     },
+     {
+      "name": "Giấy vệ sinh lốc 10 cuộn",
+      "qty": 2.0,
+      "unit_price": 60900,
+      "line_total": 121800
+     },
+     {
+      "name": "Khăn giấy rút hộp",
+      "qty": 6.0,
+      "unit_price": 25000,
+      "line_total": 150000
+     }
+    ],
+    "subtotal": 1287400,
+    "discount": 193000,
+    "total": 1094400,
+    "payment_method": "cash",
+    "category": "groceries"
+   }
+  },
+  {
+   "id": "synth_0006",
+   "outputs": [
+    {
+     "merchant": "CƠM TẤM SÀI GÒN XƯA",
+     "date": "2026-10-28",
+     "items": [
+      {
+       "name": "Lẩu thái hải sản",
+       "qty": 2,
+       "unit_price": 360000,
+       "line_total": 720000
+      },
+      {
+       "name": "Đậu hũ chiên sả",
+       "qty": 2,
+       "unit_price": 37000,
+       "line_total": 74000
+      }
+     ],
+     "subtotal": 794000,
+     "discount": 0,
+     "total": 794000,
+     "payment_method": "cash",
+     "category": "food_and_drink"
+    }
+   ],
+   "ocr_text": "CƠM TẤM SÀI GÒN XƯA\n160 Pasteur, TP. Thủ Đức, TP. Hồ Chí Minh\nĐT: 0978.350.099\nHÓA ĐƠN THANH TOÁN\nHĐ: 067393\n28-10-2026 11:56\nBàn: 6 Thu ngân: Quốc\nTên hàng    SL     Đ.Giá     T.Tiền\nLẩu thái hải    2   360.000   720.000\nsản\nĐậu hũ       2    37.000    74.000\nchiên sả\nThành tiền:            794.000\nTHANH TOÁN:           794.000\nHình thức TT:            Tiền mặt\nTiền nhận:            1.000.000\nTiền trả lại:            206.000\nHotline góp ý: 1900 xxxx\nCảm ơn quý khách - Hẹn gặp lại'",
+   "label": {
+    "merchant": "Cơm Tấm Sài Gòn Xưa",
+    "date": "2026-10-28",
+    "items": [
+     {
+      "name": "Lẩu thái hải sản",
+      "qty": 2.0,
+      "unit_price": 360000,
+      "line_total": 720000
+     },
+     {
+      "name": "Đậu hũ chiên sả",
+      "qty": 2.0,
+      "unit_price": 37000,
+      "line_total": 74000
+     }
+    ],
+    "subtotal": 794000,
+    "discount": 0,
+    "total": 794000,
+    "payment_method": "cash",
+    "category": "food_and_drink"
+   }
+  },
+  {
+   "id": "synth_0007",
+   "outputs": [
+    {
+     "merchant": "TIỆM CÀ PHÊ HẠT NẮNG",
+     "date": "2026-09-02",
+     "items": [
+      {
+       "name": "Thêm shot espresso",
+       "qty": 3,
+       "unit_price": 10000,
+       "line_total": 30000
+      },
+      {
+       "name": "Topping thạch cà phê",
+       "qty": 1,
+       "unit_price": 7000,
+       "line_total": 7000
+      },
+      {
+       "name": "Nước dừa tươi",
+       "qty": 2,
+       "unit_price": 32000,
+       "line_total": 64000
+      },
+      {
+       "name": "Nước cam ép",
+       "qty": 1,
+       "unit_price": 43000,
+       "line_total": 43000
+      },
+      {
+       "name": "Cà phê cốt dừa",
+       "qty": 4,
+       "unit_price": 51000,
+       "line_total": 204000
+      }
+     ],
+     "subtotal": 348000,
+     "discount": 0,
+     "total": 348000,
+     "payment_method": "cash",
+     "category": "food_and_drink"
+    }
+   ],
+   "ocr_text": "TIỆM CÀ PHÊ HẠT NẮNG\n138 Trần Hưng Đạo, Quận Cầu Giấy, Hà Nội\nĐT: 0916.279.418\nBILL\nHĐ: 260902-540\n02-09-2026 16:26\nBàn: 9 Thu ngân: Minh\nTên hàng            SL Đ.Giá  T.Tiền\nThêm shot espresso   3  10.000  30.000\nTopping thạch cà     1   7.000   7.000\nphê\nNước dừa tươi        2  32.000  64.000\nNước cam ép          1  43.000  43.000\nCà phê cốt dừa           51.000 204.000\nTổng tiền hàng:            348.000 a\nTỔNG CỘNG:            348.000 đ\nHình thức TT:            Tiền mặt\nVui lòng kiểm tra hàng trước khi rời quầy",
+   "label": {
+    "merchant": "Tiệm Cà Phê Hạt Nắng",
+    "date": "2026-09-02",
+    "items": [
+     {
+      "name": "Thêm shot espresso",
+      "qty": 3.0,
+      "unit_price": 10000,
+      "line_total": 30000
+     },
+     {
+      "name": "Topping thạch cà phê",
+      "qty": 1.0,
+      "unit_price": 7000,
+      "line_total": 7000
+     },
+     {
+      "name": "Nước dừa tươi",
+      "qty": 2.0,
+      "unit_price": 32000,
+      "line_total": 64000
+     },
+     {
+      "name": "Nước cam ép",
+      "qty": 1.0,
+      "unit_price": 43000,
+      "line_total": 43000
+     },
+     {
+      "name": "Cà phê cốt dừa",
+      "qty": 4.0,
+      "unit_price": 51000,
+      "line_total": 204000
+     }
+    ],
+    "subtotal": 348000,
+    "discount": 0,
+    "total": 348000,
+    "payment_method": "cash",
+    "category": "food_and_drink"
+   }
+  },
+  {
+   "id": "synth_0012",
+   "outputs": [
+    {
+     "merchant": "Bún Bò Huế O Thoa",
+     "date": "2026-11-24",
+     "items": [
+      {
+       "name": "Canh chua cá lóc",
+       "qty": 1,
+       "unit_price": 73000,
+       "line_total": 73000
+      },
+      {
+       "name": "Thêm bánh phở",
+       "qty": 2,
+       "unit_price": 7000,
+       "line_total": 14000
+      },
+      {
+       "name": "Cá kho tộ",
+       "qty": 3,
+       "unit_price": 109000,
+       "line_total": 327000
+      },
+      {
+       "name": "Hủ tiếu Nam Vang",
+       "qty": 4,
+       "unit_price": 48000,
+       "line_total": 192000
+      },
+      {
+       "name": "Cơm tấm sườn bì chả",
+       "qty": 2,
+       "unit_price": 57000,
+       "line_total": 114000
+      },
+      {
+       "name": "Nước ngọt lon",
+       "qty": 1,
+       "unit_price": 16000,
+       "line_total": 16000
+      },
+      {
+       "name": "Lẩu gà lá é",
+       "qty": 2,
+       "unit_price": 317000,
+       "line_total": 634000
+      }
+     ],
+     "subtotal": null,
+     "discount": 0,
+     "total": 1370000,
+     "payment_method": "card",
+     "category": "food_and_drink"
+    }
+   ],
+   "ocr_text": "Bún Bò Huế O Thoa\n230 Lý Thường Kiệt, Quận Ninh Kiều, Cần\nThơ\nĐT: 0984.078.418\nPHIẾU THANH TOÁN\nNo: 060859\n24/11/2026 11:59\nThu ngân: Tuấn\nTên hàng    SL   Đ.Giá  T.Tiền\nCanh chua        73.000  73.000\ncá lóc\nThêm bánh    2   7.000  14.000\nphở\nCá kho tộ     3 109.000 327.000\nHủ tiếu Nam  4  48.000 192.000\nVang\nCơm tấm      2  57.000 114.000\nsườn bì\nchá\nNước ngọt    1   16.000  16.000\nlon\nLẩu gà lá é  2 317.000 634.000\nTỔNG CỘNG:         1.370.000 VND\nHình thức TT:      Thẻ tín dụng\nGiá đã bao gồm thuế VAT",
+   "label": {
+    "merchant": "Bún Bò Huế O Thoa",
+    "date": "2026-11-24",
+    "items": [
+     {
+      "name": "Canh chua cá lóc",
+      "qty": 1.0,
+      "unit_price": 73000,
+      "line_total": 73000
+     },
+     {
+      "name": "Thêm bánh phở",
+      "qty": 2.0,
+      "unit_price": 7000,
+      "line_total": 14000
+     },
+     {
+      "name": "Cá kho tộ",
+      "qty": 3.0,
+      "unit_price": 109000,
+      "line_total": 327000
+     },
+     {
+      "name": "Hủ tiếu Nam Vang",
+      "qty": 4.0,
+      "unit_price": 48000,
+      "line_total": 192000
+     },
+     {
+      "name": "Cơm tấm sườn bì chả",
+      "qty": 2.0,
+      "unit_price": 57000,
+      "line_total": 114000
+     },
+     {
+      "name": "Nước ngọt lon",
+      "qty": 1.0,
+      "unit_price": 16000,
+      "line_total": 16000
+     },
+     {
+      "name": "Lẩu gà lá é",
+      "qty": 2.0,
+      "unit_price": 317000,
+      "line_total": 634000
+     }
+    ],
+    "subtotal": null,
+    "discount": 0,
+    "total": 1370000,
+    "payment_method": "card",
+    "category": "food_and_drink"
+   }
+  },
+  {
+   "id": "synth_0013",
+   "outputs": [
+    {
+     "merchant": "CÀ PHÊ MUỐI BÀ TƯ",
+     "date": "2026-10-30",
+     "items": [
+      {
+       "name": "Bánh tiramisu",
+       "qty": 1,
+       "unit_price": 37000,
+       "line_total": 37000
+      }
+     ],
+     "subtotal": 37000,
+     "discount": 6000,
+     "total": 31000,
+     "payment_method": "bank_transfer",
+     "category": "food_and_drink"
+    }
+   ],
+   "ocr_text": "CẢ PHÊ MUỐI BÀ TƯ\n220 Nguyễn Trái, Quận Ninh Kiều, Cần Thơ\nĐT. 9245.478.683\nBILL\nSố: 261030-233\n30/10/26 09:37\nBàn: 16 Thu ngân: Lan\nTên hàng       SL   Đ.Gia  T.Tiền\nBánh tiramisu       37.000  37.000\nTổng tiền hàng:            37.000 d\nGiảm giá 15%:            -6.000 đ\nTổng thanh toán:       31.000 đ\nThanh toán:            CK ngân hàng\nVui lòng kiểm tra hàng trước khi rời quầy\nXin câm ơn và hẹn gập lại quý khách",
+   "label": {
+    "merchant": "Cà Phê Muối Bà Tư",
+    "date": "2026-10-30",
+    "items": [
+     {
+      "name": "Bánh tiramisu",
+      "qty": 1.0,
+      "unit_price": 37000,
+      "line_total": 37000
+     }
+    ],
+    "subtotal": 37000,
+    "discount": 6000,
+    "total": 31000,
+    "payment_method": "bank_transfer",
+    "category": "food_and_drink"
+   }
+  },
+  {
+   "id": "synth_0014",
+   "outputs": [
+    {
+     "merchant": "Bún Bò Huế O Thoa",
+     "date": "2026-10-12",
+     "items": [
+      {
+       "name": "Bánh xèo miền Tây",
+       "qty": 1,
+       "unit_price": 78000,
+       "line_total": 78000
+      },
+      {
+       "name": "Trà đá",
+       "qty": 1,
+       "unit_price": 5000,
+       "line_total": 5000
+      },
+      {
+       "name": "Lẩu gà lá é",
+       "qty": 4,
+       "unit_price": 350000,
+       "line_total": 1400000
+      },
+      {
+       "name": "Bún chả Hà Nội",
+       "qty": 1,
+       "unit_price": 56000,
+       "line_total": 56000
+      },
+      {
+       "name": "Cơm gà xối mỡ",
+       "qty": 1,
+       "unit_price": 65000,
+       "line_total": 65000
+      },
+      {
+       "name": "Gà nướng mật ong (nửa con)",
+       "qty": 1,
+       "unit_price": 187000,
+       "line_total": 187000
+      },
+      {
+       "name": "Khăn lạnh",
+       "qty": 1,
+       "unit_price": 2500,
+       "line_total": 2500
+      },
+      {
+       "name": "Cơm trắng",
+       "qty": 1,
+       "unit_price": 12000,
+       "line_total": 12000
+      },
+      {
+       "name": "Cơm tấm sườn bì chả",
+       "qty": 4,
+       "unit_price": 63000,
+       "line_total": 252000
+      },
+      {
+       "name": "Cá kho tộ",
+       "qty": 2,
+       "unit_price": 113000,
+       "line_total": 226000
+      }
+     ],
+     "subtotal": 2283500,
+     "discount": 20000,
+     "total": 2263500,
+     "payment_method": "e_wallet",
+     "category": "food_and_drink"
+    }
+   ],
+   "ocr_text": "Bún Bò Huế O Thoa\n230 Lý Thường Kiết, Quân Ninh Kiều\nThơ\n97: 0984.078.418\nPHIẾU THANH TOÁN\nNV: VY\nTên hàng   SL   Đ.G1á  T.Tiền\nBánh xèo        78.000  78.000\nmiền Tây\nTra đá      1   5.eee   5.000\nLấu gà là ẻ  1 350.0001.400.eee\nBùn chà Hà   1  56.00e  56.000\nNội\nCơn gà xối      65.808  65.000\nnờ\nGà nướng     1 187.000 1 187.890\nmật ong\n(nửa con)        2.5ee   2.5ee\nKhăn Lạnh    1  12.000  12.000\nCơn trắng    1\ncơm tán      9  63.eee 252.eee\nsườn bi\nchà\nCá kho tộ   2 113.000 226.eee\nThành tiền       2.283.500 VND\nNGUYỄN MÃI:        -20.000 VND\nTổng thanh toán:  2.263.500 WD\nHình thức TT:        ShopeePay\nHotline gia 1, 1990 xơn\nquây",
+   "label": {
+    "merchant": "Bún Bò Huế O Thoa",
+    "date": "2026-10-12",
+    "items": [
+     {
+      "name": "Bánh xèo miền Tây",
+      "qty": 1.0,
+      "unit_price": 78000,
+      "line_total": 78000
+     },
+     {
+      "name": "Trà đá",
+      "qty": 1.0,
+      "unit_price": 5000,
+      "line_total": 5000
+     },
+     {
+      "name": "Lẩu gà lá é",
+      "qty": 4.0,
+      "unit_price": 350000,
+      "line_total": 1400000
+     },
+     {
+      "name": "Bún chả Hà Nội",
+      "qty": 1.0,
+      "unit_price": 56000,
+      "line_total": 56000
+     },
+     {
+      "name": "Cơm gà xối mỡ",
+      "qty": 1.0,
+      "unit_price": 65000,
+      "line_total": 65000
+     },
+     {
+      "name": "Gà nướng mật ong (nửa con)",
+      "qty": 1.0,
+      "unit_price": 187000,
+      "line_total": 187000
+     },
+     {
+      "name": "Khăn lạnh",
+      "qty": 1.0,
+      "unit_price": 2500,
+      "line_total": 2500
+     },
+     {
+      "name": "Cơm trắng",
+      "qty": 1.0,
+      "unit_price": 12000,
+      "line_total": 12000
+     },
+     {
+      "name": "Cơm tấm sườn bì chả",
+      "qty": 4.0,
+      "unit_price": 63000,
+      "line_total": 252000
+     },
+     {
+      "name": "Cá kho tộ",
+      "qty": 2.0,
+      "unit_price": 113000,
+      "line_total": 226000
+     }
+    ],
+    "subtotal": 2283500,
+    "discount": 20000,
+    "total": 2263500,
+    "payment_method": "e_wallet",
+    "category": "food_and_drink"
+   }
+  },
+  {
+   "id": "synth_0015",
+   "outputs": [
+    {
+     "merchant": "SIÊU THỊ MINI AN PHÚ",
+     "date": "2026-08-10",
+     "items": [
+      {
+       "name": "Sữa tươi tiệt trùng 1L",
+       "qty": 1,
+       "unit_price": 36900,
+       "line_total": 36900
+      },
+      {
+       "name": "Cá basa phi lê",
+       "qty": 1,
+       "unit_price": 91900,
+       "line_total": 54600
+      },
+      {
+       "name": "Bột giặt 3kg",
+       "qty": 1,
+       "unit_price": 130900,
+       "line_total": 130900
+      },
+      {
+       "name": "Khăn giấy rút hộp",
+       "qty": 1,
+       "unit_price": 25000,
+       "line_total": 25000
+      }
+     ],
+     "subtotal": 247400,
+     "discount": 0,
+     "total": 247400,
+     "payment_method": "e_wallet",
+     "category": "groceries"
+    },
+    {
+     "merchant": "SIÊU THỊ MINI AN PHÚ",
+     "date": "2026-08-10",
+     "items": [
+      {
+       "name": "Sữa tươi tiệt trùng 1L",
+       "qty": 1,
+       "unit_price": 36900,
+       "line_total": 36900
+      },
+      {
+       "name": "Cá basa phi lê",
+       "qty": 1,
+       "unit_price": null,
+       "line_total": 54600
+      },
+      {
+       "name": "Bột giặt 3kg",
+       "qty": 1,
+       "unit_price": 130900,
+       "line_total": 130900
+      },
+      {
+       "name": "Khăn giấy rút hộp",
+       "qty": 1,
+       "unit_price": 25000,
+       "line_total": 25000
+      }
+     ],
+     "subtotal": 247400,
+     "discount": 0,
+     "total": 247400,
+     "payment_method": "e_wallet",
+     "category": "groceries"
+    }
+   ],
+   "ocr_text": "SIÊU THỊ MINI\n36\nChí Minh      TP. HỒ\nĐT: 0917.774.229\nHOÁ ĐƠN BÁN HÀNG\nNo: 027224\n2026-08-10 09:26:32\nNV: L Lan\nTên hàng     SL   Đ.Giá  T. Tiền\nSữa tươi      1  36,900  36,900\ntiệt trùng\n11\nCá bi basa phĐ.594  91,900  54,600\nlê\nBột giặt      2  130,900 130,900\n3kg\nKhăn giấy     2  25,000  25,000\nrút hộp\nThành tiền          247,400 VND\nKhách phải trả:      247,400 VND\nPTTT:            ZaloPay\nXin cảm ơn và hẹn gặp lai quý khách\nquầy",
+   "label": {
+    "merchant": "Siêu Thị Mini An Phú",
+    "date": "2026-08-10",
+    "items": [
+     {
+      "name": "Sữa tươi tiệt trùng 1L",
+      "qty": 1.0,
+      "unit_price": 36900,
+      "line_total": 36900
+     },
+     {
+      "name": "Cá basa phi lê",
+      "qty": 0.594,
+      "unit_price": 91900,
+      "line_total": 54600
+     },
+     {
+      "name": "Bột giặt 3kg",
+      "qty": 1.0,
+      "unit_price": 130900,
+      "line_total": 130900
+     },
+     {
+      "name": "Khăn giấy rút hộp",
+      "qty": 1.0,
+      "unit_price": 25000,
+      "line_total": 25000
+     }
+    ],
+    "subtotal": 247400,
+    "discount": 0,
+    "total": 247400,
+    "payment_method": "e_wallet",
+    "category": "groceries"
+   }
+  }
+ ]
+}

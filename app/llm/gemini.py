@@ -18,6 +18,7 @@ from dotenv import dotenv_values
 
 from app.baselines.llm import DEFAULT_MODEL, _api_key
 from app.cache import ROOT, JsonCache, make_key
+from app.tracing import log_generation
 
 
 def model_from_env(var: str) -> str:
@@ -80,4 +81,6 @@ class GeminiJSON:
             data = json.loads(hit["raw"])
         except json.JSONDecodeError:
             data = {"_parse_error": hit["raw"][:500]}
-        return data, {**hit["meta"], "cached": cached, "model": self.model}
+        meta = {**hit["meta"], "cached": cached, "model": self.model}
+        log_generation(self.cache.namespace, self.model, [system, prompt], data, meta)
+        return data, meta

@@ -71,13 +71,18 @@ def main() -> None:
         from app.db.store import ReceiptStore
         store = ReceiptStore()
     llm = MultimodalExtractor(use_image=not a.no_image, cache_only=a.cache_only)
+    from app.tracing import flush, trace_request
     graph = build_extractor(extractor=llm, ocr=LockedOCR(), max_retries=a.retries)
     print(f"{name}: model {llm.model} | ảnh {'có' if llm.use_image else 'không'} | retry tối đa {a.retries}"
           f" | {len(samples)} hoá đơn")
 
     def run(s):
         try:
-            return s, graph.invoke({"image_path": str(s.image_path), "source_id": s.id})
+            with trace_request(f"extract:{name}", input={"id": s.id}, metadata={"split": a.split}) as tr:
+                st = graph.invoke({"image_path": str(s.image_path), "source_id": s.id})
+                if tr is not None:
+                    tr.update(output={"receipt": st["receipt"], "errors": st["errors"]})
+            return s, st
         except Exception as e:  # noqa: BLE001 — API quá tải/hết quota: bỏ qua, chạy lại sau (đã cache phần xong)
             return s, e
 
@@ -108,6 +113,7 @@ def main() -> None:
     mp.write_text(json.dumps(metas, indent=1, ensure_ascii=False), encoding="utf-8")
     if store is not None:
         store.close()
+    flush()
     if failed:
         raise SystemExit(f"{len(failed)} hoá đơn lỗi API (chưa chấm điểm). Chạy lại đúng lệnh này: "
                          "phần đã xong lấy từ cache, chỉ gọi lại API cho phần còn thiếu.")

@@ -26,6 +26,7 @@ from pydantic import ValidationError
 from app.agents.category import classify
 from app.baselines.vlm import coerce_receipt
 from app.schemas import Receipt
+from app.tracing import traced
 
 DEFAULT_MAX_RETRIES = 2
 
@@ -127,7 +128,7 @@ def build_extractor(extractor: Any = None, ocr: Any = None, store: Any = None,
     g = StateGraph(ExtractState)
     for name, fn in [("ocr", node_ocr), ("extract", node_extract), ("validate", node_validate),
                      ("finalize", node_finalize), ("classify", node_classify), ("save", node_save)]:
-        g.add_node(name, fn)
+        g.add_node(name, traced(name, fn))          # 1 span Langfuse / node (no-op nếu tắt)
     g.add_edge(START, "ocr")
     g.add_edge("ocr", "extract")
     g.add_edge("extract", "validate")

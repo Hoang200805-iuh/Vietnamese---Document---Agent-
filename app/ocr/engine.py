@@ -28,6 +28,20 @@ VIETOCR_WEIGHTS = {
     "vgg_transformer": "https://vocr.vn/data/vietocr/vgg_transformer.pth",
     "vgg_seq2seq": "https://vocr.vn/data/vietocr/vgg_seq2seq.pth",
 }
+# SHA-256 của bản đã dùng cho mọi kết quả trong RESULTS.md
+VIETOCR_SHA256 = {"vgg_transformer": "380512193a8b6cbf6fad80deacdc9b6939d10d473d199892fc6408d13775ea59"}
+
+
+VIETOCR_CONFIG_DIR = Path(__file__).parent / "vietocr_config"
+
+
+def load_vietocr_config(name: str) -> dict:
+    """Giống vietocr Cfg.load_config_from_name (base.yml + <model>.yml) nhưng đọc file local."""
+    import yaml
+    files = {"vgg_transformer": "vgg-transformer.yml", "vgg_seq2seq": "vgg-seq2seq.yml"}
+    cfg = yaml.safe_load((VIETOCR_CONFIG_DIR / "base.yml").read_text(encoding="utf-8"))
+    cfg.update(yaml.safe_load((VIETOCR_CONFIG_DIR / files[name]).read_text(encoding="utf-8")))
+    return cfg
 
 
 @dataclass
@@ -77,6 +91,7 @@ class OCREngine:
     @property
     def det(self):
         if self._det is None:
+            import torch  # noqa: F401 — nạp torch TRƯỚC paddle: ngược lại DLL xung đột trên Windows (segfault ở VietOCR)
             from paddleocr import TextDetection
             # enable_mkldnn=False: Paddle 3.3 CPU trên Windows lỗi oneDNN với model định dạng PIR
             self._det = TextDetection(model_name=self.cfg.det_model, device="cpu", enable_mkldnn=False)
@@ -88,7 +103,9 @@ class OCREngine:
             import torch
             from vietocr.tool.config import Cfg
             from vietocr.tool.predictor import Predictor
-            cfg = Cfg.load_config_from_name(self.cfg.rec_model)
+            # cấu hình đóng gói sẵn trong repo (bản sao từ github.com/pbcquoc/vietocr, Apache-2.0):
+            # load_config_from_name tải từ vocr.vn, nơi chứng chỉ HTTPS đã hết hạn -> OCR ảnh mới bị lỗi SSL
+            cfg = Cfg(load_vietocr_config(self.cfg.rec_model))
             cfg["weights"] = str(self._weights_path())
             cfg["cnn"]["pretrained"] = False
             cfg["device"] = self.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
@@ -96,11 +113,19 @@ class OCREngine:
         return self._rec
 
     def _weights_path(self) -> Path:
+        """Trọng số VietOCR trong .cache/models/. Chưa có thì tải (URL đổi được qua VIETOCR_WEIGHTS_URL, vd. bản
+        mirror vì chứng chỉ HTTPS của vocr.vn đã hết hạn) và KIỂM TRA SHA-256 trước khi dùng."""
+        import hashlib
         path = CACHE_DIR / "models" / f"vietocr_{self.cfg.rec_model}.pth"
         if not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(".part")
-            urllib.request.urlretrieve(VIETOCR_WEIGHTS[self.cfg.rec_model], tmp)
+            urllib.request.urlretrieve(os.environ.get("VIETOCR_WEIGHTS_URL") or VIETOCR_WEIGHTS[self.cfg.rec_model], tmp)
+            want = VIETOCR_SHA256.get(self.cfg.rec_model)
+            got = hashlib.sha256(tmp.read_bytes()).hexdigest()
+            if want and got != want:
+                tmp.unlink()
+                raise RuntimeError(f"Trọng số VietOCR sai SHA-256 ({got[:12]}… ≠ {want[:12]}…): file tải về không đúng")
             tmp.replace(path)
         return path
 

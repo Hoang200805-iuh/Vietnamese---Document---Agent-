@@ -3,7 +3,10 @@
 #   - qdrant   : vector DB (hybrid search dense + sparse)
 #   - langfuse : tracing/observability (self-host v3: web + worker + clickhouse + redis + minio)
 #
-# Chạy:  docker compose up -d        Dừng: docker compose down
+#   - api, ui  : FastAPI (OCR + agent) ở :8000, Streamlit ở :8501 (build từ Dockerfile)
+#
+# Chạy:  docker compose up -d --build      Chỉ hạ tầng: docker compose up -d postgres qdrant langfuse-web
+# Dừng:  docker compose down
 # Toàn bộ bí mật đọc từ file .env (copy từ .env.example).
 
 x-langfuse-env: &langfuse-env
@@ -82,6 +85,38 @@ services:
       timeout: 5s
       retries: 20
 
+  # ---------------- Ứng dụng: API (OCR + agent) + UI ----------------
+  api:
+    build: { context: ., target: api }
+    restart: unless-stopped
+    env_file: .env                    # GEMINI_API_KEY, mật khẩu DB... (không đóng vào image)
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      QDRANT_URL: http://qdrant:6333
+      LANGFUSE_HOST: http://langfuse-web:3000
+      HF_HOME: /home/docai/.cache/huggingface
+    depends_on:
+      postgres: { condition: service_healthy }
+      qdrant: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - ./.cache/models:/app/.cache/models     # trọng số VietOCR (xem README nếu chưa có)
+      - app_cache:/app/.cache                  # cache OCR / LLM của API
+      - model_cache:/home/docai/.cache         # bge-m3 (HuggingFace)
+      - paddlex_models:/home/docai/.paddlex    # PaddleOCR
+      - uploads:/app/data/uploads
+
+  ui:
+    build: { context: ., target: ui }
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:8000
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:${UI_PORT:-8501}:8501"
+
   # ---------------- Langfuse v3 ----------------
   langfuse-web:
     image: langfuse/langfuse:3
@@ -154,3 +189,7 @@ volumes:
   clickhouse_data:
   clickhouse_logs:
   minio_data:
+  app_cache:
+  model_cache:
+  paddlex_models:
+  uploads:

@@ -23,6 +23,8 @@ python-multipart==0.0.32
 httpx==0.29.0
 # bge-m3 cần torch: cài theo hướng dẫn trong requirements-ocr.txt
 
-# Các tuần sau (bỏ comment khi tới tuần tương ứng)
-# langfuse deepeval                        # tuần 5
-# streamlit                                # tuần 6
+# Tuần 5 — tracing
+langfuse==3.15.0           # SDK v3 khớp server langfuse/langfuse:3 trong docker-compose
+
+# Tuần 6 — UI
+streamlit==1.65.0

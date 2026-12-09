@@ -20,6 +20,7 @@ import json
 import re
 import statistics
 import sys
+import time
 import unicodedata
 from collections import defaultdict
 from datetime import date
@@ -106,12 +107,15 @@ def main() -> None:
     import warnings
     warnings.filterwarnings("ignore")
     from app.agents.analyst import build_analyst
+    from app.llm import PROVIDERS, make_llm
+    from app.tracing import flush, trace_request
     from app.llm.gemini import GeminiJSON
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="test", choices=["dev", "test"])
     ap.add_argument("--schema", default="qa_agent", choices=["qa_agent", "qa_gold"])
     ap.add_argument("--mode", default="hybrid", choices=["bm25", "dense", "hybrid"], help="chế độ retrieval")
-    ap.add_argument("--judge", action="store_true")
+    ap.add_argument("--provider", choices=PROVIDERS, help="LLM của Analyst (mặc định LLM_PROVIDER trong .env)")
+    ap.add_argument("--judge", action="store_true", help="LLM-as-judge cho câu ngữ nghĩa (luôn dùng Gemini)")
     ap.add_argument("--cache-only", action="store_true")
     ap.add_argument("--ids", help="chỉ chạy các câu này, vd q01,q05")
     a = ap.parse_args()
@@ -119,7 +123,8 @@ def main() -> None:
     qs = load_questions(a.split)
     if a.ids:
         qs = [q for q in qs if q["id"] in a.ids.split(",")]
-    llm = GeminiJSON(namespace="analyst", model_env="ANALYST_MODEL", cache_only=a.cache_only)
+    llm = make_llm("analyst", provider=a.provider, model_env="ANALYST_MODEL", cache_only=a.cache_only)
+    print(f"Analyst: {llm.model}")
     graph = build_analyst(llm=llm, schema=a.schema, today=TODAY, retrieve_mode=a.mode)
     judge_llm = GeminiJSON(namespace="judge", model_env="JUDGE_MODEL", cache_only=a.cache_only) if a.judge else None
     merchants = corpus_merchants()
@@ -129,7 +134,13 @@ def main() -> None:
     results, failed = [], []
     for q in qs:
         try:
-            st = graph.invoke({"question": q["question"]})
+            t0 = time.perf_counter()
+            with trace_request("qa", input={"id": q["id"], "question": q["question"]},
+                               metadata={"split": a.split, "schema": a.schema, "model": llm.model}) as tr:
+                st = graph.invoke({"question": q["question"]})
+                if tr is not None:
+                    tr.update(output={"answer": st.get("answer"), "route": st.get("route")})
+            wall = time.perf_counter() - t0
         except Exception as e:  # noqa: BLE001 — hết quota / API lỗi: bỏ qua, chạy lại sau
             failed.append(q["id"])
             print(f"  ! {q['id']}: {type(e).__name__}: {str(e)[:150]}")
@@ -141,6 +152,7 @@ def main() -> None:
                "expected_tool": q["expected_tool"], "sql": st.get("sql"), "search_query": st.get("search_query"),
                "sql_errors": st.get("sql_errors") or [], "citations": cites,
                "citation_hit": bool(set(cites) & set(q["relevant_ids"])), "llm_calls": st.get("llm_calls"),
+               "model": llm.model, "wall_seconds": round(wall, 3),
                "llm_seconds": (st.get("tokens") or {}).get("llm_seconds"),
                "in_tokens": (st.get("tokens") or {}).get("in"), "out_tokens": (st.get("tokens") or {}).get("out")}
         if judge_llm and q["type"] == "semantic":
@@ -148,10 +160,12 @@ def main() -> None:
         results.append(rec)
         print(f"  {q['id']} {'✓' if ok else '✗'} [{rec['route']}] {(rec['answer'] or '')[:90]}", flush=True)
 
-    name = f"qa_{a.split}_{a.schema}" + (f"_{a.mode}" if a.mode != "hybrid" else "")
+    name = (f"qa_{a.split}_{a.schema}" + (f"_{a.mode}" if a.mode != "hybrid" else "")
+            + ("_ollama" if getattr(llm, "provider", "gemini") == "ollama" else ""))
     out = ROOT / "outputs" / "qa" / f"{name}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in results), encoding="utf-8")
+    flush()
     if failed:
         raise SystemExit(f"{len(failed)} câu lỗi API (chưa chấm): {','.join(failed)} — chạy lại sau.")
 
@@ -170,12 +184,15 @@ def main() -> None:
     print(f"  LLM / câu: {statistics.mean(r['llm_calls'] for r in results):.2f} lời gọi, "
           f"{statistics.mean(r['llm_seconds'] for r in results):.1f}s, "
           f"token vào/ra {statistics.mean(r['in_tokens'] for r in results):.0f}/{statistics.mean(r['out_tokens'] for r in results):.0f}")
+    walls = sorted(r["wall_seconds"] for r in results)
+    print(f"  Thời gian / câu (cả graph): p50 {statistics.median(walls):.1f}s, "
+          f"p95 {walls[min(len(walls) - 1, int(0.95 * len(walls)))]:.1f}s")
     js = [r for r in results if "judge_correct" in r]
     if js:
         agree = sum(r["judge_correct"] == r["correct"] for r in js)
         print(f"  Ngữ nghĩa — LLM-as-judge: {sum(r['judge_correct'] for r in js)}/{len(js)} đúng; "
               f"đồng ý với chấm theo luật {agree}/{len(js)}")
-    summary = {"split": a.split, "schema": a.schema, "mode": a.mode, "n": len(results),
+    summary = {"split": a.split, "schema": a.schema, "mode": a.mode, "model": llm.model, "n": len(results),
                "accuracy": {t: round(statistics.mean(v), 3) for t, v in by.items()},
                "wrong_route": wrong_route, "citation_hit": sum(r["citation_hit"] for r in results)}
     (ROOT / "outputs" / "reports").mkdir(parents=True, exist_ok=True)

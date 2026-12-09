@@ -24,6 +24,7 @@ from dotenv import dotenv_values
 
 from app.baselines.llm import DEFAULT_MODEL, _api_key, _Receipt
 from app.cache import ROOT, JsonCache, file_hash, make_key
+from app.tracing import log_generation
 from app.ocr.preprocess import load_image, resize_max
 
 PROMPT_VERSION = "e-v1"
@@ -146,4 +147,6 @@ class MultimodalExtractor:
             pred = json.loads(hit["raw"])
         except json.JSONDecodeError:
             pred = {"_parse_error": hit["raw"][:500]}
-        return pred, {**hit["meta"], "cached": cached, "model": self.model}
+        meta = {**hit["meta"], "cached": cached, "model": self.model}
+        log_generation("extract_llm", self.model, text, pred, meta)   # ảnh không gửi lên Langfuse
+        return pred, meta
